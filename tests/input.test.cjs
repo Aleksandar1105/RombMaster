@@ -978,6 +978,7 @@ test('P5.6B delete cancel and Android Back preserve every persisted record; gues
  p56Create(h,'Disposable');
  assert.equal(h.el('delete-player-btn').disabled,false);
  const before=JSON.stringify([...h.storage]);
+ h.el('profile-manage-toggle').click();
  h.el('delete-player-btn').click();assert.equal(h.el('confirm-dialog').hidden,false);
  assert.equal(h.el('confirm-dialog-title').textContent,'Delete Disposable?');
  h.el('confirm-dialog-cancel').click();assert.equal(JSON.stringify([...h.storage]),before);
@@ -989,6 +990,7 @@ test('P5.6B active deletion removes exactly seven scoped records, falls back and
  p56Create(h,'Disposable');
  for(const base of P56_BASES.slice(1))h.storage.set(base+':slot-1','disposable');
  const guestBefore=P56_BASES.map(k=>h.storage.get(k));
+ h.el('profile-manage-toggle').click();
  h.el('delete-player-btn').click();h.el('confirm-dialog-accept').click();
  const index=JSON.parse(h.storage.get(P56_REG));
  assert.equal(index.activeId,'guest');assert.deepEqual(index.slots,['guest']);assert.equal(index.nextId,2);
@@ -1008,6 +1010,7 @@ test('P5.6B inactive secondary removal and stale confirmation preserve remaining
  assert.equal(h.LocalSlots.deletePlayer('slot-1','slot-2').status,'ready');
  assert.equal(h.storage.has('rombmaster_profile_v1:slot-1'),false);
  assert.equal(h.storage.get('rombmaster_profile_v1:slot-2'),remaining);
+ h.el('profile-manage-toggle').click();
  h.el('delete-player-btn').click();
  h.LocalSlots.switchTo('guest');h.el('confirm-dialog-accept').click();
  assert.equal(h.storage.get('rombmaster_profile_v1:slot-2'),remaining);
@@ -1068,4 +1071,39 @@ test('P5.7a shell and asset verification are scoped to visible Core Neon Profile
  assert.ok(css.includes('backdrop-filter:none!important'));assert.ok(css.includes('overflow-y:auto!important'));
  assert.ok(!css.includes('#page-back'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
  assert.ok(verify.includes('neon-profile-chamber.webp'));assert.ok(verify.includes('f8fdc488eb61a46f8eb08ab4e801eb4781461bbf7ad022c969ead461270d58c9'));
+});
+
+
+test('P5.7b Manage player is deliberate, Back closes it, and switching closes management without deleting',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});p56Open(h);p56Create(h,'Disposable');
+ assert.equal(h.el('rm-player-management').hidden,true);
+ const before=JSON.stringify([...h.storage]);
+ h.el('delete-player-btn').click();assert.equal(h.el('confirm-dialog').hidden,true);
+ h.el('profile-manage-toggle').click();assert.equal(h.el('rm-player-management').hidden,false);
+ assert.equal(h.el('profile-manage-toggle').getAttribute('aria-expanded'),'true');
+ h.nativeEvents.back();assert.equal(h.el('rm-player-management').hidden,true);
+ assert.equal(JSON.stringify([...h.storage]),before);
+ h.el('profile-manage-toggle').click();h.el('local-player-select').value='guest';h.el('local-player-select').onchange();
+ assert.equal(h.el('rm-player-management').hidden,true);assert.equal(h.el('delete-player-btn').disabled,true);
+ assert.equal(h.storage.has('rombmaster_profile_v1:slot-1'),true);
+});
+test('P5.7b equipped hero reads the actual selected avatar, not the concept artwork',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});
+ const cards=h.el('character-grid').children;
+ cards.find(c=>c.dataset.profileAvatar==='dragon').click();
+ assert.equal(h.el('profile-avatar-preview').dataset.avatar,'dragon');
+ assert.equal(h.el('profile-avatar-name').textContent,'Dragon');
+ assert.equal(h.el('rm-equipped-status').textContent,'Equipped');
+ assert.equal(h.el('identity-art').dataset.avatar,'dragon');
+ assert.equal(cards.length,25);
+ p56Create(h,'Second');assert.equal(h.el('profile-avatar-preview').dataset.avatar,'robot');
+ assert.equal(h.el('rm-equipped-status').textContent,'Equipped');
+});
+test('P5.7b identity and collection presentation is isolated to Core Profile and preserves original art and touch controls',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p57b-identity-collection.css'),main=read('src/main.js'),html=read('src/index.html');
+ assert.ok(main.indexOf("import './neon-p57b-identity-collection.css'")>main.indexOf("import './neon-p57a-profile-shell.css'"));
+ assert.ok(css.includes(':root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden]))'));
+ assert.ok(css.includes('mask-image:radial-gradient'));assert.ok(css.includes('avatar-choice[aria-pressed="true"]'));
+ assert.ok(css.includes('#profile-manage-toggle[hidden]'));assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(html.includes('aria-controls="rm-player-management"'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
 });

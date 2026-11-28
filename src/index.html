@@ -341,6 +341,7 @@
                             aria-label="Your player name" autocomplete="nickname">
                         <button id="save-profile-btn" type="button" class="btn-secondary">Save</button>
                     </div>
+                    <button id="profile-manage-toggle" type="button" class="btn-secondary" hidden aria-controls="rm-player-management" aria-expanded="false">Manage player</button>
                     <div id="rm-player-management" hidden>
                         <button id="delete-player-btn" type="button" class="btn-secondary" disabled>Delete player</button>
                         <p id="delete-player-note">The built-in Guest profile cannot be deleted.</p>
@@ -349,7 +350,7 @@
                     <div class="profile-pane" data-profile-pane="avatar">
                     <div class="profile-avatar-row">
                         <span id="profile-avatar-preview" class="profile-avatar-preview" aria-hidden="true">✨</span>
-                        <strong id="profile-avatar-name" class="profile-avatar-label">Spark</strong>
+                        <strong id="profile-avatar-name" class="profile-avatar-label">Spark</strong><small id="rm-equipped-status" aria-live="polite" hidden>Equipped</small>
                         <select id="profile-avatar" hidden aria-label="Choose a player avatar">
                             <option value="spark">✨ Spark</option>
                             <option value="neon-fox" disabled>🔒 Neon Fox · Win level 5</option>

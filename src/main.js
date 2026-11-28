@@ -57,6 +57,7 @@ import './neon-p53-characters.css';
 import './neon-p54-statistics.css';
 import './neon-p55-profile-polish.css';
 import './neon-p57a-profile-shell.css';
+import './neon-p57b-identity-collection.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -138,7 +139,7 @@ let pageTrigger = null;
 let returningFromMatch = false;
 // All pages retain their original DOM controls and save handlers.
 const careerScreens=['levels','mission','rivals'],skinDetailScreens=['overview','board','effects'];
-let careerScreen=0,skinDetailScreen=0,achievementPage=0,avatarPage=0,achievementView=false,creatingPlayer=false;
+let careerScreen=0,skinDetailScreen=0,achievementPage=0,avatarPage=0,achievementView=false,creatingPlayer=false,managingPlayer=false;
 const bindPage=(id,action)=>{const node=el(id);if(node)node.onclick=action;};
 function setCareerScreen(index=0){
     careerScreen=Math.max(0,Math.min(careerScreens.length-1,index));
@@ -199,6 +200,13 @@ function renderAvatarPage(){
     const result=paginateRows(rows,avatarPage,size,'profile-avatar-prev','profile-avatar-next','profile-avatar-page');
     avatarPage=result.current;el('profile-avatar-pager').hidden=result.count===1;
 }
+function setManagePlayer(show=false){
+    if(!coreEdition)return;
+    managingPlayer=Boolean(show)&&!creatingPlayer;
+    el('rm-player-management').hidden=!managingPlayer;
+    el('profile-manage-toggle').setAttribute('aria-expanded',String(managingPlayer));
+    el('profile-manage-toggle').textContent=managingPlayer?'Close management':'Manage player';
+}
 function setCreatePlayer(show=false){
     creatingPlayer=show;el('profile-create-form').hidden=!show;
     el('profile-create-toggle').setAttribute('aria-expanded',String(show));
@@ -206,7 +214,7 @@ function setCreatePlayer(show=false){
     el('rm-player-chooser').hidden=show;
     el('local-player-feedback').textContent='';
     const nameRow=el('profile-name')?.parentElement;if(nameRow)nameRow.hidden=show;
-    if(coreEdition)el('rm-player-management').hidden=show;
+    if(coreEdition){setManagePlayer(false);el('profile-manage-toggle').hidden=show;}
 }
 function backSubpage(){
     if(el('menu-page').hidden)return false;
@@ -214,6 +222,7 @@ function backSubpage(){
     if(!el('career-page').hidden&&careerScreen>0){setCareerScreen(careerScreen-1);return true;}
     if(!el('player-settings').hidden){
         if(creatingPlayer&&el('profile-section-players').checked){setCreatePlayer(false);return true;}
+        if(coreEdition&&managingPlayer&&el('profile-section-players').checked){setManagePlayer(false);return true;}
         if(achievementView&&el('profile-section-stats').checked){setAchievementView(false);return true;}
     }
     return false;
@@ -231,6 +240,7 @@ for(const tab of document.querySelectorAll('[data-career-tab]')){
 bindPage('skin-detail-prev',()=>setSkinDetailScreen(skinDetailScreen-1));
 bindPage('skin-detail-next',()=>setSkinDetailScreen(skinDetailScreen+1));
 bindPage('profile-create-toggle',()=>setCreatePlayer(!creatingPlayer));
+bindPage('profile-manage-toggle',()=>setManagePlayer(!managingPlayer));
 bindPage('profile-stats-toggle',()=>{achievementPage=0;setAchievementView(!achievementView);});
 bindPage('profile-achievements-prev',()=>{achievementPage--;renderAchievementPage();});
 bindPage('profile-achievements-next',()=>{achievementPage++;renderAchievementPage();});
@@ -1108,7 +1118,7 @@ const refreshCareer = () => {
         }
         renderAvatarPage();
         refreshPremiumHome(null, null);
-        if(coreEdition){renderProfileOverview(null,null,null);renderProfileStatistics(null);el('identity-name').textContent='Profile unavailable';el('identity-art').dataset.avatar='';}
+        if(coreEdition){renderProfileOverview(null,null,null);renderProfileStatistics(null);el('identity-name').textContent='Profile unavailable';el('identity-art').dataset.avatar='';el('profile-avatar-preview').dataset.avatar='';el('profile-avatar-preview').textContent='';el('profile-avatar-name').textContent='Unavailable';el('rm-equipped-status').textContent='Profile unavailable';}
         return;
     }
     const p = visibleProfile(state.profile);
@@ -1126,6 +1136,7 @@ const refreshCareer = () => {
     if (p.avatar === 'neon-fox') avatarPreview.classList.add('neon-fox');
     else avatarPreview.classList.remove('neon-fox');
     avatarPreview.dataset.avatar = p.avatar;
+    if(coreEdition){el('rm-equipped-status').hidden=false;el('rm-equipped-status').textContent=characterEntitlement(p.avatar,p,characterWallet)==='owned'?'Equipped':'Unavailable';}
     avatarPreview.textContent = PLAYER_AVATARS.find(item => item.id === p.avatar)?.icon || '✨';
     for (const choice of document.querySelectorAll('[data-profile-avatar]')) {
         const id = choice.dataset.profileAvatar;
@@ -1185,7 +1196,8 @@ const refreshPlayerChooser = () => {
         const id=slots.index?.activeId;
         const target=id&&id!=='guest'?ProfileStore.readSlot(id):null;
         deleteButton.disabled=slots.status!=='ready'||id==='guest'||target?.status!=='ready'||Boolean(slots.index?.pendingDelete);
-        el('rm-player-management').hidden=creatingPlayer;
+        el('rm-player-management').hidden=creatingPlayer||!managingPlayer;
+        el('profile-manage-toggle').disabled=slots.status!=='ready';
         el('delete-player-note').textContent=slots.index?.pendingDelete
             ? 'Player removed; storage cleanup is pending. Reopen Profile to retry.'
             : id==='guest'?'The built-in Guest profile cannot be deleted.'
@@ -1228,6 +1240,7 @@ const refreshPlayerChooser = () => {
             button.type='button';button.className='rm-player-option';
             button.textContent=label+(id==='guest'?' (Guest)':'');
             button.dataset.slot=id;
+            if(coreEdition)button.dataset.avatar=p.profile?.avatar||'';
             button.setAttribute('aria-pressed',String(id===slots.index.activeId));
             button.disabled=localPlayerSelect.disabled;
             button.addEventListener('click',()=>{
@@ -1240,6 +1253,7 @@ const refreshPlayerChooser = () => {
     }
 };
 const updateActivePlayerView = () => {
+    if(coreEdition)setManagePlayer(false);
     readQuickSetup();
     renderQuickSetup();
     Game.stop();
@@ -1294,7 +1308,7 @@ el('create-local-player-btn').onclick = () => {
 // Only the active secondary player can be removed from this UI.
 // Selecting a different player first makes the deletion target unambiguous.
 const canDeletePlayerHere=()=>coreEdition&&!el('menu-page').hidden&&!el('player-settings').hidden
-    &&el('profile-section-players').checked&&!creatingPlayer
+    &&el('profile-section-players').checked&&!creatingPlayer&&managingPlayer
     &&ui.viewGame.classList.contains('hidden')&&dailyModal.hidden&&!homePreviewSkin
     &&el('career-reset-modal').hidden;
 el('delete-player-btn').onclick=()=>{
