@@ -216,8 +216,7 @@
 
 /* Keep the full campaign and collections in storage while limiting the first edition. */
 html[data-edition="core"] :is(.home-gem-count, .home-utility-row, #premium-rivals-section,
-    #skin-tab-seasonal, #skin-tab-prestige, label:has(#profile-section-avatar),
-    [data-profile-pane="avatar"], #result-unlocks, .up-next) {
+    #skin-tab-seasonal, #skin-tab-prestige, #result-unlocks, .up-next) {
     display: none !important;
 }
 html[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #continueBtn[hidden] {

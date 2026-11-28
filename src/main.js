@@ -56,6 +56,7 @@ import './neon-p52-profile.css';
 import './neon-p53-characters.css';
 import './neon-p54-statistics.css';
 import './neon-p55-profile-polish.css';
+import './neon-p57a-profile-shell.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -84,6 +85,8 @@ function visibleProfile(profile) {
 
 // Elements
 const el = id => document.getElementById(id);
+// Put navigation before identity in Core only, preserving native radio and DOM reading order.
+if(coreEdition)el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'));
 const ui = {
     viewMenu: el('view-menu'),
     viewGame: el('view-game'),
@@ -126,7 +129,7 @@ const arcade=mountArcade({game:Game,confirmLeave: options=>confirmDialog.open(op
 const menuPages = {
     'career-page': 'Career',
     'quick-settings': 'Quick Play',
-    'player-settings': 'Player profile',
+    'player-settings': coreEdition ? 'Profile' : 'Player profile',
     'comfort-settings': 'Sound & feedback',
     'skin-page': 'Skin Store',
     ...(el('arcade-page')?{'arcade-page':'Challenge Arena'}:{}),

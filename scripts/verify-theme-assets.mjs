@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const css=['style.css','skin-store-compact.css','neon-p26-quick-polish.css','neon-p26f-quick-finish.css','neon-p36-career-ambience.css','neon-p38a-career-nav.css','neon-p410a-gameplay-arena.css','neon-p410d1-3d-emblems.css'].map(name=>readFileSync(join(root,'src',name),'utf8')).join('\n');
+const css=['style.css','skin-store-compact.css','neon-p26-quick-polish.css','neon-p26f-quick-finish.css','neon-p36-career-ambience.css','neon-p38a-career-nav.css','neon-p410a-gameplay-arena.css','neon-p410d1-3d-emblems.css','neon-p57a-profile-shell.css'].map(name=>readFileSync(join(root,'src',name),'utf8')).join('\n');
 const sources=css+'\n'+['index.html','main.js','skins.js'].map(name=>readFileSync(join(root,'src',name),'utf8')).join('\n');
 const references=[...new Set(Array.from(sources.matchAll(/\/assets\/premium\/reference\/([a-z0-9-]+\.webp)/g),m=>'reference/'+m[1]))].sort();
 const master=[...new Set([
@@ -30,7 +30,7 @@ const expected=[...skins.flatMap(id=>['arena','button-clean','victory'].map(kind
 const avatars=['spark','fox','robot','rocket','dragon','shield','neon-fox','azure-squire','jade-huntress','crimson-sentinel','frost-oracle','onyx-warden','crown-ascendant','circuit-valkyrie','storm-raptor','ember-ronin','moon-weaver','coral-corsair','prism-golem','solar-sovereign','void-monarch','celestial-empress','dragon-emperor','aurora-seraph','chronos-architect'];
 const rivals=['rookie','trickster','predator','phantom','grandmaster','omega'];
 expected.push(...avatars.map(id=>'master/avatar-'+id+'-master.webp'),...rivals.map(id=>'master/rival-'+id+'-master.webp'),...['blitz','infinity','perfect','puzzle','survival'].map(id=>'master/arena-'+id+'.webp'));
-expected.push('master/neon-gameplay-arena-v2.webp',...['victory','defeat','draw'].map(id=>'master/neon-3d-'+id+'-emblem.webp'));
+expected.push('master/neon-profile-chamber.webp','master/neon-gameplay-arena-v2.webp',...['victory','defeat','draw'].map(id=>'master/neon-3d-'+id+'-emblem.webp'));
 for(const name of expected)if(!master.includes(name))problems.push('Expected asset is not referenced: '+name);
 if(references.length!==37)problems.push('Expected 37 reference assets; found '+references.length);
 const legacyIds=['first-steps','neon-city','crystal-world','ancient-kingdom','cyber-arena','master-realm'].map(id=>'arenas/'+id+'.webp').concat(rivals.map(id=>'rivals/'+id+'.webp'));
@@ -42,6 +42,7 @@ for(const id of skins.filter(id=>!['neon','royal','obsidian-neon','celestial-voi
 for(const name of [...references,...master,...legacy]){
   try{
     const relative=join('assets','premium',name), data=readFileSync(join(root,'src','public',relative));
+    if(name==='master/neon-profile-chamber.webp' && hash(data)!=='f8fdc488eb61a46f8eb08ab4e801eb4781461bbf7ad022c969ead461270d58c9')throw Error('Profile chamber must match approved portrait WebP SHA256');
     if(name.endsWith('.webp')){
       if(data.length<20||data.subarray(0,4).toString()!=='RIFF'||data.subarray(8,12).toString()!=='WEBP'||data.readUInt32LE(4)+8!==data.length)throw Error('Invalid WebP container');
     }else if(!/<svg[\s>]/.test(data.toString('utf8')))throw Error('Invalid SVG document');

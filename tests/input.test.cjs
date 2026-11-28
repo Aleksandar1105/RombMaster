@@ -1044,3 +1044,28 @@ test('P5.6B rename rejects case-insensitive duplicate and permits unchanged name
  assert.equal(h.ProfileStore.saveName('Second').status,'ready');
  assert.equal(h.ProfileStore.saveName('Renamed').status,'ready');
 });
+
+
+test('P5.7a Core Characters tab is no longer excluded by the legacy edition gate',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+ const legacy=read('src/neon-screens.css'),html=read('src/index.html'),main=read('src/main.js'),css=read('src/neon-p57a-profile-shell.css');
+ const gate=legacy.match(/html\[data-edition="core"\] :is\(\.home-gem-count,[\s\S]*?\) \{\s*display: none !important;/)?.[0];
+ assert.ok(gate);assert.ok(!gate.includes('profile-section-avatar'));assert.ok(!gate.includes('data-profile-pane="avatar"'));
+ for(const [tab,column] of [['players',1],['avatar',2],['stats',3]]){
+  assert.ok(html.includes('id="profile-section-'+tab+'"'));
+  assert.ok(css.includes('label:has(#profile-section-'+tab+') {grid-column:'+column+'!important;}'));
+ }
+ assert.ok(main.includes("coreEdition ? 'Profile' : 'Player profile'"));
+ assert.ok(main.includes("el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'))"));
+});
+test('P5.7a shell and asset verification are scoped to visible Core Neon Profile, retain native Back and existing panes',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+ const css=read('src/neon-p57a-profile-shell.css'),main=read('src/main.js'),verify=read('scripts/verify-theme-assets.mjs');
+ assert.ok(main.indexOf("import './neon-p57a-profile-shell.css'")>main.indexOf("import './neon-p55-profile-polish.css'"));
+ assert.ok(css.includes(':root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden]))'));
+ assert.ok(css.includes('neon-profile-chamber.webp'));assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
+ assert.ok(css.includes('> .section-brand'));assert.ok(css.includes('> button[data-page="skin-page"] {display:none!important;}'));
+ assert.ok(css.includes('backdrop-filter:none!important'));assert.ok(css.includes('overflow-y:auto!important'));
+ assert.ok(!css.includes('#page-back'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
+ assert.ok(verify.includes('neon-profile-chamber.webp'));assert.ok(verify.includes('f8fdc488eb61a46f8eb08ab4e801eb4781461bbf7ad022c969ead461270d58c9'));
+});
