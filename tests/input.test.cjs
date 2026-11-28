@@ -1072,7 +1072,7 @@ test('P5.7a shell and asset verification are scoped to visible Core Neon Profile
  assert.ok(css.includes('> .section-brand'));assert.ok(css.includes('> button[data-page="skin-page"] {display:none!important;}'));
  assert.ok(css.includes('backdrop-filter:none!important'));assert.ok(css.includes('overflow-y:auto!important'));
  assert.ok(!css.includes('#page-back'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
- assert.ok(verify.includes('neon-profile-chamber.webp'));assert.ok(verify.includes('f8fdc488eb61a46f8eb08ab4e801eb4781461bbf7ad022c969ead461270d58c9'));
+ assert.ok(verify.includes('neon-profile-chamber.webp'));assert.ok(verify.includes('14dfce73d542ee74ceb0563fdc8f2aee1e006d691cb0f01cd32df72696bee3a6'));
 });
 
 

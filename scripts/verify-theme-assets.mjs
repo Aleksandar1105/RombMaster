@@ -42,7 +42,7 @@ for(const id of skins.filter(id=>!['neon','royal','obsidian-neon','celestial-voi
 for(const name of [...references,...master,...legacy]){
   try{
     const relative=join('assets','premium',name), data=readFileSync(join(root,'src','public',relative));
-    if(name==='master/neon-profile-chamber.webp' && hash(data)!=='f8fdc488eb61a46f8eb08ab4e801eb4781461bbf7ad022c969ead461270d58c9')throw Error('Profile chamber must match approved portrait WebP SHA256');
+    if(name==='master/neon-profile-chamber.webp' && hash(data)!=='14dfce73d542ee74ceb0563fdc8f2aee1e006d691cb0f01cd32df72696bee3a6')throw Error('Profile chamber must match approved portrait WebP SHA256');
     if(name.endsWith('.webp')){
       if(data.length<20||data.subarray(0,4).toString()!=='RIFF'||data.subarray(8,12).toString()!=='WEBP'||data.readUInt32LE(4)+8!==data.length)throw Error('Invalid WebP container');
     }else if(!/<svg[\s>]/.test(data.toString('utf8')))throw Error('Invalid SVG document');
