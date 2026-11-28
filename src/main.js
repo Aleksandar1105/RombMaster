@@ -62,6 +62,7 @@ import './neon-p57c-statistics-trophies.css';
 import './neon-p57d-profile-feedback.css';
 import './neon-p59-profile-final.css';
 import './neon-p510-profile-refinement.css';
+import './neon-p511-profile-polish.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -94,6 +95,10 @@ const el = id => document.getElementById(id);
 if(coreEdition){
     el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'));
     el('rm-player-management').append(el('reset-career-btn'));
+    const panel=el('rm-player-management-panel');
+    panel.append(el('rm-profile-name-row'),el('reset-career-btn'),el('delete-player-btn'),el('delete-player-note'),el('rm-management-close'));
+    // Move the single existing management UI out of the bounded scroll shell.
+    document.body?.append(el('rm-player-management'));
     el('reset-career-btn').hidden=true;
     el('rm-stat-draws-row').hidden=true;
     el('rm-profile-brain-cell').hidden=false;
@@ -180,7 +185,7 @@ function paginateRows(rows,page,size,prevId,nextId,labelId){
 function renderAchievementPage(){
     const rows=Array.from(el('achievement-list').children||[]);
     const size=coreEdition&&window.innerWidth>=360
-        ? (window.innerHeight<820?3:6)
+        ? (window.innerHeight<740?3:6)
         : (window.innerHeight<560?2:window.innerHeight<740?4:6);
     const result=paginateRows(rows,achievementPage,size,'profile-achievements-prev','profile-achievements-next','profile-achievements-label');
     if(coreEdition)el('achievement-list').dataset.pageSize=String(size);
@@ -262,12 +267,26 @@ function profileSuccess(target,message){
 }
 function setManagePlayer(show=false){
     if(!coreEdition)return;
-    clearProfileToast();
+    const wasOpen=managingPlayer,modal=el('rm-player-management');
     managingPlayer=Boolean(show)&&!creatingPlayer;
-    el('rm-player-management').hidden=!managingPlayer;
+    if(managingPlayer!==wasOpen){
+        clearProfileToast();
+        if(managingPlayer){
+            const panel=el('rm-player-management-panel');
+            el('rm-management-player-name').textContent=el('identity-name').textContent;
+            el('profile-feedback').textContent='';
+            panel.append(el('profile-feedback'));
+        }else{
+            el('rm-profile-body').append(el('profile-feedback'));
+        }
+    }
+    modal.hidden=!managingPlayer;
+    ui.viewMenu.inert=managingPlayer;
     el('reset-career-btn').hidden=!managingPlayer;
     el('profile-manage-toggle').setAttribute('aria-expanded',String(managingPlayer));
-    el('profile-manage-toggle').textContent=managingPlayer?'Close management':'Manage player';
+    el('profile-manage-toggle').textContent='Manage player';
+    if(managingPlayer&&!wasOpen)el('rm-management-close').focus?.();
+    else if(wasOpen&&!managingPlayer&&!el('player-settings').hidden)el('profile-manage-toggle').focus?.();
 }
 function setCreatePlayer(show=false){
     clearProfileToast();
@@ -308,6 +327,16 @@ bindPage('skin-detail-prev',()=>setSkinDetailScreen(skinDetailScreen-1));
 bindPage('skin-detail-next',()=>setSkinDetailScreen(skinDetailScreen+1));
 bindPage('profile-create-toggle',()=>setCreatePlayer(!creatingPlayer));
 bindPage('profile-manage-toggle',()=>setManagePlayer(!managingPlayer));
+bindPage('rm-management-close',()=>setManagePlayer(false));
+el('rm-player-management').addEventListener('keydown',event=>{
+    if(!managingPlayer||confirmDialog.isOpen()||!el('career-reset-modal').hidden)return;
+    if(event.key==='Escape'){event.preventDefault();setManagePlayer(false);return;}
+    if(event.key!=='Tab')return;
+    const controls=['profile-name','save-profile-btn','reset-career-btn','delete-player-btn','rm-management-close'].map(el).filter(n=>!n.disabled&&!n.hidden);
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+});
 bindPage('profile-stats-toggle',()=>{achievementPage=0;setAchievementView(!achievementView);});
 bindPage('profile-achievements-prev',()=>{achievementPage--;renderAchievementPage();});
 bindPage('profile-achievements-next',()=>{achievementPage++;renderAchievementPage();});
@@ -326,6 +355,7 @@ window.addEventListener('resize',()=>{if(!el('player-settings').hidden){renderAv
 function showHome() {
     if(document.documentElement?.dataset) delete document.documentElement.dataset.rmIntroSettled;
     clearProfileToast();
+    if(coreEdition&&managingPlayer)setManagePlayer(false);
     readQuickSetup();
     renderQuickSetup();
     arcade?.leave();
@@ -1418,6 +1448,7 @@ el('delete-player-btn').onclick=()=>{
             if(!canDeletePlayerHere()||fresh.status!=='ready'||fresh.index.activeId!==id
                 ||current.status!=='ready'||current.profile.name!==name){
                 localPlayerFeedback.textContent='Deletion cancelled: the selected player or screen changed.';
+                if(managingPlayer)profileFeedback.textContent=localPlayerFeedback.textContent;
                 return;
             }
             // Clear previous board BEFORE committing the active-slot change.
@@ -1432,6 +1463,7 @@ el('delete-player-btn').onclick=()=>{
             }else{
                 refreshPlayerChooser();Game.refreshSavedGame();
                 localPlayerFeedback.textContent='Could not delete player. Existing profiles were preserved.';
+                if(managingPlayer)profileFeedback.textContent=localPlayerFeedback.textContent;
             }
         }
     });
@@ -1493,7 +1525,10 @@ el('game-sound-btn').onclick = () => setComfort({ sound: !soundToggle.checked, h
 // progression to a reset profile. Unknown saves are never destroyed.
 const careerResetModal = el('career-reset-modal');
 careerResetModal.hidden = true;
-const closeCareerReset = () => { careerResetModal.hidden = true; };
+const closeCareerReset = () => {
+    careerResetModal.hidden = true;
+    if(coreEdition&&managingPlayer)el('reset-career-btn').focus?.();
+};
 el('reset-career-btn').onclick = () => {
     clearProfileToast();
     const profile = ProfileStore.read();
@@ -1531,6 +1566,7 @@ el('career-reset-confirm').onclick = () => {
     // Choose the newly unlocked first stage and repaint local-only statistics.
     careerSelect.value = '1';
     refreshCareer();
+    if(coreEdition&&managingPlayer)setManagePlayer(false);
     profileSuccess(profileFeedback,'Career restarted at Level 1. Name, avatar and other modes were kept.');
 };
 el('save-profile-btn').onclick = () => {
@@ -1543,6 +1579,7 @@ el('save-profile-btn').onclick = () => {
     } else if (state.status === 'ready') {
         if(coreEdition)refreshPlayerChooser();
         refreshCareer();
+        if(coreEdition&&managingPlayer)setManagePlayer(false);
         profileSuccess(profileFeedback,'Name saved on this device.');
     } else {
         profileFeedback.textContent = 'Could not save. Existing profile data was preserved.';

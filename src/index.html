@@ -338,15 +338,20 @@
                         </div>
                         <p id="local-player-feedback" class="profile-feedback" role="status" aria-live="polite"></p>
                     </div>
-                    <div class="profile-name-row">
+                    <div id="rm-profile-name-row" class="profile-name-row">
                         <input id="profile-name" type="text" maxlength="18" placeholder="Player name"
                             aria-label="Your player name" autocomplete="nickname">
                         <button id="save-profile-btn" type="button" class="btn-secondary">Save</button>
                     </div>
-                    <button id="profile-manage-toggle" type="button" class="btn-secondary" hidden aria-controls="rm-player-management" aria-expanded="false">Manage player</button>
+                    <button id="profile-manage-toggle" type="button" class="btn-secondary" hidden aria-controls="rm-player-management" aria-haspopup="dialog" aria-expanded="false">Manage player</button>
                     <div id="rm-player-management" hidden>
-                        <button id="delete-player-btn" type="button" class="btn-secondary" disabled>Delete player</button>
-                        <p id="delete-player-note">The built-in Guest profile cannot be deleted.</p>
+                        <div id="rm-player-management-panel" role="dialog" aria-modal="true" aria-labelledby="rm-management-title">
+                            <h2 id="rm-management-title">Manage player</h2>
+                            <p id="rm-management-player-name"></p>
+                            <button id="delete-player-btn" type="button" class="btn-secondary" disabled>Delete player</button>
+                            <p id="delete-player-note">The built-in Guest profile cannot be deleted.</p>
+                            <button id="rm-management-close" type="button" class="btn-secondary">Close</button>
+                        </div>
                     </div>
                     </div>
                     <div class="profile-pane" data-profile-pane="avatar">

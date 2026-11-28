@@ -1252,7 +1252,7 @@ test('P5.10 Core portrait galleries reduce page sizes for smaller heights and re
  h.el('profile').click();
  assert.equal(h.el('character-grid').children.filter(c=>!c.hidden).length,3);
  h.el('profile-stats-toggle').click();
- assert.equal(h.el('achievement-list').children.filter(c=>!c.hidden).length,3);
+ assert.equal(h.el('achievement-list').children.filter(c=>!c.hidden).length,6);
  assert.equal(h.el('achievement-list').children.length,18);
  assert.equal(h.el('character-grid').children.length,25);
 });
@@ -1264,4 +1264,44 @@ test('P5.10 Profile shell separates fixed header and true equal grid from scroll
  assert.ok(css.includes('overflow-y:auto!important'));assert.ok(css.includes('justify-content:center!important'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
  assert.ok(main.includes("el('rm-player-management').append(el('reset-career-btn'))"));
+});
+
+
+test('P5.11 management popup is modal, closes with explicit Close or Android Back, and preserves storage',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});p56Open(h);
+ const before=JSON.stringify([...h.storage]);
+ h.el('profile-manage-toggle').click();
+ assert.equal(h.el('rm-player-management').hidden,false);
+ assert.equal(h.el('view-menu').inert,true);
+ assert.equal(h.el('rm-management-player-name').textContent,h.el('identity-name').textContent);
+ assert.equal(h.el('reset-career-btn').hidden,false);
+ assert.equal(h.el('delete-player-btn').disabled,true);
+ h.el('rm-management-close').click();
+ assert.equal(h.el('rm-player-management').hidden,true);
+ assert.equal(h.el('view-menu').inert,false);
+ h.el('profile-manage-toggle').click();h.nativeEvents.back();
+ assert.equal(h.el('rm-player-management').hidden,true);
+ assert.equal(h.el('view-menu').inert,false);
+ assert.equal(JSON.stringify([...h.storage]),before);
+});
+test('P5.11 management rename failure stays open; valid rename closes and retains other data',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});p56Open(h);
+ h.el('profile-manage-toggle').click();
+ h.el('profile-name').value='';h.el('save-profile-btn').click();
+ assert.equal(h.el('rm-player-management').hidden,false);
+ assert.match(h.el('profile-feedback').textContent,/Choose a name/);
+ h.el('profile-name').value='Renamed';h.el('save-profile-btn').click();
+ assert.equal(h.el('rm-player-management').hidden,true);
+ assert.equal(h.el('view-menu').inert,false);
+ assert.equal(h.el('identity-name').textContent,'Renamed');
+});
+test('P5.11 fixed character tracks, top-level dialog, six trophies on ordinary portrait screens',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p511-profile-polish.css'),main=read('src/main.js'),html=read('src/index.html');
+ assert.ok(main.indexOf("import './neon-p511-profile-polish.css'")>main.indexOf("import './neon-p510-profile-refinement.css'"));
+ assert.ok(css.includes('grid-template-rows:var(--rm-portrait-size) 2.4em 2.6em!important'));
+ assert.ok(css.includes('height:var(--rm-card-h)!important'));assert.ok(css.includes('grid-row:3!important'));
+ assert.ok(html.includes('role="dialog" aria-modal="true" aria-labelledby="rm-management-title"'));
+ assert.ok(main.includes("document.body?.append(el('rm-player-management'))"));
+ assert.ok(main.includes('window.innerHeight<740?3:6'));assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
 });
