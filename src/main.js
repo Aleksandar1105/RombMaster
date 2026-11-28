@@ -58,6 +58,7 @@ import './neon-p54-statistics.css';
 import './neon-p55-profile-polish.css';
 import './neon-p57a-profile-shell.css';
 import './neon-p57b-identity-collection.css';
+import './neon-p57c-statistics-trophies.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -169,13 +170,16 @@ function paginateRows(rows,page,size,prevId,nextId,labelId){
 }
 function renderAchievementPage(){
     const rows=Array.from(el('achievement-list').children||[]);
-    const size=window.innerHeight<560?2:window.innerHeight<740?4:6;
+    const size=coreEdition&&window.innerWidth>=360
+        ? (window.innerHeight<740?3:6)
+        : (window.innerHeight<560?2:window.innerHeight<740?4:6);
     const result=paginateRows(rows,achievementPage,size,'profile-achievements-prev','profile-achievements-next','profile-achievements-label');
     achievementPage=result.current;
     if(coreEdition)el('profile-achievement-pager').hidden=result.count===1;
 }
 function setAchievementView(show=false){
     achievementView=show;el('profile-stat-grid').hidden=show;el('profile-achievements-page').hidden=!show;
+    if(coreEdition)el('rm-stat-achievement-preview').hidden=show||el('profile-stats-toggle').disabled;
     el('profile-stats-toggle').textContent=coreEdition
         ? (show?'Statistics':'View achievements')
         : (show?'‹ Statistics':'View achievements ›');
@@ -1077,6 +1081,9 @@ function renderProfileStatistics(summary) {
         trophies.hidden=!summary;trophies.max=Math.max(1,summary?.achievements.length??0);
         trophies.value=summary?.earnedAchievements??0;
         el('profile-stats-toggle').disabled=!summary;
+        el('rm-stat-achievement-preview').hidden=!summary||achievementView;
+        el('rm-stat-achievement-preview-count').textContent=summary
+            ? summary.earnedAchievements+' / '+summary.achievements.length : '—';
         if(!summary)setAchievementView(false);
     }
     const achievementList=el('achievement-list');

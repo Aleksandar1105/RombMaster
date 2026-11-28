@@ -1107,3 +1107,40 @@ test('P5.7b identity and collection presentation is isolated to Core Profile and
  assert.ok(css.includes('#profile-manage-toggle[hidden]'));assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(html.includes('aria-controls="rm-player-management"'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
 });
+
+
+test('P5.7c live achievement preview follows actual profile and hides in the gallery without changing storage',async()=>{
+ const profile=JSON.stringify({version:1,name:'Veteran',xp:300,unlockedLevel:2,stars:{1:3},stats:{played:3,wins:2,draws:0,losses:1}});
+ const h=await boot({coreEdition:true,autoStart:false,storage:new Map([['rombmaster_profile_v1',profile]])});
+ assert.equal(h.el('rm-stat-achievement-preview').hidden,false);
+ assert.equal(h.el('rm-stat-achievement-preview-count').textContent,'1 / 18');
+ const before=h.storage.get('rombmaster_profile_v1');
+ h.el('profile-stats-toggle').click();
+ assert.equal(h.el('rm-stat-achievement-preview').hidden,true);
+ h.el('profile-stats-toggle').click();
+ assert.equal(h.el('rm-stat-achievement-preview').hidden,false);
+ assert.equal(h.storage.get('rombmaster_profile_v1'),before);
+ p56Create(h,'Second');
+ assert.equal(h.el('rm-stat-achievement-preview-count').textContent,'0 / 18');
+});
+test('P5.7c all 18 actual Core achievements have distinct local vector medals, preserving gallery thresholds',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});
+ const rows=h.el('achievement-list').children, css=fs.readFileSync(path.join(__dirname,'../src/neon-p57c-statistics-trophies.css'),'utf8');
+ assert.equal(rows.length,18);
+ const icons=rows.map(row=>{
+   const line=css.split('\n').find(l=>l.includes('li[data-achievement="'+row.dataset.achievement+'"]'));
+   assert.ok(line,'Missing medal for '+row.dataset.achievement);
+   return line.split('--rm-medal-icon:')[1];
+ });
+ assert.equal(new Set(icons).size,18);
+ assert.ok(icons.every(v=>v.includes('data:image/svg+xml,')));
+});
+test('P5.7c statistics and trophy refinements are scoped, compact and preserve existing reset and hidden controls',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+ const css=read('src/neon-p57c-statistics-trophies.css'),main=read('src/main.js'),html=read('src/index.html');
+ assert.ok(main.indexOf("import './neon-p57c-statistics-trophies.css'")>main.indexOf("import './neon-p57b-identity-collection.css'"));
+ assert.ok(css.includes(':has(#profile-section-stats:checked)'));
+ assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
+ assert.ok(css.includes('#rm-stat-achievement-preview[hidden]'));assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(html.includes('id="reset-career-btn"'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
+});
