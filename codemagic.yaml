@@ -171,3 +171,40 @@ workflows:
           chmod 700 "$ASKPASS"
           GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
           echo "FONT PUSH: PASS"
+
+  rombmaster-profile-import:
+    name: RombMaster Profile Background Import
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    environment:
+      groups:
+        - rombmaster_asset_write
+    scripts:
+      - name: Import verified Profile background
+        script: |
+          set -eu
+          test "$CM_BRANCH" = "feat/android-closed-test-core"
+          test "$(git rev-parse HEAD)" = "$CM_COMMIT"
+          test -n "${ROMBMASTER_ASSET_TOKEN:-}"
+          test -z "$(git status --porcelain)"
+          p="src/public/assets/premium/master/neon-profile-chamber.webp"
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 120 "https://gcdn.picsart.com/picsart-mcp/391c155d-6a3d-4a03-b319-96a8dd4ca014.webp" -o "$tmp"
+          test "$(wc -c < "$tmp" | tr -d ' ')" = 103938
+          printf '%s  %s\n' '14dfce73d542ee74ceb0563fdc8f2aee1e006d691cb0f01cd32df72696bee3a6' "$tmp" | shasum -a 256 -c -
+          cp "$tmp" "$p"
+          node scripts/verify-theme-assets.mjs
+          git add -- "$p"
+          test -z "$(git diff --name-only)"
+          test -z "$(git ls-files --others --exclude-standard)"
+          if git diff --cached --quiet; then echo "PROFILE ASSET ALREADY CURRENT"; exit 0; fi
+          test "$(git diff --cached --name-only)" = "$p"
+          git -c user.name="RombMaster Asset Bot" -c user.email="rombmaster-assets@users.noreply.github.com" commit -m "chore(assets): import verified Neon Profile Chamber [skip ci]"
+          export GIT_TERMINAL_PROMPT=0
+          ASKPASS="$(mktemp)"
+          trap 'rm -f "$tmp" "$ASKPASS"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) printf "%s\\n" "x-access-token";; *) printf "%s\\n" "$ROMBMASTER_ASSET_TOKEN";; esac' > "$ASKPASS"
+          chmod 700 "$ASKPASS"
+          GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
+          echo "PROFILE ASSET PUSH: PASS"
