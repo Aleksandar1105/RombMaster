@@ -60,6 +60,7 @@ import './neon-p57a-profile-shell.css';
 import './neon-p57b-identity-collection.css';
 import './neon-p57c-statistics-trophies.css';
 import './neon-p57d-profile-feedback.css';
+import './neon-p59-profile-final.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -184,7 +185,11 @@ function renderAchievementPage(){
 function setAchievementView(show=false){
     clearProfileToast();
     achievementView=show;el('profile-stat-grid').hidden=show;el('profile-achievements-page').hidden=!show;
-    if(coreEdition)el('rm-stat-achievement-preview').hidden=show||el('profile-stats-toggle').disabled;
+    if(coreEdition){
+        el('rm-stat-achievement-preview').hidden=show||el('profile-stats-toggle').disabled;
+        el('reset-career-btn').hidden=show;
+        el('rm-profile-stats-heading').textContent=show?'Achievements':'Career Statistics';
+    }
     el('profile-stats-toggle').textContent=coreEdition
         ? (show?'Statistics':'View achievements')
         : (show?'‹ Statistics':'View achievements ›');
@@ -1204,7 +1209,12 @@ const refreshCareer = () => {
     if (coreEdition) {
         summary.achievements = summary.achievements.filter(({id}) =>
             !(id.startsWith('boss-') && Number(id.slice(5)) > campaignLimit) &&
-            !(id.startsWith('stars-') && Number(id.slice(6)) > campaignLimit * 3));
+            !(id.startsWith('stars-') && Number(id.slice(6)) > campaignLimit * 3))
+            .map(item=>{
+                if(!item.id.startsWith('boss-'))return item;
+                const rival=careerWorld(Number(item.id.slice(5)),true);
+                return rival?{...item,title:rival.rival+' defeated'}:item;
+            });
         summary.earnedAchievements = summary.achievements.filter(item => item.earned).length;
     }
     refreshPremiumHome(p, summary);

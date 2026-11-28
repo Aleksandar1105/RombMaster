@@ -1193,3 +1193,35 @@ test('P5.7d scoped transient feedback and neutral fallback preserve legacy Draw 
  assert.ok(result.includes("overlay.dataset.outcome = 'neutral'"));assert.ok(result.includes("title.textContent = 'Match complete'"));
  assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
 });
+
+
+test('P5.9 Core gallery hides Reset and restores it in Statistics, keeping data intact',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});
+ const before=JSON.stringify([...h.storage]);
+ h.el('profile-stats-toggle').click();
+ assert.equal(h.el('reset-career-btn').hidden,true);
+ assert.equal(h.el('rm-profile-stats-heading').textContent,'Achievements');
+ h.el('profile-stats-toggle').click();
+ assert.equal(h.el('reset-career-btn').hidden,false);
+ assert.equal(h.el('rm-profile-stats-heading').textContent,'Career Statistics');
+ assert.equal(JSON.stringify([...h.storage]),before);
+});
+test('P5.9 Core rival trophy labels follow actual level opponent, keeping 18 IDs and old thresholds',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});
+ const rows=h.el('achievement-list').children;
+ assert.equal(rows.length,18);
+ const a=rows.find(r=>r.dataset.achievement==='boss-10'),b=rows.find(r=>r.dataset.achievement==='boss-25');
+ assert.equal(a.children[1].textContent,'Trickster defeated');
+ assert.equal(a.children[2].textContent,'Win Career level 10');
+ assert.equal(b.children[1].textContent,'Grandmaster defeated');
+ assert.equal(b.children[2].textContent,'Win Career level 25');
+ assert.equal(a.className,'locked');assert.equal(b.className,'locked');
+});
+test('P5.9 Profile final shell explicitly overrides layered layout, scopes dialogs and preserves motion preferences',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p59-profile-final.css'),main=read('src/main.js');
+ assert.ok(main.indexOf("import './neon-p59-profile-final.css'")>main.indexOf("import './neon-p57d-profile-feedback.css'"));
+ assert.ok(css.includes('@layer neonControls'));assert.ok(css.includes('grid-template-columns:70px minmax(0,1fr) 70px!important'));
+ assert.ok(css.includes('justify-self:stretch!important'));assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))!important'));
+ assert.ok(css.includes('#reset-career-btn[hidden]'));assert.ok(css.includes('#player-settings:not([hidden])'));
+ assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('background-image:url'));
+});
