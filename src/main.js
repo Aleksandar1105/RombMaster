@@ -61,6 +61,7 @@ import './neon-p57b-identity-collection.css';
 import './neon-p57c-statistics-trophies.css';
 import './neon-p57d-profile-feedback.css';
 import './neon-p59-profile-final.css';
+import './neon-p510-profile-refinement.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -92,7 +93,10 @@ const el = id => document.getElementById(id);
 // Put navigation before identity in Core only, preserving native radio and DOM reading order.
 if(coreEdition){
     el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'));
+    el('rm-player-management').append(el('reset-career-btn'));
+    el('reset-career-btn').hidden=true;
     el('rm-stat-draws-row').hidden=true;
+    el('rm-profile-brain-cell').hidden=false;
 }
 const ui = {
     viewMenu: el('view-menu'),
@@ -176,9 +180,10 @@ function paginateRows(rows,page,size,prevId,nextId,labelId){
 function renderAchievementPage(){
     const rows=Array.from(el('achievement-list').children||[]);
     const size=coreEdition&&window.innerWidth>=360
-        ? (window.innerHeight<740?3:6)
+        ? (window.innerHeight<820?3:6)
         : (window.innerHeight<560?2:window.innerHeight<740?4:6);
     const result=paginateRows(rows,achievementPage,size,'profile-achievements-prev','profile-achievements-next','profile-achievements-label');
+    if(coreEdition)el('achievement-list').dataset.pageSize=String(size);
     achievementPage=result.current;
     if(coreEdition)el('profile-achievement-pager').hidden=result.count===1;
 }
@@ -187,7 +192,7 @@ function setAchievementView(show=false){
     achievementView=show;el('profile-stat-grid').hidden=show;el('profile-achievements-page').hidden=!show;
     if(coreEdition){
         el('rm-stat-achievement-preview').hidden=show||el('profile-stats-toggle').disabled;
-        el('reset-career-btn').hidden=show;
+        el('reset-career-btn').hidden=!managingPlayer;
         el('rm-profile-stats-heading').textContent=show?'Achievements':'Career Statistics';
     }
     el('profile-stats-toggle').textContent=coreEdition
@@ -195,17 +200,37 @@ function setAchievementView(show=false){
         : (show?'‹ Statistics':'View achievements ›');
     if(coreEdition)el('profile-stats-toggle').setAttribute('aria-expanded',String(show));
     if(show)renderAchievementPage();
+    if(coreEdition)el('rm-profile-body').scrollTop=0;
+}
+// Decode original local portraits on opening Profile, never blocking navigation.
+const profilePortraitCache=new Map();
+function warmProfilePortraits(){
+    if(!coreEdition||typeof Image!=='function')return;
+    for(const c of CHARACTERS){
+        if(profilePortraitCache.has(c.id))continue;
+        const img=new Image();
+        profilePortraitCache.set(c.id,img);
+        img.src=c.art;
+        if(typeof img.decode==='function')img.decode().catch(()=>{});
+    }
 }
 function renderAvatarPage(){
     const filter=el('character-filter')?.value||'all';
     document.querySelectorAll('.rm-character-categories input').forEach(input=>{input.checked=input.value===filter;});
     const all=Array.from(document.querySelectorAll('[data-profile-avatar]'));
     const rows=all.filter(row=>filter==='all'||(filter==='owned'?row.dataset.entitlement==='owned':getCharacter(row.dataset.profileAvatar)?.category===filter));
-    all.forEach(row=>{row.hidden=true;});
+    const eligible=new Set(rows);
+    all.forEach(row=>{if(!eligible.has(row))row.hidden=true;});
     if(el('character-empty'))el('character-empty').hidden=rows.length!==0;
     // Match the actual grid columns; no incomplete second row at short heights.
     const w=window.innerWidth,h=window.innerHeight;
-    const size=h<=540?(w>=600?6:2):h<700?(w>=600?4:3):(w>=600?8:6);
+    const size=coreEdition
+        ? (h<=540?(w>=600?4:2):h<780?(w>=600?4:3):(w>=600?8:6))
+        : (h<=540?(w>=600?6:2):h<700?(w>=600?4:3):(w>=600?8:6));
+    if(coreEdition){
+        const grid=document.querySelector('.premium-avatar-grid');
+        if(grid)grid.dataset.pageSize=String(size);
+    }
     if(el('character-count')){
         const owned=all.filter(row=>row.dataset.entitlement==='owned').length;
         el('character-count').textContent=filter==='all'?owned+' / '+all.length+' owned':rows.length+' / '+all.length;
@@ -240,6 +265,7 @@ function setManagePlayer(show=false){
     clearProfileToast();
     managingPlayer=Boolean(show)&&!creatingPlayer;
     el('rm-player-management').hidden=!managingPlayer;
+    el('reset-career-btn').hidden=!managingPlayer;
     el('profile-manage-toggle').setAttribute('aria-expanded',String(managingPlayer));
     el('profile-manage-toggle').textContent=managingPlayer?'Close management':'Manage player';
 }
@@ -251,7 +277,11 @@ function setCreatePlayer(show=false){
     el('rm-player-chooser').hidden=show;
     el('local-player-feedback').textContent='';
     const nameRow=el('profile-name')?.parentElement;if(nameRow)nameRow.hidden=show;
-    if(coreEdition){setManagePlayer(false);el('profile-manage-toggle').hidden=show;}
+    if(coreEdition){
+        el('player-settings').dataset.creating=String(show);
+        setManagePlayer(false);el('profile-manage-toggle').hidden=show;
+        el('rm-profile-body').scrollTop=0;
+    }
 }
 function backSubpage(){
     if(el('menu-page').hidden)return false;
@@ -287,10 +317,10 @@ if(el('character-filter'))el('character-filter').onchange=()=>{avatarPage=0;rend
 document.querySelectorAll('.rm-character-categories input').forEach(input=>{input.onchange=()=>{if(input.checked){el('character-filter').value=input.value;avatarPage=0;renderAvatarPage();}};});
 if(el('profile-section-avatar'))el('profile-section-avatar').onchange=()=>{
     avatarPage=0;renderAvatarPage();
-    if(coreEdition&&el('profile-section-avatar').checked){setCreatePlayer(false);ui.viewMenu.scrollTop=0;}
+    if(coreEdition&&el('profile-section-avatar').checked){setCreatePlayer(false);warmProfilePortraits();el('rm-profile-body').scrollTop=0;ui.viewMenu.scrollTop=0;}
 };
 if(coreEdition)for(const id of ['profile-section-players','profile-section-stats']){
-    const tab=el(id);if(tab)tab.onchange=()=>{if(tab.checked){clearProfileToast();if(id==='profile-section-stats')setCreatePlayer(false);ui.viewMenu.scrollTop=0;}};
+    const tab=el(id);if(tab)tab.onchange=()=>{if(tab.checked){clearProfileToast();if(id==='profile-section-stats')setCreatePlayer(false);el('rm-profile-body').scrollTop=0;ui.viewMenu.scrollTop=0;}};
 }
 window.addEventListener('resize',()=>{if(!el('player-settings').hidden){renderAvatarPage();if(achievementView)renderAchievementPage();}});
 function showHome() {
@@ -346,7 +376,7 @@ document.querySelectorAll('[data-page]').forEach(button => {
         if(selected==='career-page')setCareerScreen(0);
         if(selected==='player-settings'){
             setCreatePlayer(false);
-            if(coreEdition){el('profile-section-players').checked=true;el('profile-section-avatar').checked=false;el('profile-section-stats').checked=false;}
+            if(coreEdition){el('profile-section-players').checked=true;el('profile-section-avatar').checked=false;el('profile-section-stats').checked=false;warmProfilePortraits();}
             refreshPlayerChooser();setAchievementView(false);avatarPage=0;el('character-filter').value='all';refreshCareer();renderAvatarPage();
         }
         if (selected === 'quick-settings') {
@@ -1091,7 +1121,9 @@ function renderProfileOverview(profile, summary, walletState) {
     if (!overview || !level) return;
     overview.hidden = level.hidden = !profile || !summary;
     level.textContent = profile ? 'Level ' + profile.unlockedLevel : '';
+    const daily=profile?DailyProgress.read(localDateKey()):null;
     const values = {
+        'rm-profile-brain': daily?.status==='ready'?daily.progress.brainPoints:'—',
         'rm-profile-coins': walletState?.status === 'ready' ? walletBalance(walletState.wallet).toLocaleString('en-US') : '—',
         'rm-profile-xp': profile?.xp ?? '—',
         'rm-profile-stars': summary?.totalStars ?? '—',
@@ -1251,6 +1283,7 @@ const refreshPlayerChooser = () => {
         const target=id&&id!=='guest'?ProfileStore.readSlot(id):null;
         deleteButton.disabled=slots.status!=='ready'||id==='guest'||target?.status!=='ready'||Boolean(slots.index?.pendingDelete);
         el('rm-player-management').hidden=creatingPlayer||!managingPlayer;
+        el('reset-career-btn').hidden=creatingPlayer||!managingPlayer;
         el('profile-manage-toggle').disabled=slots.status!=='ready';
         el('delete-player-note').textContent=slots.index?.pendingDelete
             ? 'Player removed; storage cleanup is pending. Reopen Profile to retry.'
@@ -1292,7 +1325,8 @@ const refreshPlayerChooser = () => {
             const label=p.status==='ready'||p.status==='empty'?p.profile.name:'Unreadable player';
             const button=document.createElement('button');
             button.type='button';button.className='rm-player-option';
-            button.textContent=label+(id==='guest'?' (Guest)':'');
+            button.textContent=label;
+            if(id==='guest')button.setAttribute('aria-label',label+', built-in player');
             button.dataset.slot=id;
             if(coreEdition)button.dataset.avatar=p.profile?.avatar||'';
             button.setAttribute('aria-pressed',String(id===slots.index.activeId));

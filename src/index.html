@@ -307,21 +307,23 @@
                 <section id="player-settings" class="home-drawer" hidden>
                     <button type="button" data-page="skin-page" class="btn-secondary">Skin Store &amp; Collection</button>
                     <div id="rm-profile-content" class="home-drawer-content">
+                    <div id="rm-profile-body" style="display:contents">
                     <div class="identity-banner"><span id="identity-art" aria-hidden="true"></span><strong id="identity-name"></strong><small id="rm-profile-level" hidden></small></div><div class="career-heading"><span>PLAYER PROFILE</span><span id="career-xp">0 XP</span></div>
                     <section id="rm-profile-overview" hidden aria-label="Player progress">
                         <div class="rm-profile-metrics">
                             <div><strong id="rm-profile-coins">—</strong><span>Coins</span></div>
                             <div><strong id="rm-profile-xp">—</strong><span>XP</span></div>
                             <div><strong id="rm-profile-stars">—</strong><span>Stars</span></div>
+                            <div id="rm-profile-brain-cell" hidden><strong id="rm-profile-brain">—</strong><span>Brain Points</span></div>
                         </div>
                         <div class="rm-profile-progress-label"><label for="rm-profile-progress">Career progress</label><strong id="rm-profile-cleared">—</strong></div>
                         <progress id="rm-profile-progress" max="30" value="0" aria-label="Career progress"></progress>
                     </section>
                     <fieldset id="rm-profile-tabs" class="profile-switcher">
                         <legend class="profile-switcher-legend">Profile sections</legend>
-                        <label><input type="radio" name="profile-section" id="profile-section-players" checked><span>Players</span></label>
+                        <div id="rm-profile-tab-grid" style="display:contents"><label><input type="radio" name="profile-section" id="profile-section-players" checked><span>Players</span></label>
                         <label><input type="radio" name="profile-section" id="profile-section-avatar"><span>Characters</span></label>
-                        <label><input type="radio" name="profile-section" id="profile-section-stats"><span>Statistics</span></label>
+                        <label><input type="radio" name="profile-section" id="profile-section-stats"><span>Statistics</span></label></div>
                     </fieldset>
                     <div class="profile-pane" data-profile-pane="players">
                     <div class="local-player-toolbar">
@@ -385,6 +387,7 @@
                         <nav id="profile-achievement-pager" class="rm-page-nav" aria-label="Achievement pages"><button id="profile-achievements-prev" type="button">‹ Prev</button><span id="profile-achievements-label"></span><button id="profile-achievements-next" type="button">Next ›</button></nav></div><p class="career-stats-note">Statistics are for Career Mode on this device only.</p>
                     </details>
                     <button id="reset-career-btn" type="button" class="btn-secondary career-reset-trigger">Reset Career Progress</button>
+                    </div>
                     </div>
                     </div>
                 </section>

@@ -1195,15 +1195,17 @@ test('P5.7d scoped transient feedback and neutral fallback preserve legacy Draw 
 });
 
 
-test('P5.9 Core gallery hides Reset and restores it in Statistics, keeping data intact',async()=>{
+test('P5.10 Core gallery and Statistics hide Reset; Manage player restores it, keeping data intact',async()=>{
  const h=await boot({coreEdition:true,autoStart:false});
  const before=JSON.stringify([...h.storage]);
  h.el('profile-stats-toggle').click();
  assert.equal(h.el('reset-career-btn').hidden,true);
  assert.equal(h.el('rm-profile-stats-heading').textContent,'Achievements');
  h.el('profile-stats-toggle').click();
- assert.equal(h.el('reset-career-btn').hidden,false);
+ assert.equal(h.el('reset-career-btn').hidden,true);
  assert.equal(h.el('rm-profile-stats-heading').textContent,'Career Statistics');
+ h.el('profile-manage-toggle').click();assert.equal(h.el('reset-career-btn').hidden,false);
+ h.el('profile-manage-toggle').click();assert.equal(h.el('reset-career-btn').hidden,true);
  assert.equal(JSON.stringify([...h.storage]),before);
 });
 test('P5.9 Core rival trophy labels follow actual level opponent, keeping 18 IDs and old thresholds',async()=>{
@@ -1224,4 +1226,42 @@ test('P5.9 Profile final shell explicitly overrides layered layout, scopes dialo
  assert.ok(css.includes('justify-self:stretch!important'));assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))!important'));
  assert.ok(css.includes('#reset-career-btn[hidden]'));assert.ok(css.includes('#player-settings:not([hidden])'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('background-image:url'));
+});
+
+
+test('P5.10 new players retain exactly six free starters and no inherited earned collection',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});p56Open(h);
+ assert.equal(h.el('new-local-player-avatar').options.length,6);
+ h.el('profile-create-toggle').click();
+ assert.equal(h.el('player-settings').dataset.creating,'true');
+ p56Create(h,'New player');
+ assert.equal(h.el('player-settings').dataset.creating,'false');
+ assert.equal(h.el('character-grid').children.filter(c=>c.dataset.entitlement==='owned').length,6);
+});
+test('P5.10 Profile Brain Points uses same active daily record as Home, without creating new rewards',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});
+ assert.equal(h.el('rm-profile-brain-cell').hidden,false);
+ assert.equal(h.el('rm-profile-brain').textContent,String(h.el('premium-brain-points').querySelector('.rm-hud-number').textContent));
+ assert.ok(h.el('rm-player-chooser').children.every(b=>!b.textContent.endsWith(' (Guest)')));
+});
+test('P5.10 Core portrait galleries reduce page sizes for smaller heights and retain all entries',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});p56Open(h);
+ h.context.window.innerHeight=760;
+ h.events.get('resize')?.();
+ // The entry point also has a resize handler; opening Profile always repaginates.
+ h.el('profile').click();
+ assert.equal(h.el('character-grid').children.filter(c=>!c.hidden).length,3);
+ h.el('profile-stats-toggle').click();
+ assert.equal(h.el('achievement-list').children.filter(c=>!c.hidden).length,3);
+ assert.equal(h.el('achievement-list').children.length,18);
+ assert.equal(h.el('character-grid').children.length,25);
+});
+test('P5.10 Profile shell separates fixed header and true equal grid from scroll fallback, no new assets',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p510-profile-refinement.css'),main=read('src/main.js'),html=read('src/index.html');
+ assert.ok(main.indexOf("import './neon-p510-profile-refinement.css'")>main.indexOf("import './neon-p59-profile-final.css'"));
+ assert.ok(html.includes('id="rm-profile-tab-grid"'));assert.ok(html.includes('id="rm-profile-body"'));
+ assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))!important'));assert.ok(css.includes('grid-template-rows:auto minmax(0,1fr)!important'));
+ assert.ok(css.includes('overflow-y:auto!important'));assert.ok(css.includes('justify-content:center!important'));
+ assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
+ assert.ok(main.includes("el('rm-player-management').append(el('reset-career-btn'))"));
 });
