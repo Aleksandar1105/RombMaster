@@ -12,16 +12,22 @@ export function renderCoreResult(overlay, game, doc) {
     caption.textContent = title.textContent;
     title.replaceChildren(caption);
   }
-  if (outcome === 'defeat' || outcome === 'draw') {
+  if (outcome === 'draw') {
+    // Standard diamond scoring has an odd number of capturable cells.
+    // A legacy/anomalous equal score still receives a truthful neutral fallback.
+    overlay.dataset.outcome = 'neutral';
+    title.textContent = 'Match complete';
+    const replay=el('againBtn');
+    if(replay&&!level)replay.textContent='Replay';
+  }
+  if (outcome === 'defeat') {
     const hero = doc.createElement('span'); hero.className = 'rm-outcome-emblem';
     hero.setAttribute('aria-hidden','true');
     for (const side of ['left','right']) {
       const part=doc.createElement('span'); part.className='rm-emblem-part rm-emblem-'+side;hero.append(part);
     }
-    const caption=doc.createElement('span');caption.className='rm-outcome-caption';caption.textContent=outcome === 'draw' ? 'Draw' : 'Defeat';
+    const caption=doc.createElement('span');caption.className='rm-outcome-caption';caption.textContent='Defeat';
     title.replaceChildren(hero,caption);
-    const replay=el('againBtn');
-    if (replay && outcome === 'draw' && !level) replay.textContent='Rematch';
   }
   const context = el('rm-result-context') || doc.createElement('p');
   context.id = 'rm-result-context';

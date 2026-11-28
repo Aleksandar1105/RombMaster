@@ -59,6 +59,7 @@ import './neon-p55-profile-polish.css';
 import './neon-p57a-profile-shell.css';
 import './neon-p57b-identity-collection.css';
 import './neon-p57c-statistics-trophies.css';
+import './neon-p57d-profile-feedback.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -88,7 +89,10 @@ function visibleProfile(profile) {
 // Elements
 const el = id => document.getElementById(id);
 // Put navigation before identity in Core only, preserving native radio and DOM reading order.
-if(coreEdition)el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'));
+if(coreEdition){
+    el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'));
+    el('rm-stat-draws-row').hidden=true;
+}
 const ui = {
     viewMenu: el('view-menu'),
     viewGame: el('view-game'),
@@ -178,6 +182,7 @@ function renderAchievementPage(){
     if(coreEdition)el('profile-achievement-pager').hidden=result.count===1;
 }
 function setAchievementView(show=false){
+    clearProfileToast();
     achievementView=show;el('profile-stat-grid').hidden=show;el('profile-achievements-page').hidden=!show;
     if(coreEdition)el('rm-stat-achievement-preview').hidden=show||el('profile-stats-toggle').disabled;
     el('profile-stats-toggle').textContent=coreEdition
@@ -204,14 +209,37 @@ function renderAvatarPage(){
     const result=paginateRows(rows,avatarPage,size,'profile-avatar-prev','profile-avatar-next','profile-avatar-page');
     avatarPage=result.current;el('profile-avatar-pager').hidden=result.count===1;
 }
+// One non-blocking, short-lived success message. Errors keep their original inline live regions.
+let profileToastTimer=null,profileToastGeneration=0;
+function clearProfileToast(){
+    if(!coreEdition)return;
+    profileToastGeneration++;
+    if(profileToastTimer!==null)clearTimeout(profileToastTimer);
+    profileToastTimer=null;
+    const toast=el('rm-profile-toast');
+    toast.hidden=true;toast.textContent='';
+}
+function profileSuccess(target,message){
+    if(!coreEdition){target.textContent=message;return;}
+    target.textContent='';
+    clearProfileToast();
+    const toast=el('rm-profile-toast'),generation=profileToastGeneration;
+    toast.textContent=message;toast.hidden=false;
+    profileToastTimer=setTimeout(()=>{
+        if(generation!==profileToastGeneration)return;
+        clearProfileToast();
+    },2400);
+}
 function setManagePlayer(show=false){
     if(!coreEdition)return;
+    clearProfileToast();
     managingPlayer=Boolean(show)&&!creatingPlayer;
     el('rm-player-management').hidden=!managingPlayer;
     el('profile-manage-toggle').setAttribute('aria-expanded',String(managingPlayer));
     el('profile-manage-toggle').textContent=managingPlayer?'Close management':'Manage player';
 }
 function setCreatePlayer(show=false){
+    clearProfileToast();
     creatingPlayer=show;el('profile-create-form').hidden=!show;
     el('profile-create-toggle').setAttribute('aria-expanded',String(show));
     el('profile-create-toggle').textContent=coreEdition?(show?'Existing players':'+ New player'):(show?'‹ Existing players':'Create new player ›');
@@ -252,12 +280,16 @@ bindPage('profile-avatar-prev',()=>{avatarPage--;renderAvatarPage();});
 bindPage('profile-avatar-next',()=>{avatarPage++;renderAvatarPage();});
 if(el('character-filter'))el('character-filter').onchange=()=>{avatarPage=0;renderAvatarPage();};
 document.querySelectorAll('.rm-character-categories input').forEach(input=>{input.onchange=()=>{if(input.checked){el('character-filter').value=input.value;avatarPage=0;renderAvatarPage();}};});
-if(el('profile-section-avatar'))el('profile-section-avatar').onchange=()=>{avatarPage=0;renderAvatarPage();if(coreEdition)ui.viewMenu.scrollTop=0;};
+if(el('profile-section-avatar'))el('profile-section-avatar').onchange=()=>{
+    avatarPage=0;renderAvatarPage();
+    if(coreEdition&&el('profile-section-avatar').checked){setCreatePlayer(false);ui.viewMenu.scrollTop=0;}
+};
 if(coreEdition)for(const id of ['profile-section-players','profile-section-stats']){
-    const tab=el(id);if(tab)tab.onchange=()=>{if(tab.checked)ui.viewMenu.scrollTop=0;};
+    const tab=el(id);if(tab)tab.onchange=()=>{if(tab.checked){clearProfileToast();if(id==='profile-section-stats')setCreatePlayer(false);ui.viewMenu.scrollTop=0;}};
 }
 window.addEventListener('resize',()=>{if(!el('player-settings').hidden){renderAvatarPage();if(achievementView)renderAchievementPage();}});
 function showHome() {
+    clearProfileToast();
     if(document.documentElement?.dataset) delete document.documentElement.dataset.rmIntroSettled;
     readQuickSetup();
     renderQuickSetup();
@@ -307,7 +339,11 @@ document.querySelectorAll('[data-page]').forEach(button => {
         }
         for (const id of Object.keys(menuPages)) el(id).hidden = id !== selected;
         if(selected==='career-page')setCareerScreen(0);
-        if(selected==='player-settings'){setCreatePlayer(false);refreshPlayerChooser();setAchievementView(false);avatarPage=0;el('character-filter').value='all';refreshCareer();renderAvatarPage();}
+        if(selected==='player-settings'){
+            setCreatePlayer(false);
+            if(coreEdition){el('profile-section-players').checked=true;el('profile-section-avatar').checked=false;el('profile-section-stats').checked=false;}
+            refreshPlayerChooser();setAchievementView(false);avatarPage=0;el('character-filter').value='all';refreshCareer();renderAvatarPage();
+        }
         if (selected === 'quick-settings') {
             readQuickSetup();
             renderQuickSetup();
@@ -1112,6 +1148,7 @@ const refreshCareer = () => {
     syncSkin();
     const state = ProfileStore.read();
     if (state.status === 'invalid' || state.status === 'unavailable') {
+        clearProfileToast();
         renderCareerProgress(null);
         profileFeedback.textContent = state.status === 'invalid'
             ? 'Profile data could not be read. Existing data was preserved.'
@@ -1125,7 +1162,7 @@ const refreshCareer = () => {
         }
         renderAvatarPage();
         refreshPremiumHome(null, null);
-        if(coreEdition){renderProfileOverview(null,null,null);renderProfileStatistics(null);el('identity-name').textContent='Profile unavailable';el('identity-art').dataset.avatar='';el('profile-avatar-preview').dataset.avatar='';el('profile-avatar-preview').textContent='';el('profile-avatar-name').textContent='Unavailable';el('rm-equipped-status').textContent='Profile unavailable';}
+        if(coreEdition){renderProfileOverview(null,null,null);renderProfileStatistics(null);el('identity-name').textContent='Profile unavailable';el('identity-art').dataset.avatar='';el('profile-avatar-preview').dataset.avatar='';el('profile-avatar-preview').textContent='';el('profile-avatar-name').textContent='Unavailable';el('rm-equipped-status').hidden=false;el('rm-equipped-status').textContent='Profile unavailable';}
         return;
     }
     const p = visibleProfile(state.profile);
@@ -1274,6 +1311,7 @@ const updateActivePlayerView = () => {
     refreshDailyMenu();
 };
 localPlayerSelect.onchange = () => {
+    clearProfileToast();
     const original = LocalSlots.read();
     if (original.status !== 'ready' || !ui.viewGame.classList.contains('hidden') ||
         !dailyModal.hidden) {
@@ -1288,9 +1326,10 @@ localPlayerSelect.onchange = () => {
         return;
     }
     updateActivePlayerView();
-    localPlayerFeedback.textContent = 'Switched to the selected local player.';
+    profileSuccess(localPlayerFeedback,'Player switched');
 };
 el('create-local-player-btn').onclick = () => {
+    clearProfileToast();
     if (!ui.viewGame.classList.contains('hidden') || !dailyModal.hidden) {
         localPlayerFeedback.textContent = 'Close the current game or challenge before creating a player.';
         return;
@@ -1310,7 +1349,7 @@ el('create-local-player-btn').onclick = () => {
     el('new-local-player-avatar').value = 'spark';
     renderStarterCharacter('new-local-player-avatar');
     updateActivePlayerView();
-    localPlayerFeedback.textContent = profileName.value + ' is now the active player.';
+    profileSuccess(localPlayerFeedback,profileName.value + ' is now the active player.');
 };
 // Only the active secondary player can be removed from this UI.
 // Selecting a different player first makes the deletion target unambiguous.
@@ -1319,6 +1358,7 @@ const canDeletePlayerHere=()=>coreEdition&&!el('menu-page').hidden&&!el('player-
     &&ui.viewGame.classList.contains('hidden')&&dailyModal.hidden&&!homePreviewSkin
     &&el('career-reset-modal').hidden;
 el('delete-player-btn').onclick=()=>{
+    clearProfileToast();
     if(!canDeletePlayerHere()||el('delete-player-btn').disabled||confirmDialog.isOpen())return;
     const registry=LocalSlots.read(),id=registry.index?.activeId;
     if(registry.status!=='ready'||id==='guest'||registry.index.pendingDelete)return;
@@ -1343,9 +1383,8 @@ el('delete-player-btn').onclick=()=>{
                 setCreatePlayer(false);
                 updateActivePlayerView();
                 const pending=LocalSlots.read().index?.pendingDelete;
-                localPlayerFeedback.textContent=pending
-                    ? 'Player removed from the list. Storage cleanup is pending; reopen Profile to retry.'
-                    : 'Player deleted. Other players were kept.';
+                if(pending)localPlayerFeedback.textContent='Player removed from the list. Storage cleanup is pending; reopen Profile to retry.';
+                else profileSuccess(localPlayerFeedback,'Player deleted. Other players were kept.');
             }else{
                 refreshPlayerChooser();Game.refreshSavedGame();
                 localPlayerFeedback.textContent='Could not delete player. Existing profiles were preserved.';
@@ -1412,6 +1451,7 @@ const careerResetModal = el('career-reset-modal');
 careerResetModal.hidden = true;
 const closeCareerReset = () => { careerResetModal.hidden = true; };
 el('reset-career-btn').onclick = () => {
+    clearProfileToast();
     const profile = ProfileStore.read();
     if (!['empty', 'ready'].includes(profile.status)) {
         profileFeedback.textContent = 'Career reset is unavailable while profile data cannot be read.';
@@ -1429,6 +1469,7 @@ el('reset-career-btn').onclick = () => {
 };
 el('career-reset-cancel').onclick = closeCareerReset;
 el('career-reset-confirm').onclick = () => {
+    clearProfileToast();
     // Revalidate the save immediately before writing to avoid stale UI state.
     const saved = Game.refreshSavedGame();
     if (saved.status === 'invalid' || saved.status === 'unavailable' ||
@@ -1446,9 +1487,10 @@ el('career-reset-confirm').onclick = () => {
     // Choose the newly unlocked first stage and repaint local-only statistics.
     careerSelect.value = '1';
     refreshCareer();
-    profileFeedback.textContent = 'Career restarted at Level 1. Name, avatar and other modes were kept.';
+    profileSuccess(profileFeedback,'Career restarted at Level 1. Name, avatar and other modes were kept.');
 };
 el('save-profile-btn').onclick = () => {
+    clearProfileToast();
     const state = ProfileStore.saveName(profileName.value);
     if (state.status === 'bad-name') {
         profileFeedback.textContent = 'Choose a name of 1–18 characters.';
@@ -1457,16 +1499,17 @@ el('save-profile-btn').onclick = () => {
     } else if (state.status === 'ready') {
         if(coreEdition)refreshPlayerChooser();
         refreshCareer();
-        profileFeedback.textContent = 'Name saved on this device.';
+        profileSuccess(profileFeedback,'Name saved on this device.');
     } else {
         profileFeedback.textContent = 'Could not save. Existing profile data was preserved.';
     }
 };
 avatarSelect.onchange = () => {
+    clearProfileToast();
     const state = ProfileStore.saveAvatar(avatarSelect.value);
     if (state.status === 'ready') {
         refreshCareer();
-        profileFeedback.textContent = 'Avatar saved on this device.';
+        profileSuccess(profileFeedback,'Avatar equipped');
     } else {
         profileFeedback.textContent = 'Could not save avatar; profile unchanged.';
     }
@@ -1474,6 +1517,7 @@ avatarSelect.onchange = () => {
 document.querySelectorAll('[data-profile-avatar]').forEach(choice => {
     choice.onclick = () => {
         if (choice.disabled || homePreviewSkin) return;
+        clearProfileToast();
         const id=choice.dataset.profileAvatar,c=getCharacter(id);
         if(!c)return;
         const current=skinState(), entitlement=characterEntitlement(id,current.originalProfile,current.wallet.wallet);
@@ -1497,7 +1541,8 @@ document.querySelectorAll('[data-profile-avatar]').forEach(choice => {
                 if(LocalSlots.read().index?.activeId!==owner)return;
                 const fresh=skinState(),result=buyWalletCharacter(localStorage,fresh.walletKey,id,fresh.originalProfile,fresh.daily);
                 refreshCareer();
-                profileFeedback.textContent=['ready','owned'].includes(result.status)?'Unlocked '+c.label+'! Select again to equip.':'Purchase unavailable: '+result.status;
+                if(['ready','owned'].includes(result.status))profileSuccess(profileFeedback,'Unlocked '+c.label+'! Select again to equip.');
+                else profileFeedback.textContent='Purchase unavailable: '+result.status;
             }
         });
     };

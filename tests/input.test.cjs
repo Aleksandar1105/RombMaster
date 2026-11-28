@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-async function boot({ storage = new Map(), autoStart = true, coreEdition = false, confirm = () => true } = {}) {
+async function boot({ storage = new Map(), autoStart = true, coreEdition = false, confirm = () => true, captureTimers = false } = {}) {
+  const timers=new Map();let nextTimer=0;
   const elements = new Map();
   const events = new Map();
   const nativeEvents = {};
@@ -80,7 +81,7 @@ async function boot({ storage = new Map(), autoStart = true, coreEdition = false
       addEventListener(type, callback) { events.set(type, callback); } },
     localStorage: { getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) },
-    requestAnimationFrame() { return 1; }, cancelAnimationFrame() {}, setTimeout: () => 1, clearTimeout() {},
+    requestAnimationFrame() { return 1; }, cancelAnimationFrame() {}, setTimeout: (callback,ms) => {if(!captureTimers)return 1;const id=++nextTimer;timers.set(id,{callback,ms});return id;}, clearTimeout(id) {timers.delete(id);},
   });
   const modules = new Map();
   const stubs = {
@@ -113,7 +114,8 @@ async function boot({ storage = new Map(), autoStart = true, coreEdition = false
     clientY: (move.r + (move.t === 'v' ? 0.5 : 0)) * 40,
   };
   const { LocalSlots, ProfileStore } = modules.get(path.resolve(__dirname, '../src/profile.js')).namespace;
-  return { game, el, event, storage, events, nativeEvents, context, LocalSlots, ProfileStore, get exits() { return exits; }, canvas: el('canvas') };
+  return { game, el, event, storage, events, nativeEvents, context, LocalSlots, ProfileStore, timers,
+    startingBoard:modules.get(path.resolve(__dirname,'../src/career-missions.js')).namespace.startingBoard, get exits() { return exits; }, canvas: el('canvas') };
 }
 
 for (const pointerType of ['mouse', 'touch', 'pen']) {
@@ -1143,4 +1145,51 @@ test('P5.7c statistics and trophy refinements are scoped, compact and preserve e
  assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
  assert.ok(css.includes('#rm-stat-achievement-preview[hidden]'));assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(html.includes('id="reset-career-btn"'));assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
+});
+
+
+test('P5.7d complete standard and scripted Career diamond boards have odd scoring totals, never a draw',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});
+ const scenarios=[...[4,6,8,10].map(size=>({size})),...[1,2,3,4,5].map(careerLevel=>({size:4,careerLevel,openingVersion:1}))];
+ for(const settings of scenarios){
+   const b=h.startingBoard(settings);let player=1;
+   while(!b.isGameOver()){
+     const m=b.getFreeMoves()[0],res=b.makeMove(m.t,m.r,m.c,player);
+     if(!res.points)player=1-player;
+   }
+   const R=settings.size/2;
+   assert.equal(b.score[0]+b.score[1],2*R*(R+1)-3);
+   assert.notEqual(b.score[0],b.score[1]);
+ }
+});
+test('P5.7d Core hides Draws but keeps historical counter and genuine win rate unchanged',async()=>{
+ const raw=JSON.stringify({version:1,name:'Veteran',xp:0,unlockedLevel:1,stars:{},stats:{played:3,wins:1,draws:1,losses:1}});
+ const h=await boot({coreEdition:true,autoStart:false,storage:new Map([['rombmaster_profile_v1',raw]])});
+ assert.equal(h.el('rm-stat-draws-row').hidden,true);
+ assert.equal(h.el('stat-draws').textContent,'1');
+ assert.equal(h.el('stat-win-rate').textContent,'33%');
+ assert.equal(h.storage.get('rombmaster_profile_v1'),raw);
+});
+test('P5.7d success feedback expires and a later error remains actionable',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false,captureTimers:true});p56Open(h);
+ h.el('profile-name').value='Veteran';h.el('save-profile-btn').click();
+ assert.equal(h.el('rm-profile-toast').hidden,false);
+ assert.equal(h.el('rm-profile-toast').textContent,'Name saved on this device.');
+ assert.equal(h.el('profile-feedback').textContent,'');
+ const timer=[...h.timers.values()].find(t=>t.ms===2400);assert.ok(timer);
+ timer.callback();assert.equal(h.el('rm-profile-toast').hidden,true);
+ h.el('profile-name').value='Renamed';h.el('save-profile-btn').click();
+ const stale=[...h.timers.values()].find(t=>t.ms===2400);assert.ok(stale);
+ h.el('profile-name').value='';h.el('save-profile-btn').click();
+ assert.equal(h.el('rm-profile-toast').hidden,true);
+ assert.match(h.el('profile-feedback').textContent,/Choose a name/);
+ stale.callback();assert.match(h.el('profile-feedback').textContent,/Choose a name/);
+});
+test('P5.7d scoped transient feedback and neutral fallback preserve legacy Draw state and rules',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p57d-profile-feedback.css'),main=read('src/main.js'),result=read('src/neon-result.js');
+ assert.ok(main.indexOf("import './neon-p57d-profile-feedback.css'")>main.indexOf("import './neon-p57c-statistics-trophies.css'"));
+ assert.ok(css.includes('#rm-stat-draws-row[hidden]'));assert.ok(css.includes('position:fixed!important'));assert.ok(css.includes('pointer-events:none'));
+ assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(result.includes("overlay.dataset.outcome = 'neutral'"));assert.ok(result.includes("title.textContent = 'Match complete'"));
+ assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
 });

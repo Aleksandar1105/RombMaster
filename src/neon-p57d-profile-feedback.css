@@ -1,0 +1,20 @@
+/* P5.7d — no permanent success panels; real errors remain readable. */
+:root[data-edition="core"] #rm-stat-draws-row[hidden] {display:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) #rm-profile-toast[hidden] {display:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) #rm-profile-toast:not([hidden]) {
+ position:fixed!important;z-index:90;bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));left:50%;translate:-50% 0;
+ width:max-content;max-width:min(90vw,460px);box-sizing:border-box;margin:0!important;padding:10px 16px!important;
+ border:1px solid #63d9f5aa;border-radius:7px;background:linear-gradient(140deg,#163d54f5,#111d35f8);
+ box-shadow:0 3px 16px #0009,inset 0 1px 0 #c2faff33;color:#e9faff!important;
+ font:700 .84rem/1.4 var(--rm-display-font,system-ui);text-align:center;overflow-wrap:anywhere;
+ pointer-events:none;animation:rm-p57-toast 150ms ease-out both;
+}
+@keyframes rm-p57-toast {from{opacity:0;}to{opacity:1;}}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) :is(#profile-feedback,#local-player-feedback):not(:empty) {border-left-color:#f2bd75!important;background:#211d30e8!important;color:#ffe6bd!important;}
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) :is(.avatar-choice,.rm-player-option,#profile-manage-toggle,#delete-player-btn,#profile-stats-toggle):not(:disabled):active {filter:brightness(1.22)!important;transform:none!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) :is(.profile-switcher,.rm-character-categories) label:active span {filter:brightness(1.22)!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) #rm-profile-toast,:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) .profile-pane,:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) :is(.avatar-choice,.rm-player-option,#profile-manage-toggle,#delete-player-btn,#profile-stats-toggle) {animation:none!important;transition:none!important;}
+}
