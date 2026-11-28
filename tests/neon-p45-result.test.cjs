@@ -12,7 +12,7 @@ async function fixture({outcome='victory',level=7,ready=true,earned=2,next=true,
  const doc={createElement:node,getElementById:id=>elements.get(id)||null};
  for(const id of ['result-title','result-score','result-stars','p1-name','p2-name','nextCareerBtn','match-analysis','againBtn'])elements.set(id,node());
  const overlay=node(),overview=node();overlay.dataset.outcome=outcome;overlay.classList={contains:()=>true};overlay.querySelector=()=>overview;
- const el=doc.getElementById;el('result-score').textContent='7 - 2';el('p1-name').textContent='Player · X';el('p2-name').textContent='Trickster · O';el('nextCareerBtn').hidden=!next;el('nextCareerBtn').textContent='Play level 8';
+ const el=doc.getElementById;el('result-score').textContent=outcome==='draw'?'4 - 4':'7 - 2';el('p1-name').textContent='Player · X';el('p2-name').textContent='Trickster · O';el('nextCareerBtn').hidden=!next;el('nextCareerBtn').textContent='Play level 8';
  const cues=[];const game={settings:{careerLevel:level,mode},careerOutcome:ready?{status:'ready',awardedStars:earned,earnedXP:125,walletReward:{coins:20}}:{status:'unavailable'},resultStarCue:i=>cues.push(i)};
  const mod=new vm.SourceTextModule(read('src/neon-result.js'));await mod.link(()=>{});await mod.evaluate();
  return {render:()=>mod.namespace.renderCoreResult(overlay,game,doc),el,overlay,overview,game,cues};
@@ -62,8 +62,13 @@ test('P4.14a actual match metrics remain hidden and data stays intact',async()=>
  assert.equal(h.el('result-title').children[0].children.length,2);
  assert.equal(a.hidden,true);assert.deepEqual(a.dataset,{moves:'12',captured:'3',doubles:'1',bestChain:'2',gifts:'0'});assert.equal(h.el('rm-result-note').hidden,true);
  const missing=await fixture({outcome:'draw',next:false,level:null});missing.el('match-analysis').textContent='Original analysis';missing.render();
- assert.equal(missing.el('match-analysis').hidden,true);assert.equal(missing.el('match-analysis').textContent,'Original analysis');assert.equal(missing.el('rm-result-note').hidden,true);assert.equal(missing.el('againBtn').textContent,'Rematch');
+ assert.equal(missing.el('match-analysis').hidden,true);assert.equal(missing.el('match-analysis').textContent,'Original analysis');assert.equal(missing.el('rm-result-note').hidden,true);assert.equal(missing.el('againBtn').textContent,'Replay');
+ assert.equal(missing.overlay.dataset.outcome,'neutral');assert.equal(missing.el('result-title').textContent,'Match complete');
+ assert.equal(missing.el('result-stars').hidden,true);assert.equal(missing.el('result-stars').children.length,0);
+ assert.equal(missing.el('result-score').attrs['aria-label'],'Final score: 4 to 4');
+ assert.equal(missing.el('result-score').children[0].children[1].textContent,'4');assert.equal(missing.el('result-score').children[2].children[1].textContent,'4');
  const local=await fixture({outcome:'draw',next:false,level:null,mode:'pvp'});local.render();assert.equal(local.el('match-analysis').hidden,true);
+ assert.equal(local.overlay.dataset.outcome,'neutral');assert.equal(local.el('result-title').textContent,'Match complete');assert.equal(local.el('againBtn').textContent,'Replay');assert.equal(local.el('result-stars').hidden,true);
 });
 test('P4.7d bundled emblems and CSS are non-victory only and finite',()=>{
  const css=read('src/neon-p47d-outcomes.css');

@@ -1,5 +1,6 @@
 /* P5.7d — no permanent success panels; real errors remain readable. */
-:root[data-edition="core"] #rm-stat-draws-row[hidden] {display:none!important;}
+:root[data-edition="core"] #rm-stat-draws-row[hidden],
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]):has(#profile-section-stats:checked) [data-profile-pane="stats"] #profile-stat-grid > #rm-stat-draws-row[hidden] {display:none!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) #rm-profile-toast[hidden] {display:none!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]) #rm-profile-toast:not([hidden]) {
  position:fixed!important;z-index:90;bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));left:50%;translate:-50% 0;

@@ -289,8 +289,8 @@ if(coreEdition)for(const id of ['profile-section-players','profile-section-stats
 }
 window.addEventListener('resize',()=>{if(!el('player-settings').hidden){renderAvatarPage();if(achievementView)renderAchievementPage();}});
 function showHome() {
-    clearProfileToast();
     if(document.documentElement?.dataset) delete document.documentElement.dataset.rmIntroSettled;
+    clearProfileToast();
     readQuickSetup();
     renderQuickSetup();
     arcade?.leave();
