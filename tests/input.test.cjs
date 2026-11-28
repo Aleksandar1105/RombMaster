@@ -1305,3 +1305,21 @@ test('P5.11 fixed character tracks, top-level dialog, six trophies on ordinary p
  assert.ok(main.includes('window.innerHeight<740?3:6'));assert.ok(css.includes('prefers-reduced-motion:reduce'));
  assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));
 });
+
+
+test('P5.12a Core Neon Profile finish has consistent accessible pagination and reduced motion',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p512-profile-finish.css'),main=read('src/main.js'),html=read('src/index.html');
+ assert.ok(main.indexOf("import './neon-p512-profile-finish.css'")>main.indexOf("import './neon-p511-profile-polish.css'"));
+ for(const [id,label,arrow] of [['profile-avatar-prev','Previous character page','❮'],['profile-avatar-next','Next character page','❯'],['profile-achievements-prev','Previous achievement page','❮'],['profile-achievements-next','Next achievement page','❯']]){
+  assert.ok(html.includes('id="'+id+'" type="button" aria-label="'+label+'">'+arrow+'</button>'));
+ }
+ assert.ok(css.includes('min-height:44px!important'));assert.ok(css.includes('button:disabled'));assert.ok(css.includes('focus-visible'));
+ assert.ok(css.includes('rmP512ManageIn 180ms'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(css.includes('animation:none!important'));
+ assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));assert.ok(!css.includes('mask-image:'));
+});
+test('P5.12a Profile HUD distinguishes four existing metrics without altering their values',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'..','src/neon-p512-profile-finish.css'),'utf8');
+ for(const id of ['rm-profile-coins','rm-profile-xp','rm-profile-stars','rm-profile-brain']) assert.ok(css.includes(':has(#'+id+')::before'));
+ assert.equal((css.match(/background-image:url\("data:image\/svg\+xml,/g)||[]).length,4);
+ assert.ok(css.includes('#character-coins::before'));assert.ok(css.includes('@layer neonControls'));
+});
