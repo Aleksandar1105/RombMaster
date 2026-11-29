@@ -292,7 +292,7 @@
                         <nav id="skin-pagination" aria-label="Skin catalog pages" hidden><button type="button" id="skin-page-prev" aria-label="Previous skins">‹</button><span id="skin-page-number" aria-live="polite"></span><button type="button" id="skin-page-next" aria-label="Next skins">›</button></nav>
                         </div>
                         <div id="skin-detail-panel" hidden>
-                        <nav class="rm-page-nav" aria-label="Skin detail screens"><button id="skin-detail-prev" type="button" aria-label="Previous detail screen">‹</button><strong id="skin-detail-page-label">Overview</strong><button id="skin-detail-next" type="button" aria-label="Next detail screen">›</button></nav><div data-skin-detail-screen="overview"><img id="skin-detail-art" alt="" decoding="async">
+                        <nav class="rm-page-nav" aria-label="Skin detail screens"><button id="skin-detail-prev" type="button" aria-label="Previous detail screen">‹</button><strong id="skin-detail-page-label">Overview</strong><button id="skin-detail-next" type="button" aria-label="Next detail screen">›</button></nav><div data-skin-detail-screen="overview"><h3 id="rm-vault-detail-name" class="rm-vault-core-only"></h3><img id="skin-detail-art" alt="" decoding="async">
                         <p id="skin-detail-description"></p><button id="skin-home-preview" class="btn-secondary" type="button">Preview complete home screen</button></div><div data-skin-detail-screen="board" hidden>
                         <div id="skin-stage" class="skin-stage" data-preview-skin="neon">
                             <div id="seasonal-crest" aria-hidden="true" hidden></div>
@@ -302,8 +302,8 @@
                             <div class="skin-sample-controls" aria-hidden="true"><span>↶ Undo</span><span>↻ Restart</span><span>⌂ Home</span></div>
                         </div>
                         </div><div data-skin-detail-screen="effects" hidden><p id="skin-effect-label" class="skin-effect-label"></p>
-                        <button id="skin-effect-preview" class="btn-secondary" type="button">▶ Preview capture &amp; sound</button>
-                        <div id="seasonal-victory" class="seasonal-victory" role="status" hidden></div>
+                        <canvas id="rm-vault-effects-canvas" class="rm-vault-core-only" width="320" height="320" aria-label="Capture effect demonstration"></canvas><button id="skin-effect-preview" class="btn-secondary" type="button">▶ Preview capture &amp; sound</button>
+                        <img id="rm-vault-victory-art" class="rm-vault-core-only" alt="" decoding="async"><div id="seasonal-victory" class="seasonal-victory" role="status" hidden></div>
                         <button id="skin-victory-preview" class="btn-secondary" type="button" hidden>▶ Preview victory &amp; sound</button>
                         </div><button id="skin-equip" class="btn-primary" type="button">Equip skin</button>
                         <p id="skin-status" class="profile-feedback" role="status" aria-live="polite"></p>
