@@ -208,3 +208,41 @@ workflows:
           chmod 700 "$ASKPASS"
           GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
           echo "PROFILE ASSET PUSH: PASS"
+
+  rombmaster-profile-alpha-import:
+    name: RombMaster Profile Alpha Import
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      groups:
+        - rombmaster_asset_write
+    scripts:
+      - name: Validate and convert 25 Profile portraits
+        script: |
+          set -eu
+          test "$CM_BRANCH" = "feat/android-closed-test-core"
+          test "$(git rev-parse HEAD)" = "$CM_COMMIT"
+          test -n "${ROMBMASTER_ASSET_TOKEN:-}"
+          test -z "$(git status --porcelain)"
+          python3 -m venv /tmp/rombmaster-alpha-venv
+          /tmp/rombmaster-alpha-venv/bin/pip install --disable-pip-version-check Pillow==12.0.0
+          /tmp/rombmaster-alpha-venv/bin/python scripts/import-p512-portraits.py
+          node scripts/verify-theme-assets.mjs
+      - name: Commit validated Profile alpha assets
+        script: |
+          set -eu
+          git add -- src/public/assets/premium/profile-alpha/ src/neon-p512-alpha-generated.css
+          test -z "$(git diff --name-only)"
+          test -z "$(git ls-files --others --exclude-standard)"
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in src/public/assets/premium/profile-alpha/*.webp|src/public/assets/premium/profile-alpha/manifest.json|src/neon-p512-alpha-generated.css) ;; *) exit 1;; esac
+          done
+          if git diff --cached --quiet; then echo "PROFILE ALPHA ALREADY CURRENT"; exit 0; fi
+          git -c user.name="RombMaster Asset Bot" -c user.email="rombmaster-assets@users.noreply.github.com" commit -m "chore(assets): import validated Profile alpha portraits [skip ci]"
+          export GIT_TERMINAL_PROMPT=0
+          ASKPASS="$(mktemp)"
+          trap 'rm -f "$ASKPASS"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) printf "%s\\n" "x-access-token";; *) printf "%s\\n" "$ROMBMASTER_ASSET_TOKEN";; esac' > "$ASKPASS"
+          chmod 700 "$ASKPASS"
+          GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
+          echo "PROFILE ALPHA PUSH: PASS"
