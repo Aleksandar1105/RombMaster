@@ -893,3 +893,7 @@ Owner supplied 35138.mp4 with celebratory approval. Sampled video review confirm
 
 ### P5.13 final regression evidence — Cloud Test #91
 Owner supplied complete Codemagic regression output: 426 tests, 426 passed, 0 failed/cancelled/skipped/todo, 4725.074 ms. Both P5.13 tests PASS. Published RombMaster-Cloud-Test-91.apk (32.27 MB). This resolves the previously missing exact regression count; Profile Freeze remains accepted. Next P6 Skin Store.
+
+
+## P6.1–P6.3 — Core Skin Store first visual pass
+Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa1d, detail layout d14a296. Existing two-skin Core restriction (Neon equipped, Royal preview-only) and full edition catalog preserved; no entitlement, wallet or billing changes. Existing local artwork and read-only previews reused. No new Picsart credits. Android visual QA and regression run pending; no new tests added. Next Cloud Test APK, expected existing 426 tests. Verify Store/Collection, Royal details, board/effect preview, Back and frozen screens. Wider catalog exposure requires explicit product decision.
