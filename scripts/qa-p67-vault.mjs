@@ -25,7 +25,7 @@ try {
   page.on('pageerror',e=>report.browserErrors.push(e.message));
   const click=async selector=>page.locator(selector).click({timeout:10000});
   const capture=async(name)=>{
-    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('#skin-options img,#skin-detail-art')].filter(i=>i.getClientRects().length&&i.src).map(i=>i.decode().catch(()=>{})));});
+    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('#skin-options img,#skin-detail-art,#rm-vault-victory-art')].filter(i=>i.getClientRects().length&&i.src).map(i=>i.decode().catch(()=>{})));});
     const metrics=await page.evaluate(()=>{
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right};};
       const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
@@ -39,6 +39,8 @@ try {
     for(const c of metrics.cards){check(c.image,name+': missing art '+c.id);check(c.rect.w>0&&c.rect.h>0,name+': zero card '+c.id);}
     for(const e of [...metrics.controls,...metrics.cards])check(e.rect.x>=-1&&e.rect.right<=metrics.viewport.w+1,name+': horizontal overflow '+(e.id||'control'));
     check(metrics.detailArt!==false,name+': missing detail artwork');
+    check(metrics.controls.some(c=>c.id==='rm-vault-hud'&&c.rect.w>0&&c.rect.h>0),name+': HUD missing');
+    for(const e of metrics.controls)check(e.rect.y>=-1&&e.rect.bottom<=metrics.viewport.h+1,name+': control clipped '+e.id);
     return metrics;
   };
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
@@ -59,6 +61,7 @@ try {
     if(i<2)await click('#skin-page-next');
   }
   check(new Set(report.ids).size===16,'Expected 16 unique skins');
+  check(await page.locator('.rm-vault-prestige-board:visible').count()===3,'Prestige sample boards missing');
   check(await page.locator('#skin-page-next').isDisabled(),'Last page next not disabled');
   await click('#skin-tab-collection');
   const collection=await capture('collection');
@@ -71,6 +74,9 @@ try {
   await capture('details-board');
   await click('#skin-detail-next');
   await capture('details-effects');
+  check(await page.locator('#rm-vault-effects-canvas').isVisible(),'Capture canvas missing');
+  check(await page.locator('#rm-vault-victory-art').evaluate(e=>e.naturalWidth>0),'Victory artwork missing');
+  await click('#skin-effect-preview');
   await click('#skin-victory-preview');
   await capture('details-victory');
   check(await page.locator('#skin-equip').isDisabled(),'Preview changed equip availability');
