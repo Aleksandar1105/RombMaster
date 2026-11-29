@@ -902,3 +902,8 @@ Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa
 ### P6.5 — Skin Store header/navigation (2026-11-29)
 - CSS implementation: `ce7b0aad`; scoped to Core Neon Skin Store. Existing background, cards and entitlement logic unchanged.
 - Codemagic regression and physical Android visual QA pending; verify sticky header/tabs and Back visibility during scrolling before acceptance.
+
+
+### P6.6 — Premium Skin Store (2026-11-29)
+- Implementation commit `8eb2a09`: scoped catalog header, tabs, explicit master artwork, compact cards and touch feedback. Core catalog remains Neon equipped and Royal preview only.
+- Regression and physical Android visual QA pending. Prior P6.5 visual QA failed; do not freeze until verified. Detail redesign remains pending.
