@@ -23,3 +23,19 @@
 @media(max-width:340px) {:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-options {grid-template-columns:minmax(0,1fr)!important;}}
 @media(max-height:650px) {:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) .skin-card[data-skin-id] {grid-template-rows:clamp(72px,18dvh,120px) auto auto auto auto;}}
 }
+
+/* P6.3 — detail presentation, using existing read-only previews. */
+@layer neonControls {
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-detail-panel:not([hidden]) {display:grid!important;gap:10px;align-content:start;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) .rm-page-nav {display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-detail-page-label {text-align:center;font-size:1rem;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) :is(#skin-detail-prev,#skin-detail-next) {min-width:44px;min-height:44px;font-size:1.4rem;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) [data-skin-detail-screen]:not([hidden]) {display:grid!important;gap:10px;align-content:start;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-detail-art {width:100%!important;height:clamp(140px,38dvh,320px)!important;object-fit:contain!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-detail-description {text-align:center;line-height:1.4;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-equip {min-height:48px!important;width:100%;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-status {text-align:center;min-height:1.4em;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-stage {min-width:0;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) #skin-preview {max-width:100%;height:auto;}
+:root[data-skin="neon"][data-edition="core"] #view-menu #menu-page:not([hidden]) #skin-page:not([hidden]) [hidden] {display:none!important;}
+}
