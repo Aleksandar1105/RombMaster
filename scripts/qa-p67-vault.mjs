@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
-const require=createRequire(import.meta.url);
+const require=createRequire(process.env.RM_QA_MODULE_ROOT ? process.env.RM_QA_MODULE_ROOT + '/package.json' : import.meta.url);
 const { chromium }=require('playwright');
 const dir='artifacts/skin-vault-qa';
 await mkdir(dir,{recursive:true});
@@ -17,7 +17,7 @@ try {
     if(i===79)throw Error('Preview server not ready');
     await new Promise(r=>setTimeout(r,250));
   }
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,timeout:20000,...(process.env.RM_QA_CHROME ? {executablePath:process.env.RM_QA_CHROME} : {})});
   // Representative portrait CSS viewport, not a claim of exact S24 WebView dimensions.
   const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
