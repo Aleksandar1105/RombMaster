@@ -1010,3 +1010,8 @@ Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa
 - `1fbf614`: all 16 Core skins exposed as read-only previews (6/6/4); Neon remains the only Core equipped/collection skin. Purchases unchanged and disabled.
 - `fd53605`, `59fc91d`, `db9f67b`: vault markup, real XP and coin HUD, unavailable Gems placeholder, explicit card images, reconstructed scoped gallery and detail styling.
 - Pending: verify all asset paths, update catalog regression expectations, run regression tests and real browser/Android rendering. No visual acceptance or new APK yet. Monetization decisions deferred until release preparation.
+
+
+### P6.7 Chromium QA gate
+- `bb506a5`: real built-app browser screenshots and geometry checks at representative 412×915 CSS viewport; checks 6/6/4 catalog, 16 unique loaded images, Core collection and disabled purchases, detail screens and uncaught page errors.
+- `29085f5`: separate manual Codemagic workflow `RombMaster Skin Vault Browser QA`, no signing or APK; exports screenshots, report and regression logs. Both browser and regression must pass before visual review. Existing regression expectations may still require updating for expanded catalog. Execution and visual review pending; do not claim Android parity.
