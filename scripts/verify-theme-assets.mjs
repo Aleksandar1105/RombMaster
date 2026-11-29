@@ -66,7 +66,7 @@ for(const name of [...references,...master,...legacy]){
      const manifestBytes=readFileSync(join(root,'src','public',alphaDir,'manifest.json'));
      const manifest=JSON.parse(manifestBytes);
      const ids=[...avatars].sort();
-     if(JSON.stringify(Object.keys(manifest).sort())!==JSON.stringify(ids)||JSON.stringify(alphaRefs)!==JSON.stringify(ids.map(id=>id+'.webp')))throw Error('Expected exact 25 cutouts');
+     if(JSON.stringify(Object.keys(manifest).sort())!==JSON.stringify(ids)||JSON.stringify(alphaRefs)!==JSON.stringify(ids.map(id=>id+'.webp').sort()))throw Error('Expected exact 25 cutouts');
      let total=0;
      for(const id of ids){
        const relative=join(alphaDir,id+'.webp'),data=readFileSync(join(root,'src','public',relative)),entry=manifest[id];
