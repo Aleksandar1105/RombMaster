@@ -774,6 +774,7 @@ function setSkinPanel(detail) {
         art.src = skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
         art.alt = skin.name;
         el('skin-detail-description').textContent = skin.catalog.description + ' · ' + skin.catalog.rarity;
+        if(coreEdition)el('rm-vault-detail-name').textContent=skin.name;
         showSkinPreview();
     } else stopSkinPreview();
     ui.viewMenu.scrollTop = 0;
@@ -796,13 +797,31 @@ let prestigeOnly = false;
 let skinPreviewFrame = null;
 let skinPreviewRenderer = null;
 let skinPreviewBoard = null;
+let skinEffectsRenderer = null;
+function drawVaultSample(canvas,skin,board){
+    if(!canvas?.getContext?.('2d'))return null;
+    const renderer=new Renderer(canvas,skin);
+    renderer.CELL=(canvas.width-16)/board.S;
+    renderer.offX=renderer.offY=8;
+    renderer.draw(board,null);
+    return renderer;
+}
+function vaultSampleBoard(){
+    const board=new Board(4);
+    for(const [r,c,p] of [[1,2,1],[2,2,0],[2,3,1]]){
+        board.owner[r][c]=p;
+        board.h[r][c]=board.h[r+1][c]=board.v[r][c]=board.v[r][c+1]=true;
+    }
+    return board;
+}
 function stopSkinPreview() {
     if (skinPreviewFrame !== null) cancelAnimationFrame(skinPreviewFrame);
     skinPreviewFrame = null;
     if (skinPreviewRenderer) skinPreviewRenderer.particles = [];
+    if (skinEffectsRenderer) skinEffectsRenderer.particles = [];
     // Only interrupt menu audio when a preview actually exists.
     if (skinPreviewRenderer) Game.stopCosmeticSound();
-    skinPreviewRenderer = skinPreviewBoard = null;
+    skinPreviewRenderer = skinPreviewBoard = skinEffectsRenderer = null;
     const victory=el('seasonal-victory');
     if(victory){victory.hidden=true;victory.classList.remove('playing');}
 }
@@ -819,6 +838,12 @@ function showSkinPreview() {
     el('skin-home-preview').disabled=Boolean(skin.prestige);
     el('skin-home-preview').textContent=skin.prestige?'Home preview coming soon':'Preview complete home screen';
     el('skin-effect-preview').disabled=Boolean(skin.prestige);
+    if(coreEdition){
+        el('rm-vault-effects-canvas').hidden=Boolean(skin.prestige);
+        const victoryArt=el('rm-vault-victory-art');
+        victoryArt.src='/assets/premium/master/'+skin.id+'-master-victory.webp';
+        victoryArt.alt=skin.name+' victory artwork';
+    }
     const crest=el('seasonal-crest');
     if(crest)crest.hidden=!skin.offer;
     const victoryButton=el('skin-victory-preview');
@@ -870,6 +895,7 @@ function showSkinPreview() {
         renderer.draw(board,null);
         skinPreviewRenderer = renderer;
         skinPreviewBoard = board;
+        if(coreEdition&&!skin.prestige)skinEffectsRenderer=drawVaultSample(el('rm-vault-effects-canvas'),skin,board);
     }
     for (const button of el('skin-options').children) {
         button.setAttribute('aria-pressed',String(button.dataset.skinId === skin.id));
@@ -925,6 +951,14 @@ function renderSkinCatalog() {
             art.alt = '';
             art.src = skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
             button.append(art);
+            if(skin.prestige){
+                const sample=document.createElement('canvas');
+                sample.width=sample.height=320;
+                sample.className='rm-vault-prestige-board';
+                sample.setAttribute('aria-hidden','true');
+                drawVaultSample(sample,skin,vaultSampleBoard());
+                button.append(sample);
+            }
         }
         button.append(part('skin-card-rarity',skin.catalog.rarity),
             part('skin-card-name',skin.name),
@@ -939,6 +973,7 @@ function renderSkinCatalog() {
         return button;
     });
     el('skin-options').replaceChildren(...buttons);
+    if(coreEdition)ui.viewMenu.scrollTop=0;
     if(coreEdition){
         const hud = el('rm-vault-hud');
         if(hud){
@@ -967,13 +1002,14 @@ el('skin-effect-preview').onclick = () => {
     if (getSkin(previewSkinId).prestige || el('skin-page').hidden || Game.paused || !skinPreviewRenderer || !skinPreviewBoard) return;
     if (skinPreviewFrame !== null) cancelAnimationFrame(skinPreviewFrame);
     skinPreviewFrame = null;
-    const renderer = skinPreviewRenderer, board = skinPreviewBoard;
+    const renderer = coreEdition&&skinDetailScreen===2 ? skinEffectsRenderer : skinPreviewRenderer, board = skinPreviewBoard;
+    if(!renderer)return;
     renderer.particles = [];
     renderer.spawnParticles(2,2,0);
     Game.playCosmeticSound('capture',previewSkinId);
     const frame = () => {
         skinPreviewFrame = null;
-        if (el('skin-page').hidden || Game.paused || renderer !== skinPreviewRenderer) return;
+        if (el('skin-page').hidden || Game.paused || (renderer !== skinPreviewRenderer && renderer !== skinEffectsRenderer)) return;
         renderer.draw(board,null);
         if (renderer.particles.length) skinPreviewFrame = requestAnimationFrame(frame);
     };
