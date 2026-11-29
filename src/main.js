@@ -67,6 +67,7 @@ import './neon-p512-profile-finish.css';
 import './neon-p512-alpha-generated.css';
 import './neon-p513-stats-stability.css';
 import './neon-p61-store-gallery.css';
+import './neon-p67c-vault-finish.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -865,6 +866,7 @@ function showSkinPreview() {
     if (coreEdition) {
         el('skin-equip').disabled = true;
         el('skin-equip').textContent = skin.id === 'neon' ? 'Equipped' : 'Preview only';
+        el('skin-equip').dataset.vaultEquipped=String(skin.id === 'neon');
         el('skin-status').textContent = skin.id === 'neon' ? 'Included' : skin.name + ' · Preview only';
     } else if(skin.prestige){
         el('skin-equip').disabled=true;
