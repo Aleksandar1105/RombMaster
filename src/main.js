@@ -883,6 +883,11 @@ function renderSkinCatalog() {
         : prestigeOnly ? prestigeCatalog() : seasonalOnly ? seasonalCatalog() : skinCatalog(profile,daily,activeSkin().id,collectionOnly);
     const owned = skinCatalog(profile,daily,activeSkin().id,true);
     el('skin-owned-count').textContent = coreEdition ? 'Neon Arena included' : prestigeOnly ? '3 Prestige skins · Preview only' : seasonalOnly ? entries.filter(e=>e.active).length+' seasonal offers in season · Preview all '+entries.length : owned.length + ' / ' + SKINS.length + ' skins unlocked · '+(profile?.skinWallet?walletBalance(profile.skinWallet)+' Coins':'Wallet unavailable');
+    // Core offers only its approved two-skin catalog; do not expose misleading category tabs.
+    if (coreEdition) {
+        el('skin-tab-seasonal').hidden = true;
+        el('skin-tab-prestige').hidden = true;
+    }
     el('skin-tab-store').setAttribute('aria-pressed',String(!collectionOnly && !seasonalOnly && !prestigeOnly));
     el('skin-tab-collection').setAttribute('aria-pressed',String(collectionOnly));
     el('skin-tab-seasonal')?.setAttribute('aria-pressed',String(seasonalOnly));
