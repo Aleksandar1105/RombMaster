@@ -62,6 +62,13 @@ try {
   }
   check(new Set(report.ids).size===16,'Expected 16 unique skins');
   check(await page.locator('.rm-vault-prestige-board:visible').count()===3,'Prestige sample boards missing');
+  const prestige=await page.locator('.rm-vault-card[data-ownership="prestige-preview"]').evaluateAll(cards=>cards.map(card=>{
+    const art=card.querySelector('img'),board=card.querySelector('canvas');
+    const a=art.getBoundingClientRect(),b=board.getBoundingClientRect();
+    return {id:card.dataset.skinId,position:getComputedStyle(art).objectPosition,artHeight:a.height,boardHeight:b.height,boardTop:b.top,artTop:a.top,boardBottom:b.bottom,artBottom:a.bottom};
+  }));
+  for(const c of prestige)check(c.position==='50% 0%'&&c.boardHeight>0&&c.boardHeight<c.artHeight&&c.boardTop>=c.artTop-1&&c.boardBottom<=c.artBottom+1,'Prestige composition '+c.id);
+  report.prestige=prestige;
   check(await page.locator('#skin-page-next').isDisabled(),'Last page next not disabled');
   await click('#skin-tab-collection');
   const collection=await capture('collection');
@@ -74,6 +81,10 @@ try {
   await capture('details-board');
   await click('#skin-detail-next');
   await capture('details-effects');
+  check(!(await page.locator('#skin-status').isVisible()),'Duplicate status visible');
+  const effectOrder=await page.evaluate(()=>['skin-effect-label','rm-vault-effects-canvas','skin-effect-preview','rm-vault-victory-art','skin-victory-preview','skin-equip'].map(id=>({id,y:document.getElementById(id).getBoundingClientRect().top,bottom:document.getElementById(id).getBoundingClientRect().bottom})));
+  for(let i=1;i<effectOrder.length;i++)check(effectOrder[i].y>=effectOrder[i-1].bottom-1,'Effects overlap '+effectOrder[i].id);
+  report.effectOrder=effectOrder;
   check(await page.locator('#rm-vault-effects-canvas').isVisible(),'Capture canvas missing');
   check(await page.locator('#rm-vault-victory-art').evaluate(e=>e.naturalWidth>0),'Victory artwork missing');
   await click('#skin-effect-preview');
