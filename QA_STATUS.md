@@ -987,3 +987,8 @@ Owner supplied complete Codemagic regression output: 426 tests, 426 passed, 0 fa
 
 ## P6.1–P6.3 — Core Skin Store first visual pass
 Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa1d, detail layout d14a296. Existing two-skin Core restriction (Neon equipped, Royal preview-only) and full edition catalog preserved; no entitlement, wallet or billing changes. Existing local artwork and read-only previews reused. No new Picsart credits. Android visual QA and regression run pending; no new tests added. Next Cloud Test APK, expected existing 426 tests. Verify Store/Collection, Royal details, board/effect preview, Back and frozen screens. Wider catalog exposure requires explicit product decision.
+
+
+### P6.5 — Skin Store header/navigation (2026-11-29)
+- CSS implementation: `ce7b0aad`; scoped to Core Neon Skin Store. Existing background, cards and entitlement logic unchanged.
+- Codemagic regression and physical Android visual QA pending; verify sticky header/tabs and Back visibility during scrolling before acceptance.
