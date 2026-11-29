@@ -914,3 +914,9 @@ Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa
 - User explicitly approved portrait reference `35194.png` as the visual target: compact top HUD, large luminous SKIN STORE heading, equal cyan/violet tabs, full-bleed skin artwork, equal chamfered cards in a 2-column / 3-row grid when enough entries exist, compact status chips and bottom pagination. Match spacing and hierarchy, not generic legacy panels.
 - Use actual RombMaster diamond-board artwork, real live values, text-only Back and existing entitlements. Reference prices, crowns and square-grid boards are illustrative. Core currently exposes Neon Arena and Royal preview only; six visible offers require an explicit catalog-scope decision, not a visual CSS change.
 - Reconstruct isolated Store/Collection/Details presentation; keep existing functional handlers and other screens unchanged. Browser-rendered screenshot/computed layout verification is required before another APK request. No further blind CSS patches. Implementation and visual QA pending.
+
+
+### P6.7 implementation checkpoint (2026-11-29)
+- `1fbf614`: all 16 Core skins exposed as read-only previews (6/6/4); Neon remains the only Core equipped/collection skin. Purchases unchanged and disabled.
+- `fd53605`, `59fc91d`, `db9f67b`: vault markup, real XP and coin HUD, unavailable Gems placeholder, explicit card images, reconstructed scoped gallery and detail styling.
+- Pending: verify all asset paths, update catalog regression expectations, run regression tests and real browser/Android rendering. No visual acceptance or new APK yet. Monetization decisions deferred until release preparation.
