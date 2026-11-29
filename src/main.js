@@ -64,6 +64,7 @@ import './neon-p59-profile-final.css';
 import './neon-p510-profile-refinement.css';
 import './neon-p511-profile-polish.css';
 import './neon-p512-profile-finish.css';
+import './neon-p512-alpha-generated.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
