@@ -840,7 +840,7 @@ function showSkinPreview() {
     if (coreEdition) {
         el('skin-equip').disabled = true;
         el('skin-equip').textContent = skin.id === 'neon' ? 'Equipped' : 'Preview only';
-        el('skin-status').textContent = skin.id === 'neon' ? 'Included' : 'Royal Gold · Preview only';
+        el('skin-status').textContent = skin.id === 'neon' ? 'Included' : skin.name + ' · Preview only';
     } else if(skin.prestige){
         el('skin-equip').disabled=true;
         el('skin-equip').textContent='Prestige · Preview only';
@@ -877,13 +877,13 @@ function showSkinPreview() {
 }
 function renderSkinCatalog() {
     const {profile,daily} = skinState();
-    const entries = coreEdition ? skinCatalog(profile,daily,'neon',false)
-        .filter(({skin}) => skin.id === 'neon' || (!collectionOnly && skin.id === 'royal'))
-        .map(entry => ({...entry, owned: entry.skin.id === 'neon', status: entry.skin.id === 'neon' ? 'Equipped' : 'Preview only'}))
+    const coreEntries = coreEdition ? [...skinCatalog(profile,daily,'neon',false), ...seasonalCatalog(), ...prestigeCatalog()]
+        .map(entry => ({...entry, owned: entry.skin.id === 'neon', status: entry.skin.id === 'neon' ? 'Equipped' : 'Preview only'})) : [];
+    const entries = coreEdition ? coreEntries.filter(entry => !collectionOnly || entry.owned)
         : prestigeOnly ? prestigeCatalog() : seasonalOnly ? seasonalCatalog() : skinCatalog(profile,daily,activeSkin().id,collectionOnly);
     const owned = skinCatalog(profile,daily,activeSkin().id,true);
-    el('skin-owned-count').textContent = coreEdition ? 'Neon Arena included' : prestigeOnly ? '3 Prestige skins · Preview only' : seasonalOnly ? entries.filter(e=>e.active).length+' seasonal offers in season · Preview all '+entries.length : owned.length + ' / ' + SKINS.length + ' skins unlocked · '+(profile?.skinWallet?walletBalance(profile.skinWallet)+' Coins':'Wallet unavailable');
-    // Core offers only its approved two-skin catalog; do not expose misleading category tabs.
+    el('skin-owned-count').textContent = coreEdition ? (collectionOnly ? coreEntries.filter(e=>e.owned).length+' / '+coreEntries.length+' owned' : coreEntries.length+' skins · Preview catalog') : prestigeOnly ? '3 Prestige skins · Preview only' : seasonalOnly ? entries.filter(e=>e.active).length+' seasonal offers in season · Preview all '+entries.length : owned.length + ' / ' + SKINS.length + ' skins unlocked · '+(profile?.skinWallet?walletBalance(profile.skinWallet)+' Coins':'Wallet unavailable');
+    // Core combines all three catalogs into one read-only store; category tabs stay hidden.
     if (coreEdition) {
         el('skin-tab-seasonal').hidden = true;
         el('skin-tab-prestige').hidden = true;
@@ -903,7 +903,7 @@ function renderSkinCatalog() {
     const buttons = entries.slice(skinCatalogPage * SKIN_PAGE_SIZE, (skinCatalogPage + 1) * SKIN_PAGE_SIZE).map(({skin,status,owned,active}) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'skin-card';
+        button.className = coreEdition ? 'skin-card rm-vault-card' : 'skin-card';
         button.dataset.skinId = skin.id;
         button.dataset.ownership = status === 'Equipped' ? 'equipped' : owned ? 'owned' : skin.prestige ? 'prestige-preview' : skin.offer ? 'seasonal-preview' : SKIN_PRICES[skin.id] ? 'coins' : 'locked';
         button.dataset.rarity = skin.catalog.rarity.toLowerCase();
@@ -919,6 +919,13 @@ function renderSkinCatalog() {
             node.textContent = value;
             return node;
         };
+        if(coreEdition){
+            const art = document.createElement('img');
+            art.className = 'rm-vault-art';
+            art.alt = '';
+            art.src = skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
+            button.append(art);
+        }
         button.append(part('skin-card-rarity',skin.catalog.rarity),
             part('skin-card-name',skin.name),
             part('skin-card-status',status),
@@ -932,6 +939,13 @@ function renderSkinCatalog() {
         return button;
     });
     el('skin-options').replaceChildren(...buttons);
+    if(coreEdition){
+        const hud = el('rm-vault-hud');
+        if(hud){
+            el('rm-vault-xp').textContent = profile ? String(profile.xp) : '—';
+            el('rm-vault-coins').textContent = profile?.skinWallet ? walletBalance(profile.skinWallet).toLocaleString('en-US') : '—';
+        }
+    }
     if (skinDetailsOpen) { el('page-title').textContent = 'Skin Details'; showSkinPreview(); }
 }
 function openSkins(ownedOnly = false) {
