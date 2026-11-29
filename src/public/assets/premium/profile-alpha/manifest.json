@@ -1,0 +1,277 @@
+{
+  "spark": {
+    "sha256": "e7059023a334b6a0691950b8589427ff8aa059f98de7a1eef6c354304c1f1566",
+    "sourceSha256": "d5f6e2b8a3e35738e84882b9ecf131fafa5301a30c9fc82895131892da944fbd",
+    "originalSha256": "392a25ae5f886571ecf6e5f75190314db8b9def45607fec79d5f8d1ce305c8c6",
+    "bytes": 112800,
+    "transparentFraction": 0.4606,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "fox": {
+    "sha256": "ab03e06eaf123290bc0ede0f5b75739f440997f41c3ad51219194e79a25d3fa4",
+    "sourceSha256": "34ade0c59e8a785b60b3057881082728c87a874f0bd2fd0dfa52f76849efc173",
+    "originalSha256": "e1d807584d8d98f2cbc047ec0fdbf9be740087f419d38d606a0281f0f30da0ae",
+    "bytes": 129134,
+    "transparentFraction": 0.3954,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "robot": {
+    "sha256": "da4b450fcb249ddc9cad3180094b38a385bf9118ad2dfd99e90448d6a0d77d35",
+    "sourceSha256": "884b0b4ff2f6e5c7c569b95fbdfda912ad4b5a2388628df452c97593cc3cdd0f",
+    "originalSha256": "a75868f34ab702c9bb17386812ff7bf4c59a8be95e0cb43571d93c6812e00e97",
+    "bytes": 75870,
+    "transparentFraction": 0.3928,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "rocket": {
+    "sha256": "5088938c921cbbbd41016caa3a15aeb371c1199807a609d55b98f63b5abc75e8",
+    "sourceSha256": "ec75ffdc63a41925b8448fa064f1d6aa4d6c7736b6af47217ee57a8fbac1817d",
+    "originalSha256": "52e361e04f955c4994d7f57cc85f736dd4fb45a8216cc4bc470fea1bc61dc0a8",
+    "bytes": 82948,
+    "transparentFraction": 0.4778,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "dragon": {
+    "sha256": "9ea9a31c5fe3d336e3feffe6b59ff017bc12c1b083d2953a583fef0d296342c8",
+    "sourceSha256": "b8aaecb5eaf3f3fbf473d7e51d18824da06575025f7332c50e166d69713e8d6e",
+    "originalSha256": "47dfdd134a32cb28ccd67e9928ff90958aa733658b892ac82d6a581790637bec",
+    "bytes": 149336,
+    "transparentFraction": 0.3382,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "shield": {
+    "sha256": "c02320030d9c85e7db6732b0cfa983c9c601067d5a89fddd87e2f89de392acf4",
+    "sourceSha256": "ca73835835cf31a238ed5920df2a33b67d6540bb1554c643028fc88706191f70",
+    "originalSha256": "8aaeb9be23613b67accdf3d9a2b5db42ad55a34d04ae75976778901980bb0b18",
+    "bytes": 112370,
+    "transparentFraction": 0.3315,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "neon-fox": {
+    "sha256": "90479a6375189020562a46b8626a304e1cf28b7a4af2d7114ee054a79a356810",
+    "sourceSha256": "62f4267808eff62ba0f344b2b3d9d325758101c2d929d69bd4442f1af04569c4",
+    "originalSha256": "1a92232c5995dee2055eb787031829d4a12afae60d1f3d4d3ed6766ec585b5d8",
+    "bytes": 124088,
+    "transparentFraction": 0.2846,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "azure-squire": {
+    "sha256": "da0d0b2b89f5f5bb59e7cd3f5a227a553bd9c0912fc0ecaa60b0cf95a08cd86a",
+    "sourceSha256": "897dd38c9f448f732ca25e707f15ad98ba79044eea35dfafe0ad86013f280067",
+    "originalSha256": "d11a8fe3a39ad1b52a5b912ffa644d8445654ae4f8ba85d8f9568945555f049a",
+    "bytes": 119892,
+    "transparentFraction": 0.325,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "jade-huntress": {
+    "sha256": "36333c546a23047d5b625e7e83017a38e1cc2e284d45c406bbb1d62c3ee9974c",
+    "sourceSha256": "8c653845cb6fd2bc272483949cac9f830259dcd8e00a520babdaa0ae18d2054a",
+    "originalSha256": "24823a48b1fcb6102ed44e8c2c30c8ce8725c7f95965f554d6d047b746de11e0",
+    "bytes": 141052,
+    "transparentFraction": 0.3184,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "crimson-sentinel": {
+    "sha256": "bf2e32f9ba8b63e74d28148daf0b877ada97d3e7f82b4b25bdaae8f4cc8ddcf4",
+    "sourceSha256": "d2101dc68fb326d3a26910ac3e565616f39e68cd2180181be45a8310b4c24969",
+    "originalSha256": "c1e7c85fdd1debb89cd926f1f16017b9785bf8330d188763cea642854f90166b",
+    "bytes": 121420,
+    "transparentFraction": 0.3487,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "frost-oracle": {
+    "sha256": "4e228c15cf79656b07aa21b84c57dbfe1ed63cde430d2da4bfc8cc16a1d858f3",
+    "sourceSha256": "51b11af7e984127a73889a83558f1663e6f5986e8e77bd20ccab4ffb24ed5ddb",
+    "originalSha256": "9bcb93dfe2137a71f324963ebd9d045329a87cbd989794e1822c1f564fd7b964",
+    "bytes": 123324,
+    "transparentFraction": 0.3658,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "onyx-warden": {
+    "sha256": "28bdee9877b8d1a2942383e0eef622b25a94036366400775225d2f423067b625",
+    "sourceSha256": "2f1bfce3fdb0f6a28bed8802ff3a86f7af2523e62a2d0f914aa44b38432e7f8e",
+    "originalSha256": "3d1413adb8d0d9c70224027b7b9358a820155d6c18fb07862d2a68485dafc6c9",
+    "bytes": 91410,
+    "transparentFraction": 0.3674,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "crown-ascendant": {
+    "sha256": "ec4330a1f8638bccafaa0cdd72eccf6f6138fe328089848c6c4186a0842c396e",
+    "sourceSha256": "f77abbc9b0ab97b431b244a28d9f667fc95daaceec26a95cfbbe8f9367a7b146",
+    "originalSha256": "fb23108708b161024b6f222d1df8cf8722a8cbf968999e466dacab76e4e53b11",
+    "bytes": 125164,
+    "transparentFraction": 0.3756,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "circuit-valkyrie": {
+    "sha256": "c14c505309337fe167af129d3f76bc970a1933e1e150b9280defc76eed232427",
+    "sourceSha256": "a81abd48d540cf32a1c79f81b55afba7cfdce99e3e9f5fd0246eba6a5120160c",
+    "originalSha256": "6ffee8fc6e93aa9b5b191a4f7976fde42c0a75d1b888e612533349f6aca61d48",
+    "bytes": 129328,
+    "transparentFraction": 0.3343,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "storm-raptor": {
+    "sha256": "eb5aba542c89ba245d6be362a47118732430b0237baf4d68fe1b084e6c405b3a",
+    "sourceSha256": "87799437e2a92564502a6ea71a16316259de88b0f0899ed1ce0aa2073e814248",
+    "originalSha256": "7a844f8e9e7fd4e748a5aea38eadc39e25d65839405e2ffbfe14f8c7af2aee02",
+    "bytes": 119306,
+    "transparentFraction": 0.3627,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "ember-ronin": {
+    "sha256": "54fc40cfd105cc188546cf1477f8440a1f65481e393c53394d5f7a8b2ed4b060",
+    "sourceSha256": "f79264f9b179c3645789398e8c5e57d11ccb1e49c1621bb1ecc7a4f16a0b8451",
+    "originalSha256": "a569354ba75e49cff65174f06f2c72eb54f98e74cf06ec34a0288fe96649d6fc",
+    "bytes": 133370,
+    "transparentFraction": 0.3419,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "moon-weaver": {
+    "sha256": "b14691df0eef0b78eef7ac90912137d974920c412e285bc9be95e87cf3811914",
+    "sourceSha256": "be462a232bb2f857405c008c8cac1c4dd06420c6eb907d4f9775b50606fbeaa0",
+    "originalSha256": "25ad279db899ce3b6664dd6a78661d0b8b77fd064ba3122950d62b1db7ac0501",
+    "bytes": 144302,
+    "transparentFraction": 0.2133,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "coral-corsair": {
+    "sha256": "f51bc2a611b0dc8f85d753af5ebd74b2b9b431a884f40c0fb4f17518a8f402eb",
+    "sourceSha256": "de41d2ed1c13adaa481b3df74422a1fb9a7277baa9fb60b5d900ac5abd4e5a3d",
+    "originalSha256": "4fc8b50ecdcb1eaaca83de2b4744f7ad73d61637bb0970cdecf4c30d6afef5bd",
+    "bytes": 151870,
+    "transparentFraction": 0.2253,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "prism-golem": {
+    "sha256": "4995947968a84c22d14ff8f26a701633a2682c6ecf1ac7b4cf64b0b92c7f0cc3",
+    "sourceSha256": "2d0c8fd920623994ddb852cc01ae8aacf4de5967f241d2b03f564b1bc985a4d3",
+    "originalSha256": "3352245badc45fe1672ffc4e23ae219f11b5a49c87f6d98d9676e8031aa3edfb",
+    "bytes": 141186,
+    "transparentFraction": 0.2884,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "solar-sovereign": {
+    "sha256": "384ad579e40523dc09803839884dc879cad6b434d59b311e158e1b61ca5a3d53",
+    "sourceSha256": "24ac3f801f70d08abf688d10c0de17750e6428b918c5c4b6095328a39e465117",
+    "originalSha256": "74d8c8e36a6be36195556fe897e3eeafdbd4a2dca4c804eb92649479167c1447",
+    "bytes": 177712,
+    "transparentFraction": 0.2672,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "void-monarch": {
+    "sha256": "f8d950343a51dc33689920f4ed9a894afd8b5cd5c5de46fb0b6f8061daf119ac",
+    "sourceSha256": "0c850ce9de6821f331129a2bbc03ae2c771bb55525e05213d276d144633f1341",
+    "originalSha256": "802f751a06ed07fc49ceedb25a4a8c2823f0045118575110959253549ab45ab7",
+    "bytes": 129672,
+    "transparentFraction": 0.3075,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "celestial-empress": {
+    "sha256": "9d6f66fc80df92a3ad9808bb23c5425759ca30f855c0b63d1378011e0b5040a1",
+    "sourceSha256": "d921cdcdcfa3d0b4f267eeb62bbece1989634332cde8203227c4bbbd3c472546",
+    "originalSha256": "9a6cef80e43027f8b88861378ecdd507e15379c4dbf99c1aaa326293b67fb6cd",
+    "bytes": 146928,
+    "transparentFraction": 0.2456,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "dragon-emperor": {
+    "sha256": "1f3582b91eaad9e635c6c3a8dc6ab6cddf5e9b122c128553ae5671e18ad2dc27",
+    "sourceSha256": "965f764a68d6d36356fb41ab367d0083c577230e4eea7c3779afc7b2ff0189a7",
+    "originalSha256": "6b5fb08c6dc32b7a478bb3960fca72ef8685e2ef716864d859f1150806fc41d0",
+    "bytes": 172598,
+    "transparentFraction": 0.284,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "aurora-seraph": {
+    "sha256": "e5cd28119e80462b2d262027c1aed110dc3ada7b5e472a4356727234121329f7",
+    "sourceSha256": "d249a89dd2c84d7874ac4b4567facacb7f92d482dfbd239d6d65ece848144af9",
+    "originalSha256": "89dbee8b1657ce804ed18e71481d428352f539efaa955be1e10990a58b05a6d7",
+    "bytes": 149718,
+    "transparentFraction": 0.222,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "chronos-architect": {
+    "sha256": "b25cd35cfd5e82b5ebc72b6348f7566a76da63269786088aadcad8d6474cf2c5",
+    "sourceSha256": "6c0d065d725ef8545406a8b2b90cead183f996b5908ee52123e6ffb3c5995ba5",
+    "originalSha256": "8681509726dd3adefc861f4c26c6dd6ebbb97959c0263d89db7960bca892ee73",
+    "bytes": 181296,
+    "transparentFraction": 0.2691,
+    "size": [
+      768,
+      768
+    ]
+  }
+}
