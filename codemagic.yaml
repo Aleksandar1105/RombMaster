@@ -246,3 +246,42 @@ workflows:
           chmod 700 "$ASKPASS"
           GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
           echo "PROFILE ALPHA PUSH: PASS"
+
+
+  rombmaster-skin-vault-import:
+    name: RombMaster Skin Vault Import
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    environment:
+      groups:
+        - rombmaster_asset_write
+        - rombmaster_skin_vault
+    scripts:
+      - name: Import verified Skin Vault V3
+        script: |
+          set -eu
+          test "$CM_BRANCH" = "feat/android-closed-test-core"
+          test "$(git rev-parse HEAD)" = "$CM_COMMIT"
+          test -n "${ROMBMASTER_ASSET_TOKEN:-}"
+          test -z "$(git status --porcelain)"
+          p="src/public/assets/premium/master/neon-skin-vault-v3.webp"
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+          python3 -c 'import os,base64,sys; open(sys.argv[1],"wb").write(base64.b64decode(os.environ["ROMBMASTER_SKIN_VAULT_BASE64"],validate=True))' "$tmp"
+          test "$(wc -c < "$tmp" | tr -d ' ')" = 50864
+          printf '%s  %s\n' 'ba5c48c16ba91e1e750b5c9f6f9e8d71375e58d04290e883e678a893c557c028' "$tmp" | shasum -a 256 -c -
+          cp "$tmp" "$p"
+          node scripts/verify-theme-assets.mjs
+          git add -- "$p"
+          test -z "$(git diff --name-only)"
+          test -z "$(git ls-files --others --exclude-standard)"
+          if git diff --cached --quiet; then echo "SKIN VAULT ALREADY CURRENT"; exit 0; fi
+          test "$(git diff --cached --name-only)" = "$p"
+          git -c user.name="RombMaster Asset Bot" -c user.email="rombmaster-assets@users.noreply.github.com" commit -m "chore(assets): import verified Neon Skin Vault V3 [skip ci]"
+          export GIT_TERMINAL_PROMPT=0
+          ASKPASS="$(mktemp)"
+          trap 'rm -f "$tmp" "$ASKPASS"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) printf "%s\\n" "x-access-token";; *) printf "%s\\n" "$ROMBMASTER_ASSET_TOKEN";; esac' > "$ASKPASS"
+          chmod 700 "$ASKPASS"
+          GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
+          echo "SKIN VAULT ASSET PUSH: PASS"
