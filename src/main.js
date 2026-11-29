@@ -65,6 +65,7 @@ import './neon-p510-profile-refinement.css';
 import './neon-p511-profile-polish.css';
 import './neon-p512-profile-finish.css';
 import './neon-p512-alpha-generated.css';
+import './neon-p513-stats-stability.css';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -96,6 +97,9 @@ const el = id => document.getElementById(id);
 // Put navigation before identity in Core only, preserving native radio and DOM reading order.
 if(coreEdition){
     el('rm-profile-content')?.prepend?.(el('rm-profile-tabs'));
+    // Keep the single Statistics switch below both views, independent of gallery height.
+    const statsDetails=el('player-stats');
+    statsDetails.parentElement?.append(el('profile-stats-toggle'));
     el('rm-player-management').append(el('reset-career-btn'));
     const panel=el('rm-player-management-panel');
     panel.append(el('rm-profile-name-row'),el('reset-career-btn'),el('delete-player-btn'),el('delete-player-note'),el('rm-management-close'));
