@@ -1339,3 +1339,31 @@ test('P5.12b all 25 alpha sources are unique, local profile-only import retains 
    assert.ok(ids.every(id=>css.includes('/assets/premium/profile-alpha/'+id+'.webp')));
  }
 });
+
+
+test('P5.13 stable trophy layout preserves all medal labels and page counts',async()=>{
+ const h=await boot({coreEdition:true,autoStart:false});p56Open(h);
+ h.el('profile-stats-toggle').click();
+ const list=h.el('achievement-list'), before=JSON.stringify([...h.storage]);
+ assert.equal(list.children.length,18);
+ assert.equal(list.dataset.pageSize,'6');
+ for(let i=0;i<3;i++){
+   assert.equal(list.children.filter(row=>!row.hidden).length,6);
+   assert.ok(list.children.filter(row=>!row.hidden).every(row=>row.children.length===4));
+   if(i<2)h.el('profile-achievements-next').click();
+ }
+ assert.equal(h.el('profile-achievements-next').disabled,true);
+ h.el('profile-stats-toggle').click();
+ assert.equal(h.el('profile-stat-grid').hidden,false);
+ assert.equal(JSON.stringify([...h.storage]),before);
+});
+test('P5.13 geometry overrides are scoped and keep one switch outside changing content',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),css=read('src/neon-p513-stats-stability.css'),main=read('src/main.js');
+ assert.ok(main.indexOf("import './neon-p513-stats-stability.css'")>main.indexOf("import './neon-p512-alpha-generated.css'"));
+ assert.ok(main.includes("statsDetails.parentElement?.append(el('profile-stats-toggle'))"));
+ assert.ok(css.includes('grid-auto-rows:1fr!important'));
+ assert.ok(css.includes('min-height:3.9em!important'));
+ assert.ok(css.includes('overflow-anchor:none'));
+ assert.ok(css.includes('#achievement-list > li[hidden]'));
+ assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));assert.ok(!css.includes('data-profile-pane="avatar"'));
+});
