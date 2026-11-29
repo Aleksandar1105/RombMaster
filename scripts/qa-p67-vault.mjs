@@ -1,0 +1,87 @@
+// P6.7 real built-app Chromium QA. No native signing, secrets or production writes.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);
+const { chromium }=require('playwright');
+const dir='artifacts/skin-vault-qa';
+await mkdir(dir,{recursive:true});
+const report={screens:[],failures:[],ids:[],browserErrors:[]};
+const check=(condition,message)=>{if(!condition)report.failures.push(message);};
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
+let browser;
+try {
+  for(let i=0;i<80;i++){
+    try {if((await fetch('http://127.0.0.1:4173/')).ok)break;}catch{}
+    if(i===79)throw Error('Preview server not ready');
+    await new Promise(r=>setTimeout(r,250));
+  }
+  browser=await chromium.launch({headless:true});
+  // Representative portrait CSS viewport, not a claim of exact S24 WebView dimensions.
+  const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+  const page=await context.newPage();
+  page.on('pageerror',e=>report.browserErrors.push(e.message));
+  const click=async selector=>page.locator(selector).click({timeout:10000});
+  const capture=async(name)=>{
+    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('#skin-options img,#skin-detail-art')].filter(i=>i.getClientRects().length&&i.src).map(i=>i.decode().catch(()=>{})));});
+    const metrics=await page.evaluate(()=>{
+      const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right};};
+      const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+      const cards=[...document.querySelectorAll('#skin-options > button')].filter(visible).map(e=>({id:e.dataset.skinId,ownership:e.dataset.ownership,rect:rect(e),image:!!e.querySelector('img')?.naturalWidth,src:e.querySelector('img')?.getAttribute('src')}));
+      const controls=[...document.querySelectorAll('#page-back,#page-title,#rm-vault-hud,.skin-store-tabs,#skin-pagination,#skin-detail-panel')].filter(visible).map(e=>({id:e.id||e.className,rect:rect(e)}));
+      const view=document.querySelector('#view-menu');
+      return {viewport:{w:innerWidth,h:innerHeight},cards,controls,overflow:{document:document.documentElement.scrollHeight-innerHeight,view:view.scrollHeight-view.clientHeight},title:document.querySelector('#page-title').textContent,detailArt:visible(document.querySelector('#skin-detail-art'))?!!document.querySelector('#skin-detail-art').naturalWidth:null};
+    });
+    await page.screenshot({path:dir+'/'+name+'.png',fullPage:false,animations:'disabled'});
+    report.screens.push({name,...metrics});
+    for(const c of metrics.cards){check(c.image,name+': missing art '+c.id);check(c.rect.w>0&&c.rect.h>0,name+': zero card '+c.id);}
+    for(const e of [...metrics.controls,...metrics.cards])check(e.rect.x>=-1&&e.rect.right<=metrics.viewport.w+1,name+': horizontal overflow '+(e.id||'control'));
+    check(metrics.detailArt!==false,name+': missing detail artwork');
+    return metrics;
+  };
+  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.rmReady==='1',{},{timeout:25000});
+  await click('#home-skin-store');
+  for(let i=0;i<3;i++){
+    const m=await capture('store-'+(i+1));
+    check(m.cards.length===[6,6,4][i],'Store page '+(i+1)+' card count: '+m.cards.length);
+    report.ids.push(...m.cards.map(c=>c.id));
+    const rows=m.cards;
+    for(let j=0;j<rows.length;j++)for(let k=j+1;k<rows.length;k++){
+      const a=rows[j].rect,b=rows[k].rect;
+      check(!(a.x<b.right-1&&a.right>b.x+1&&a.y<b.bottom-1&&a.bottom>b.y+1),'Store overlap '+rows[j].id+' / '+rows[k].id);
+    }
+    check(m.overflow.view<=2&&m.overflow.document<=2,'Store page '+(i+1)+' scrolls');
+    const pager=m.controls.find(c=>c.id==='skin-pagination');
+    check(!!pager&&pager.rect.bottom<=m.viewport.h+1,'Pagination clipped on page '+(i+1));
+    if(i<2)await click('#skin-page-next');
+  }
+  check(new Set(report.ids).size===16,'Expected 16 unique skins');
+  check(await page.locator('#skin-page-next').isDisabled(),'Last page next not disabled');
+  await click('#skin-tab-collection');
+  const collection=await capture('collection');
+  check(collection.cards.length===1&&collection.cards[0].id==='neon','Core collection is not Neon-only');
+  await click('#skin-tab-store');
+  await click('#skin-options [data-skin-id="royal"]');
+  await capture('details-overview');
+  check(await page.locator('#skin-equip').isDisabled(),'Core purchase/equip unexpectedly enabled');
+  await click('#skin-detail-next');
+  await capture('details-board');
+  await click('#skin-detail-next');
+  await capture('details-effects');
+  await click('#skin-victory-preview');
+  await capture('details-victory');
+  check(await page.locator('#skin-equip').isDisabled(),'Preview changed equip availability');
+  await context.close();
+} catch(e){report.failures.push(e.stack||String(e));}
+finally{
+  await browser?.close();
+  server.kill();
+  check(report.browserErrors.length===0,'Uncaught browser errors');
+  await writeFile(dir+'/report.json',JSON.stringify(report,null,2));
+  console.log(JSON.stringify(report,null,2));
+}
+assert.equal(report.failures.length,0,'P6.7 browser QA failed; inspect report and screenshots');
+console.log('P6.7 CHROMIUM QA: PASS');
