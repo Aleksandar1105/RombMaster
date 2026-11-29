@@ -285,3 +285,38 @@ workflows:
           chmod 700 "$ASKPASS"
           GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
           echo "SKIN VAULT ASSET PUSH: PASS"
+
+
+  rombmaster-skin-vault-qa:
+    name: RombMaster Skin Vault Browser QA
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    environment:
+      node: "22"
+    scripts:
+      - name: Install app and isolated QA dependencies
+        script: |
+          set -eu
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+          npx playwright install chromium
+      - name: Build real Core web app and verify packaged assets
+        script: |
+          set -eu
+          mkdir -p artifacts/skin-vault-qa
+          git rev-parse HEAD > artifacts/skin-vault-qa/source-commit.txt
+          npm run build
+          node scripts/verify-theme-assets.mjs --dist
+      - name: Capture Chromium screenshots and run regression checks
+        script: |
+          set -eu
+          browser_status=0
+          regression_status=0
+          node scripts/qa-p67-vault.mjs > artifacts/skin-vault-qa/browser.log 2>&1 || browser_status=$?
+          cat artifacts/skin-vault-qa/browser.log
+          npm test > artifacts/skin-vault-qa/regression.log 2>&1 || regression_status=$?
+          tail -n 80 artifacts/skin-vault-qa/regression.log
+          printf 'browser=%s\nregression=%s\n' "$browser_status" "$regression_status" > artifacts/skin-vault-qa/status.txt
+          test "$browser_status" = 0 && test "$regression_status" = 0
+    artifacts:
+      - artifacts/skin-vault-qa/*
