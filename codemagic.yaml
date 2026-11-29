@@ -294,12 +294,32 @@ workflows:
     environment:
       node: "22"
     scripts:
-      - name: Install app and isolated QA dependencies
+      - name: Install locked application dependencies
         script: |
           set -eu
-          npm ci --no-audit --no-fund
-          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
-          npx playwright install chromium
+          npm ci --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000
+      - name: Install isolated Playwright package
+        script: |
+          set -eu
+          mkdir -p "$HOME/rombmaster-qa"
+          npm install --prefix "$HOME/rombmaster-qa" --no-save --package-lock=false --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000 playwright@1.51.1
+          echo "RM_QA_MODULE_ROOT=$HOME/rombmaster-qa" >> "$CM_ENV"
+      - name: Locate preinstalled Chrome or install minimal headless browser
+        script: |
+          set -eu
+          chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          if [ -x "$chrome" ]; then
+            "$chrome" --version
+            echo "RM_QA_CHROME=$chrome" >> "$CM_ENV"
+            echo "Using preinstalled Chrome; no browser download."
+          else
+            echo "Chrome unavailable; installing only Chromium headless shell."
+            python3 - <<'PY'
+          import os, subprocess
+          env=dict(os.environ, PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT="30000")
+          subprocess.run([os.path.expanduser("~/rombmaster-qa/node_modules/.bin/playwright"), "install", "chromium", "--only-shell"], env=env, timeout=180, check=True)
+          PY
+          fi
       - name: Build real Core web app and verify packaged assets
         script: |
           set -eu
