@@ -1015,3 +1015,9 @@ Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa
 ### P6.7 Chromium QA gate
 - `bb506a5`: real built-app browser screenshots and geometry checks at representative 412×915 CSS viewport; checks 6/6/4 catalog, 16 unique loaded images, Core collection and disabled purchases, detail screens and uncaught page errors.
 - `29085f5`: separate manual Codemagic workflow `RombMaster Skin Vault Browser QA`, no signing or APK; exports screenshots, report and regression logs. Both browser and regression must pass before visual review. Existing regression expectations may still require updating for expanded catalog. Execution and visual review pending; do not claim Android parity.
+
+
+### P6.7c — source checkpoint and screenshot review
+- Source commits `cb35c74`, `4df4d86`, `71fb5ff`: Prestige arena crop and real sample board composition, single Core preview status, Effects spacing, larger Collection card, HUD/pagination finish and expanded Chromium geometry checks. No new artwork or billing/ownership changes.
+- Owner supplied eight portrait browser screenshots (collection, overview, board, effects, victory and store pages 1–3). Visual review: improved first two store pages, single status and HUD; third-page Prestige cards still visibly inconsistent with the polished promotional artwork; pagination moves upward on page 3; Effects victory result changes vertical layout. Recommend P6.8 dedicated Prestige promotional heroes (separate from actual board previews), stable pager and victory slot, and subtle finishing. These are recommendations, not yet implemented or owner-approved.
+- Exact source association and Chromium/regression PASS not independently established from screenshots alone; no QA report/log supplied in this turn. Skin Store remains unfrozen; Android QA pending. No runtime changes in this checkpoint.
