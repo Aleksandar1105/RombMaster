@@ -55,6 +55,34 @@ for(const name of [...references,...master,...legacy]){
     }
   }catch(error){problems.push(name+': '+error.message);}
 }
+
+ // P5.12b: preserve legacy verification and independently verify the optional Profile alpha pack.
+ // The fallback stylesheet is intentionally inert before the manual asset import.
+ const alphaDir='assets/premium/profile-alpha';
+ const alphaCss=readFileSync(join(root,'src','neon-p512-alpha-generated.css'),'utf8');
+ const alphaRefs=[...new Set(Array.from(alphaCss.matchAll(/\/assets\/premium\/profile-alpha\/([a-z0-9-]+\.webp)/g),m=>m[1]))].sort();
+ if(alphaRefs.length){
+   try{
+     const manifestBytes=readFileSync(join(root,'src','public',alphaDir,'manifest.json'));
+     const manifest=JSON.parse(manifestBytes);
+     const ids=[...avatars].sort();
+     if(JSON.stringify(Object.keys(manifest).sort())!==JSON.stringify(ids)||JSON.stringify(alphaRefs)!==JSON.stringify(ids.map(id=>id+'.webp')))throw Error('Expected exact 25 cutouts');
+     let total=0;
+     for(const id of ids){
+       const relative=join(alphaDir,id+'.webp'),data=readFileSync(join(root,'src','public',relative)),entry=manifest[id];
+       const original=readFileSync(join(root,'src','public','assets/premium/master','avatar-'+id+'-master.webp'));
+       if(hash(original)!==entry.originalSha256)throw Error(id+': original changed');
+       if(hash(data)!==entry.sha256||data.length!==entry.bytes||data.length>256*KiB||entry.transparentFraction<.02||entry.transparentFraction>=1)throw Error(id+': invalid alpha manifest or budget');
+       if(data.length<30||data.subarray(0,4).toString()!=='RIFF'||data.subarray(8,12).toString()!=='WEBP'||data.readUInt32LE(4)+8!==data.length||data.subarray(12,16).toString()!=='VP8X'||!(data[20]&16))throw Error(id+': missing WebP alpha flag');
+       for(const [label,target] of targets)if(hash(readFileSync(join(target,relative)))!==entry.sha256)throw Error(label+': '+id+' alpha bytes mismatch');
+       total+=data.length;
+     }
+     if(total>6*MiB)throw Error('Profile alpha collection exceeds budget');
+     for(const [label,target] of targets)if(hash(readFileSync(join(target,alphaDir,'manifest.json')))!==hash(manifestBytes))throw Error(label+': alpha manifest mismatch');
+     console.log('PROFILE_ALPHA_ASSETS: PASS (25/25, '+total+' bytes)');
+   }catch(error){problems.push('Profile alpha: '+error.message);}
+ }else console.log('PROFILE_ALPHA_ASSETS: PENDING (original fallback active)');
+
 for(const [group,total] of Object.entries(bytes))if(total>limits[group][1])problems.push(group+' exceeds '+limits[group][1]+' byte budget: '+total);
 const masterBytes=Object.entries(bytes).filter(([k])=>k!=='reference'&&k!=='legacy').reduce((sum,[,n])=>sum+n,0);
 if(masterBytes>24*MiB)problems.push('Master assets exceed 24 MiB overall budget');
