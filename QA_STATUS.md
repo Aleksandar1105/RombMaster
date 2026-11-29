@@ -997,3 +997,10 @@ Gallery CSS 479eec2, import 578d225, Core unavailable category tabs hidden de4aa
 ### P6.6 — Premium Skin Store (2026-11-29)
 - Implementation commit `8eb2a09`: scoped catalog header, tabs, explicit master artwork, compact cards and touch feedback. Core catalog remains Neon equipped and Royal preview only.
 - Regression and physical Android visual QA pending. Prior P6.5 visual QA failed; do not freeze until verified. Detail redesign remains pending.
+
+
+### P6.7 — Approved reference / reconstruction gate (2026-11-29)
+- Build #95 (`85ea442`): 426/426 regression tests, theme assets, web/Android sync and APK build PASS; physical Android visual QA FAIL. Do not freeze P6.6.
+- User explicitly approved portrait reference `35194.png` as the visual target: compact top HUD, large luminous SKIN STORE heading, equal cyan/violet tabs, full-bleed skin artwork, equal chamfered cards in a 2-column / 3-row grid when enough entries exist, compact status chips and bottom pagination. Match spacing and hierarchy, not generic legacy panels.
+- Use actual RombMaster diamond-board artwork, real live values, text-only Back and existing entitlements. Reference prices, crowns and square-grid boards are illustrative. Core currently exposes Neon Arena and Royal preview only; six visible offers require an explicit catalog-scope decision, not a visual CSS change.
+- Reconstruct isolated Store/Collection/Details presentation; keep existing functional handlers and other screens unchanged. Browser-rendered screenshot/computed layout verification is required before another APK request. No further blind CSS patches. Implementation and visual QA pending.
