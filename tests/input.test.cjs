@@ -1323,3 +1323,19 @@ test('P5.12a Profile HUD distinguishes four existing metrics without altering th
  assert.equal((css.match(/background-image:url\("data:image\/svg\+xml,/g)||[]).length,4);
  assert.ok(css.includes('#character-coins::before'));assert.ok(css.includes('@layer neonControls'));
 });
+
+
+test('P5.12b all 25 alpha sources are unique, local profile-only import retains original masters',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+ const sources=JSON.parse(read('scripts/p512-portrait-sources.json')),ids=Object.keys(sources);
+ assert.equal(ids.length,25);assert.equal(new Set(Object.values(sources)).size,25);
+ assert.ok(ids.every(id=>/^[a-z0-9-]+$/.test(id)&&fs.existsSync(path.join(__dirname,'../src/public/assets/premium/master/avatar-'+id+'-master.webp'))));
+ assert.ok(Object.values(sources).every(url=>/^https:\/\/gcdn\.picsart\.com\/cloud-storage\/[0-9a-f-]{36}\.png$/.test(url)));
+ const css=read('src/neon-p512-alpha-generated.css'),main=read('src/main.js');
+ assert.ok(main.indexOf("import './neon-p512-alpha-generated.css'")>main.indexOf("import './neon-p512-profile-finish.css'"));
+ assert.ok(!css.includes('#home-hub'));assert.ok(!css.includes('#view-game'));assert.ok(!css.includes('https://'));
+ if(css.includes('profile-alpha/')){
+   assert.ok(css.includes('#player-settings:not([hidden])'));
+   assert.ok(ids.every(id=>css.includes('/assets/premium/profile-alpha/'+id+'.webp')));
+ }
+});
