@@ -68,6 +68,7 @@ import './neon-p512-alpha-generated.css';
 import './neon-p513-stats-stability.css';
 import './neon-p61-store-gallery.css';
 import './neon-p67c-vault-finish.css';
+import './neon-p71-daily.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
@@ -2119,9 +2120,12 @@ const refreshDailyMenu = () => {
 
 const drawDaily = () => {
     if (!dailyPuzzle || dailyCanvas.hidden) return;
-    const width = Math.min(window.innerWidth - 32, 660);
+    const shell = coreEdition ? dailyCanvas.parentElement : null;
+    const bounds = shell?.getBoundingClientRect?.();
+    const width = bounds?.width > 0 ? bounds.width + 48 : Math.min(window.innerWidth - 32, 660);
+    const height = bounds?.height >= 120 ? bounds.height + 100 : Math.max(220, Math.min(window.innerHeight - 180, 720));
     dailyRenderer.resize({
-        clientWidth: width, clientHeight: Math.max(220, Math.min(window.innerHeight - 180, 720)),
+        clientWidth: width, clientHeight: height,
         querySelector: () => null,
     }, dailyPuzzle.board.S);
     dailyRenderer.draw(dailyPuzzle.board, dailyLastMove);
@@ -2151,7 +2155,7 @@ const dailyCapture = (result,player) => {
 const closeDaily = () => {
     stopDailyEffects();
     dailyModal.hidden = true;
-    if(dailyModal.dataset)dailyModal.dataset.result='';
+    if(dailyModal.dataset){dailyModal.dataset.result='';delete dailyModal.dataset.stage;delete dailyModal.dataset.practice;}
     dailyPuzzle = null;
     dailySolved = false;
     refreshDailyMenu();
@@ -2161,6 +2165,10 @@ const showDaily = () => {
     stopDailyEffects();
     if(dailyModal.dataset)dailyModal.dataset.result='';
     const state = DailyProgress.read(dailyDate);
+    if (dailyModal.dataset) {
+        dailyModal.dataset.stage = state.status === 'ready' ? String(practiceRound ? practiceIndex : state.progress.solved) : 'unavailable';
+        dailyModal.dataset.practice = String(!!practiceRound);
+    }
     if (state.status !== 'ready') {
         dailyPuzzle = null;
         el('daily-step').textContent = 'Progress unavailable';
