@@ -207,3 +207,48 @@
   }
  }
 }
+
+/* P6.11 — owner final polish: one open Home-style currency surface,
+   art-first card edges. Geometry, ownership and preview behavior unchanged. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud {
+   grid-template-columns:minmax(0,1fr)!important;gap:0!important;
+   height:44px!important;box-sizing:border-box!important;
+   background:linear-gradient(90deg,transparent,#48ddfa90 25%,#a078fb90 75%,transparent) center bottom/100% 1px no-repeat,
+     radial-gradient(ellipse at 9% 0%,#13354d66,transparent 48%),
+     linear-gradient(115deg,#08162c,#0b1029 62%,#19132f)!important;
+   border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud > span.rm-vault-balance {
+   display:grid!important;grid-template-columns:auto minmax(0,max-content)!important;
+   grid-template-rows:auto auto!important;align-content:center!important;justify-content:center!important;
+   align-items:center!important;column-gap:6px!important;row-gap:2px!important;
+   background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+   color:#f4faff!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud .rm-vault-balance > svg.wallet-symbol {
+   grid-column:1;grid-row:1;width:22px;height:22px;color:#ffdb78;
+   filter:drop-shadow(0 0 4px #f3bb5770);
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud > span.rm-vault-balance > #rm-vault-coins {
+   font-size:clamp(.95rem,4.5vw,1.2rem)!important;font-weight:800!important;
+   font-variant-numeric:tabular-nums!important;line-height:1.1!important;
+   text-shadow:0 1px 2px #050b18,0 0 7px #63cfff4d;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud .rm-vault-caption {color:#c7d2e6!important;letter-spacing:.03em;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > button.rm-vault-card[data-skin-id] {
+   --vault-card-rim:color-mix(in srgb,var(--card-accent,#9679cd) 35%,#29334c)!important;
+   border:2px solid transparent!important;box-sizing:border-box!important;
+   border-radius:12px!important;clip-path:none!important;
+   background:linear-gradient(180deg,#09152d,#0a1027 80%,#21182f) padding-box,
+     linear-gradient(145deg,color-mix(in srgb,var(--vault-card-rim) 75%,#a9b8d1),#273049 48%,var(--vault-card-rim)) border-box!important;
+   box-shadow:0 2px 8px #02071366,inset 0 0 5px #91b0df18!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > button.rm-vault-card[data-skin-id][data-ownership="equipped"] {
+   --vault-card-rim:#4aabb9!important;
+   box-shadow:0 2px 8px #02071366,0 0 8px #39dff43b,inset 0 0 6px #39dff433!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > button.rm-vault-card[data-skin-id]:focus-visible {
+   outline:2px solid #d9faff!important;outline-offset:-4px!important;
+ }
+}
