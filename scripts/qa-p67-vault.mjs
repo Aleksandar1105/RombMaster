@@ -43,6 +43,25 @@ try {
       check(g.rim.includes('radial-gradient')&&g.clip.includes('polygon')&&g.layer==='block'&&g.face.includes('radial-gradient')&&g.hit==='none',name+': missing faceted material '+g.id);
       if(g.id==='skin-tab-store'||g.id==='skin-tab-collection')check(g.rim.includes(g.pressed==='true'?'238, 186, 255':'138, 240, 255'),name+': incorrect tab color '+g.id);
     }
+    // P6.11: owner-approved scope, one integrated currency and soft card edges.
+    metrics.polish=await page.evaluate(()=>{
+      const hud=document.getElementById('rm-vault-hud');
+      const balance=hud.querySelector('.rm-vault-balance');
+      const visible=e=>!!e&&e.getClientRects().length>0;
+      const hs=getComputedStyle(hud),bs=balance?getComputedStyle(balance):null;
+      return {balanceCount:[...hud.children].filter(visible).length,
+        coins:!!balance&&visible(balance.querySelector('#rm-vault-coins')),
+        icon:!!balance?.querySelector('svg.wallet-symbol circle'),
+        gems:/gems/i.test(hud.textContent),hudBackground:hs.backgroundImage,
+        balanceBorder:bs?.borderTopWidth,balanceBackground:bs?.backgroundColor,
+        edges:[...document.querySelectorAll('#skin-options > .rm-vault-card')].filter(visible).map(e=>{
+          const c=getComputedStyle(e);return {id:e.dataset.skinId,radius:c.borderTopLeftRadius,clip:c.clipPath,border:c.borderTopColor,background:c.backgroundImage,shadow:c.boxShadow};
+        })};
+    });
+    const polish=metrics.polish;
+    check(polish.balanceCount===1&&polish.coins&&polish.icon&&!polish.gems,name+': incorrect Coins-only HUD');
+    check(polish.hudBackground.includes('radial-gradient')&&polish.hudBackground.includes('linear-gradient')&&polish.balanceBorder==='0px'&&polish.balanceBackground==='rgba(0, 0, 0, 0)',name+': HUD not integrated');
+    for(const edge of polish.edges)check(edge.radius==='12px'&&edge.clip==='none'&&edge.border==='rgba(0, 0, 0, 0)'&&edge.background.includes('linear-gradient'),name+': old card edge '+edge.id);
     metrics.glass=glass;
     await page.screenshot({path:dir+'/'+name+'.png',fullPage:false,animations:'disabled'});
     report.screens.push({name,...metrics});
