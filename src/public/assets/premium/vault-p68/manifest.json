@@ -1,0 +1,242 @@
+{
+  "victory-neon.webp": {
+    "sha256": "507a2e534b71fa9241d5b5f9e6525430085e384a34f6d28e305165c73bcbaf4d",
+    "sourceSha256": "8dec8d44b8d53e6a645355bdc71b3555c5d459e9547b3881985fbf4fbfaed6a4",
+    "originalSha256": "d253f01be946dfdb8db473d589e06e0ccc64a3f1daa260d9ea05929025104a58",
+    "originalPath": "src/public/assets/premium/master/neon-master-victory.webp",
+    "bytes": 120822,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6149
+  },
+  "victory-royal.webp": {
+    "sha256": "c8a3dd4d8648d1170e1a3d85f33804b7cb4281d0b56a16f257e3b3f97fa8f777",
+    "sourceSha256": "49b3745a07217dc769d32c2b416dc1632ffbd77068f280235b158b6265533e89",
+    "originalSha256": "34361b17ae5f23809fa3b51f6d2aad5bd4fabcd9d6cd8b183d9551462a7839ee",
+    "originalPath": "src/public/assets/premium/master/royal-master-victory.webp",
+    "bytes": 123458,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.5777
+  },
+  "victory-cyber.webp": {
+    "sha256": "ea7f2749d01bf0994cd7585836aa9c821c90435aad43451a7d61f0a6b372b1c3",
+    "sourceSha256": "91f45d025a48b35276fdbe8303762418bfcc1b0a74c7f68e7d55f4b0d04872a5",
+    "originalSha256": "93d9bc2089d6232694f243843d7cb44b6cffff4c5d48d8d593be84e09903da1d",
+    "originalPath": "src/public/assets/premium/master/cyber-master-victory.webp",
+    "bytes": 110008,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6107
+  },
+  "victory-ice.webp": {
+    "sha256": "85015d646b614b52a961eb1c34fb172b893114062b197ea6b564772df250384a",
+    "sourceSha256": "23beef0a994724e2b539f142ea465530b8090d69e604dc8fc53a50fb74f1270f",
+    "originalSha256": "41481ee118439ac2309552d23e1b27043bde230c3f09f1f0eecb0e108967f39c",
+    "originalPath": "src/public/assets/premium/master/ice-master-victory.webp",
+    "bytes": 146790,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.5712
+  },
+  "victory-wood.webp": {
+    "sha256": "71d33c11988e97132fc0c0a0cd3d121a98ba929ead3fae22129dcce6a214af2c",
+    "sourceSha256": "e48c8ece2c802e32d7c69d91af688829ee47cb2ebf6fae93c0ffac699b59af89",
+    "originalSha256": "a2a9c1e51059aeadef9c19282920979b43c06f17f62ade461f8c1101f097140a",
+    "originalPath": "src/public/assets/premium/master/wood-master-victory.webp",
+    "bytes": 104682,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6276
+  },
+  "victory-white.webp": {
+    "sha256": "d554fbd08a7ea42304cc9f2d746afe2a9289c375d8c1456972da6626861657c0",
+    "sourceSha256": "f080df7a9f49524b98dd8d4972e3afae31d574726f2c6b4a7168b4b6e8826681",
+    "originalSha256": "17eefdf0ef153cca70cc2bcce4f251e4cd5ec3ff17b4667e3347178cb692cd07",
+    "originalPath": "src/public/assets/premium/master/white-master-victory.webp",
+    "bytes": 79554,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6712
+  },
+  "victory-autumn-kingdom.webp": {
+    "sha256": "925490534cceee1488b616e3a580c326e6d396449a33a90bed6fd779acf7fc20",
+    "sourceSha256": "b42e822e2546c343579ea3339dec407095e43c113060bd5069db5bbcabffa79c",
+    "originalSha256": "028918832897e60565429e3cf929b675926caea74d0e394b4be2556a562750a3",
+    "originalPath": "src/public/assets/premium/master/autumn-kingdom-master-victory.webp",
+    "bytes": 108266,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6288
+  },
+  "victory-frozen-christmas.webp": {
+    "sha256": "6f2e1be2f3beb8956f063df37daafa017cdca200e51fcaa41cbc748bdc7dc69f",
+    "sourceSha256": "cc0fba9ca344e8341ab024de6cf8540663014e20ccde32b97d711dbf399e5ccc",
+    "originalSha256": "f33dd069bf48270a7096ad46b5127e6f738e85a2ee4d4421ef8478ff2fd02d08",
+    "originalPath": "src/public/assets/premium/master/frozen-christmas-master-victory.webp",
+    "bytes": 166066,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.562
+  },
+  "victory-golden-dragon.webp": {
+    "sha256": "cbfb4982c1b62fca7b3c3928587e521207fb4236c39eb8fe798a51035f9d6fb9",
+    "sourceSha256": "c823eeb892182330af7af75d9cd47a83ce000a352ba537bdbd717a1ee98dbb8c",
+    "originalSha256": "9e517d8f3d5765b1a68aba4a591ca5ee6b436e8b1ee9f6f8e7fc3329b61515d6",
+    "originalPath": "src/public/assets/premium/master/golden-dragon-master-victory.webp",
+    "bytes": 151572,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.5756
+  },
+  "victory-spring-blossom.webp": {
+    "sha256": "5c58e024f96488da1145555f55014f24242d26ca3251e205a836b6d4d6604e80",
+    "sourceSha256": "3d0725939d9299f687b595d860aaad6e856e00d98d76e492703f16121c78425d",
+    "originalSha256": "9eeb56f93c8487e857f9ef8766eec1ceee792c14bb94bdbc06b07eeb5bc62fdb",
+    "originalPath": "src/public/assets/premium/master/spring-blossom-master-victory.webp",
+    "bytes": 121460,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.5856
+  },
+  "victory-summer-paradise.webp": {
+    "sha256": "53e9cbe65fc99d5c10387c4419a55b66c16ef322b3e16d38a22d58959f0d37dd",
+    "sourceSha256": "613c5b7960ceeb30bfb3bd4e7e1cfb26ec4788b118863b5e4ca73301cd99ab80",
+    "originalSha256": "d669ca84c78032c8db9b7f486cd44a0a8f12ddf09e071d199e925add9521ccc6",
+    "originalPath": "src/public/assets/premium/master/summer-paradise-master-victory.webp",
+    "bytes": 127002,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.5878
+  },
+  "victory-halloween-curse.webp": {
+    "sha256": "179abf8f0b65c2fa24d593ed07842994c635753e60546fa4d2cebcdc00f677db",
+    "sourceSha256": "26a5bd7cf04e27d57156c2e7968d401401412def59ce087a93b3fcdd99fa975c",
+    "originalSha256": "12b2d95259c5f95c93d37c295f962c164e665fc324a2576f1b4769b5a2ab1166",
+    "originalPath": "src/public/assets/premium/master/halloween-curse-master-victory.webp",
+    "bytes": 126008,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.605
+  },
+  "victory-midnight-gold.webp": {
+    "sha256": "6b10394565fc670c64580a0a00e099afbc9c30c5092cd6d4973225d39f218e8f",
+    "sourceSha256": "2a1d75a5b89e55e7ac39c0a94d78449adce47ed36937c69a375895e347c20f74",
+    "originalSha256": "275c1125fd92b8d56390d3db517d5b036d44f6bf3880a0954b4003ae46fb16b3",
+    "originalPath": "src/public/assets/premium/master/midnight-gold-master-victory.webp",
+    "bytes": 121310,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6272
+  },
+  "victory-obsidian-neon.webp": {
+    "sha256": "9529ca2112bec891dbe4c7376f72a2d06eb86a6b6753de06b787e2d535c99f1e",
+    "sourceSha256": "90a1e766ad3eb11e1cb5ebddf509c1080e14d3986742b59f46b66cac7b0528b3",
+    "originalSha256": "1fa84a545de00a650f4af15b7ca792042d1cc3c2d5487b587a4474ef16a69254",
+    "originalPath": "src/public/assets/premium/master/obsidian-neon-master-victory.webp",
+    "bytes": 93406,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6521
+  },
+  "victory-celestial-void.webp": {
+    "sha256": "0bfc859122a568c8cab51b9f10cf3d7766c0d84f43dabc904801dcb1be9e1a7e",
+    "sourceSha256": "3503999fc47cea20c84fec1526a2ce7e4531da8473b021f0a9ecdcd829e9b672",
+    "originalSha256": "f6bcb7fe7c5ddc60bf43828e0a321d297c66a1fa8011a05133301d63b0f0ff16",
+    "originalPath": "src/public/assets/premium/master/celestial-void-master-victory.webp",
+    "bytes": 136764,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.5848
+  },
+  "victory-synthwave-sunset.webp": {
+    "sha256": "bb911f1559d9aed9909cb7e154f4e13c5fda516970ba3de5711696130b3f3082",
+    "sourceSha256": "056daa011a2a3b162d2384122e7211ca3b4518bf156f0bc4068289448b4603e2",
+    "originalSha256": "bf7d1837b1113ca3ae1a6b8fd8c087418c0b7552496087a6f52c32076c9dfb81",
+    "originalPath": "src/public/assets/premium/master/synthwave-sunset-master-victory.webp",
+    "bytes": 110236,
+    "size": [
+      768,
+      768
+    ],
+    "transparentFraction": 0.6244
+  },
+  "hero-obsidian-neon.webp": {
+    "sha256": "e6112f4c52ad12e38fc328d6e978b5130830305f10b82dec79256efda1aac969",
+    "sourceSha256": "8d45a5d6152747a568f915a11b28f61d9d14e512fdb6744781cfe5e96ab7115d",
+    "originalSha256": "b6819ed5e43c1da2c7b1486f6bdcc7918a44dc7dd917eaa6fb0f13b49cfa9c91",
+    "originalPath": "src/public/assets/premium/master/obsidian-neon-master-arena.webp",
+    "bytes": 174908,
+    "size": [
+      1200,
+      800
+    ],
+    "transparentFraction": null
+  },
+  "hero-celestial-void.webp": {
+    "sha256": "f3c110a9694fc87b4813fa5c4d4fae034fd4ae679c8ee4009a7d3a6bcc994e88",
+    "sourceSha256": "2d00062b029f8cdda94719576e2a1995d951a37eeb7175766ac824953042f0d5",
+    "originalSha256": "1091857782a4308e4890c2af93024029513bfd4a0fd6e8dd2d07b4cf73cbb288",
+    "originalPath": "src/public/assets/premium/master/celestial-void-master-arena.webp",
+    "bytes": 302146,
+    "size": [
+      1200,
+      800
+    ],
+    "transparentFraction": null
+  },
+  "hero-synthwave-sunset.webp": {
+    "sha256": "4e4bb27ef4b5ff1be61be3e071581a758eae59b18f83f4ef5c094e7ffb36b31d",
+    "sourceSha256": "6a17638fd48fa902774edc8257886914af8dee8c3a367d45238f388ed0ef0ef0",
+    "originalSha256": "542427bf3111129cc1f96f319c264aecf30fd6a207f41a0aaf236ec1f463f457",
+    "originalPath": "src/public/assets/premium/master/synthwave-sunset-master-arena.webp",
+    "bytes": 212696,
+    "size": [
+      1200,
+      800
+    ],
+    "transparentFraction": null
+  },
+  "hero-halloween-curse.webp": {
+    "sha256": "4015ddc8cafddb01f2b739801c50b098560586512687ba4c01779ccbacf2a0bb",
+    "sourceSha256": "401a75893e4a89b3c043980f6e7b0e544cfa77cbdc86f0bf2e753b2c9197e2af",
+    "originalSha256": "f3140d541cb071bbe663b620b2fe93bb18e785ab6b66a3b1422487140918e562",
+    "originalPath": "src/public/assets/premium/reference/halloween-curse-reference-hero.webp",
+    "bytes": 215388,
+    "size": [
+      1200,
+      800
+    ],
+    "transparentFraction": null
+  }
+}
