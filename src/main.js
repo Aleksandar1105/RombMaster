@@ -809,7 +809,8 @@ function drawVaultSample(canvas,skin,board){
 }
 function vaultSampleBoard(){
     const board=new Board(4);
-    for(const [r,c,p] of [[1,2,1],[2,2,0],[2,3,1]]){
+    // Five scored captures; the four opening tips remain unscored, as in a real match.
+    for(const [r,c,p] of [[1,1,CONSTANTS.X],[1,2,CONSTANTS.O],[1,3,CONSTANTS.X],[2,2,CONSTANTS.O],[3,2,CONSTANTS.X]]){
         board.owner[r][c]=p;
         board.score[p]++;
         board.h[r][c]=board.h[r+1][c]=board.v[r][c]=board.v[r][c+1]=true;
