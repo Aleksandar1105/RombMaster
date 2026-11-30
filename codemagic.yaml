@@ -340,3 +340,44 @@ workflows:
           test "$browser_status" = 0 && test "$regression_status" = 0
     artifacts:
       - artifacts/skin-vault-qa/*
+
+
+  rombmaster-vault-p68-import:
+    name: RombMaster P6.8 Vault Asset Import
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      groups:
+        - rombmaster_asset_write
+    scripts:
+      - name: Validate and convert 16 trophies and 4 heroes
+        script: |
+          set -eu
+          test "$CM_BRANCH" = "feat/android-closed-test-core"
+          test "$(git rev-parse HEAD)" = "$CM_COMMIT"
+          test -n "${ROMBMASTER_ASSET_TOKEN:-}"
+          test -z "$(git status --porcelain)"
+          python3 -m venv /tmp/rombmaster-alpha-venv
+          /tmp/rombmaster-alpha-venv/bin/pip install --disable-pip-version-check Pillow==12.0.0
+          /tmp/rombmaster-alpha-venv/bin/python scripts/import-p68-vault.py
+          node scripts/verify-theme-assets.mjs
+      - name: Commit validated Vault asset pack
+        script: |
+          set -eu
+          git add -- src/public/assets/premium/vault-p68/ src/vault-p68-assets.js
+          test -z "$(git diff --name-only)"
+          test -z "$(git ls-files --others --exclude-standard)"
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in src/public/assets/premium/vault-p68/*.webp|src/public/assets/premium/vault-p68/manifest.json|src/vault-p68-assets.js) ;; *) exit 1;; esac
+          done
+          if git diff --cached --quiet; then echo "VAULT P6.8 ALREADY CURRENT"; exit 0; fi
+          git -c user.name="RombMaster Asset Bot" -c user.email="rombmaster-assets@users.noreply.github.com" commit -m "chore(assets): import validated P6.8 Vault assets [skip ci]"
+          export GIT_TERMINAL_PROMPT=0
+          ASKPASS="$(mktemp)"
+          trap 'rm -f "$ASKPASS"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) printf "%s\\n" "x-access-token";; *) printf "%s\\n" "$ROMBMASTER_ASSET_TOKEN";; esac' > "$ASKPASS"
+          chmod 700 "$ASKPASS"
+          GIT_ASKPASS="$ASKPASS" git -c credential.helper= push https://github.com/Aleksandar1105/RombMaster.git "HEAD:refs/heads/$CM_BRANCH"
+          echo "VAULT P6.8 PUSH: PASS"
+
+
