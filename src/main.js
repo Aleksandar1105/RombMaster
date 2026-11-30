@@ -811,6 +811,7 @@ function vaultSampleBoard(){
     const board=new Board(4);
     for(const [r,c,p] of [[1,2,1],[2,2,0],[2,3,1]]){
         board.owner[r][c]=p;
+        board.score[p]++;
         board.h[r][c]=board.h[r+1][c]=board.v[r][c]=board.v[r][c+1]=true;
     }
     return board;
@@ -885,12 +886,10 @@ function showSkinPreview() {
     }
     el('skin-effect-label').textContent = skin.prestige ? 'Victory artwork available · Individual capture, victory and audio effects are planned.' : 'Capture effect: ' + skin.catalog.effect + (skin.catalog.victory ? ' · Victory: '+skin.catalog.victory : '');
     if (canvas?.getContext?.('2d')) {
-        const board = new Board(4);
-        // A read-only sample with both orientations of contrasting shared edges.
-        for (const [r,c,p] of [[1,2,1],[2,2,0],[2,3,1]]) {
-            board.owner[r][c] = p;
-            board.h[r][c] = board.h[r+1][c] = board.v[r][c] = board.v[r][c+1] = true;
-        }
+        // The preview uses the same sample and scored captures as the Prestige cards.
+        const board = vaultSampleBoard();
+        el('skin-sample-score-x').textContent=String(board.score[CONSTANTS.X]);
+        el('skin-sample-score-o').textContent=String(board.score[CONSTANTS.O]);
         const renderer = new Renderer(canvas,skin);
         renderer.CELL = (canvas.width - 16) / board.S;
         renderer.offX = renderer.offY = 8;
