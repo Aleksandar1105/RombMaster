@@ -46,6 +46,7 @@ try {
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.rmReady==='1',{},{timeout:25000});
   await click('#home-skin-store');
+  const pagerPositions=[];
   for(let i=0;i<3;i++){
     const m=await capture('store-'+(i+1));
     check(m.cards.length===[6,6,4][i],'Store page '+(i+1)+' card count: '+m.cards.length);
@@ -58,9 +59,12 @@ try {
     check(m.overflow.view<=2&&m.overflow.document<=2,'Store page '+(i+1)+' scrolls');
     const pager=m.controls.find(c=>c.id==='skin-pagination');
     check(!!pager&&pager.rect.bottom<=m.viewport.h+1,'Pagination clipped on page '+(i+1));
+    if(pager)pagerPositions.push(pager.rect.y);
     if(i<2)await click('#skin-page-next');
   }
   check(new Set(report.ids).size===16,'Expected 16 unique skins');
+  check(pagerPositions.length===3&&Math.max(...pagerPositions)-Math.min(...pagerPositions)<=2,'Pager moved between store pages');
+  report.pagerPositions=pagerPositions;
   check(await page.locator('.rm-vault-prestige-board:visible').count()===3,'Prestige sample boards missing');
   const prestige=await page.locator('.rm-vault-card[data-ownership="prestige-preview"]').evaluateAll(cards=>cards.map(card=>{
     const art=card.querySelector('img'),board=card.querySelector('canvas');
@@ -79,6 +83,7 @@ try {
   check(await page.locator('#skin-equip').isDisabled(),'Core purchase/equip unexpectedly enabled');
   await click('#skin-detail-next');
   await capture('details-board');
+  check(await page.locator('#skin-sample-score-x').textContent()==='1'&&await page.locator('#skin-sample-score-o').textContent()==='2','Sample score does not match captured cells');
   await click('#skin-detail-next');
   await capture('details-effects');
   check(!(await page.locator('#skin-status').isVisible()),'Duplicate status visible');
@@ -88,8 +93,13 @@ try {
   check(await page.locator('#rm-vault-effects-canvas').isVisible(),'Capture canvas missing');
   check(await page.locator('#rm-vault-victory-art').evaluate(e=>e.naturalWidth>0),'Victory artwork missing');
   await click('#skin-effect-preview');
+  const stableControls=async()=>page.evaluate(()=>['skin-victory-preview','skin-equip'].map(id=>document.getElementById(id).getBoundingClientRect().top));
+  const beforeVictory=await stableControls();
   await click('#skin-victory-preview');
   await capture('details-victory');
+  const afterVictory=await stableControls();
+  check(beforeVictory.every((y,i)=>Math.abs(y-afterVictory[i])<=2),'Victory preview moved action buttons');
+  report.victoryPositions={before:beforeVictory,after:afterVictory};
   check(await page.locator('#skin-equip').isDisabled(),'Preview changed equip availability');
   await context.close();
 } catch(e){report.failures.push(e.stack||String(e));}
