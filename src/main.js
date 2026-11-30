@@ -2165,6 +2165,9 @@ const showDaily = () => {
     stopDailyEffects();
     if(dailyModal.dataset)dailyModal.dataset.result='';
     const state = DailyProgress.read(dailyDate);
+    const summary = coreEdition ? el('rm-daily-summary') : null;
+    if (summary) summary.hidden = true;
+    dailyFeedback.textContent = '';
     if (dailyModal.dataset) {
         dailyModal.dataset.stage = state.status === 'ready' ? String(practiceRound ? practiceIndex : state.progress.solved) : 'unavailable';
         dailyModal.dataset.practice = String(!!practiceRound);
@@ -2192,6 +2195,14 @@ const showDaily = () => {
         el('daily-title').textContent = 'Daily workout complete!';
         el('daily-instruction').textContent = practiceRound ? 'Practice complete. Play a fresh set whenever you like.' :
             `+30 Brain Points today · ${state.progress.brainPoints} total`;
+        if (summary) {
+            summary.hidden = false;
+            el('rm-daily-earned').textContent = practiceRound ? '0' : '+30';
+            el('rm-daily-streak').textContent = String(state.progress.streak);
+            el('rm-daily-total').textContent = String(state.progress.brainPoints);
+            el('daily-title').textContent = practiceRound ? 'Practice complete!' : 'Daily challenge complete!';
+            el('daily-instruction').textContent = practiceRound ? 'All three practice challenges solved.' : 'All three daily challenges solved. Well played!';
+        }
         dailyNext.hidden = false;
         dailyNext.textContent = 'New practice set';
         return;
@@ -2208,6 +2219,7 @@ el('daily-open-btn').onclick = () => {
     practiceRound = 0;
     dailyDate = localDateKey();
     dailyModal.hidden = false;
+    dailyModal.scrollTop = 0;
     showDaily();
 };
 el('daily-close-btn').onclick = closeDaily;
