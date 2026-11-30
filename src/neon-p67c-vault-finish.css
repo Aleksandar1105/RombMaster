@@ -175,3 +175,35 @@
  :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel #skin-detail-page-label {white-space:nowrap!important;font-size:clamp(.72rem,3.5vw,.96rem)!important;}
  :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel [data-skin-detail-screen="overview"] #skin-detail-art {border:0!important;border-radius:0!important;box-shadow:none!important;mask-image:radial-gradient(ellipse 74% 76%,#000 57%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse 74% 76%,#000 57%,transparent 100%)!important;}
 }
+
+/* P6.10a — keep preview geometry in the SAME important cascade layer as
+   the existing zero-height Home row. Explicit view state also prevents
+   the hidden catalog's scroll/padding from leaking into the preview. */
+@layer neonControls {
+ @media (orientation:portrait) {
+  :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview {
+    overflow:hidden!important;overflow-anchor:none!important;
+    justify-content:flex-start!important;align-items:center!important;
+    padding:max(5px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))!important;
+  }
+  :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview > .home-shell {
+    display:flex!important;flex:1 1 0!important;min-height:0!important;min-width:0!important;
+    height:100%!important;max-height:100%!important;width:100%!important;max-width:560px!important;
+    align-items:stretch!important;justify-content:flex-start!important;padding:0!important;margin:0 auto!important;gap:0!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview > .home-shell > #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):has(#premium-hero-stage:not([hidden])) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto 44px minmax(95px,1fr) var(--action-height,50px) var(--action-height,50px) minmax(82px,auto) 44px!important;
+    height:100%!important;max-height:100%!important;min-height:0!important;
+    padding:0!important;margin:0!important;overflow:hidden!important;align-content:stretch!important;
+  }
+  :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview > .home-shell > #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]) > #home-preview-bar:not([hidden]) {grid-row:2!important;grid-column:1!important;height:44px!important;min-height:44px!important;}
+  :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview > .home-shell > #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]) #premium-hero-stage:not([hidden]) {grid-row:3!important;grid-column:1!important;min-height:0!important;}
+  @media (max-height:640px) {
+    :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview {overflow-y:auto!important;}
+    :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview > .home-shell {height:auto!important;max-height:none!important;flex:0 0 auto!important;}
+    :root[data-skin="neon"][data-edition="core"] #view-menu.rm-vault-home-preview > .home-shell > #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):has(#premium-hero-stage:not([hidden])) {height:auto!important;max-height:none!important;grid-template-rows:auto 44px minmax(95px,180px) var(--action-height,50px) var(--action-height,50px) minmax(82px,auto) 44px!important;overflow:visible!important;}
+  }
+ }
+}
