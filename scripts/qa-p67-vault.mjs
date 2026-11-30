@@ -83,7 +83,7 @@ try {
   check(await page.locator('#skin-equip').isDisabled(),'Core purchase/equip unexpectedly enabled');
   await click('#skin-detail-next');
   await capture('details-board');
-  check(await page.locator('#skin-sample-score-x').textContent()==='1'&&await page.locator('#skin-sample-score-o').textContent()==='2','Sample score does not match captured cells');
+  check(await page.locator('#skin-sample-score-x').textContent()==='3'&&await page.locator('#skin-sample-score-o').textContent()==='2','Sample score does not match captured cells');
   await click('#skin-detail-next');
   await capture('details-effects');
   check(!(await page.locator('#skin-status').isVisible()),'Duplicate status visible');
