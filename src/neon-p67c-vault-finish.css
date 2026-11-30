@@ -48,10 +48,11 @@
 }
 
 /* P6.9 — restore P3.10/P4.14 faceted glass in the Vault only.
+   P6.9a: explicit catalog/detail parent gives priority over P6.7 flat button chrome.
    Preserve geometry, preview state, and all existing interaction handlers. */
 @layer neonControls {
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]) {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]) {
   --rim:radial-gradient(ellipse 75% 55% at 50% 0%,#e3ffff 0%,#71e8ff 24%,transparent 82%),linear-gradient(175deg,#8af0ff,#20d9fa 26%,#196c91 62%,#41e7ff)!important;
   --face:linear-gradient(180deg,#244965 0%,#10283e 28%,#081426 72%,#12314a)!important;
   --vault-facet:#bffaff38;--vault-edge:#d4faffb0;--vault-light:#43dfff;--vault-inset:2px;
@@ -63,22 +64,22 @@
   box-shadow:none!important;color:#f3faff!important;
   filter:drop-shadow(0 2px 2px #000b) drop-shadow(0 0 3px #21d9ff70)!important;
 }
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection)[aria-pressed="true"]:not([hidden]):not(:disabled),
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled) {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection)[aria-pressed="true"]:not([hidden]):not(:disabled),
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled) {
   --rim:radial-gradient(ellipse 80% 60% at 50% 0%,#fff8ff,#f2b4ff 30%,transparent 86%),linear-gradient(180deg,#eebaff,#bc58ff 30%,#8d35de 66%,#f07aff)!important;
   --face:linear-gradient(180deg,#633b8f,#392353 30%,#1b1338 70%,#54266d)!important;
   --vault-facet:#f3caff55;--vault-edge:#fff0ffcc;--vault-light:#dc6cff;--vault-inset:3px;
   filter:drop-shadow(0 2px 2px #000b) drop-shadow(0 0 7px #c250ffad)!important;
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back:disabled,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):disabled {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):disabled {
   --rim:linear-gradient(150deg,#647c97,#33445b 65%,#536a85)!important;
   --face:linear-gradient(155deg,#24354a,#101b2d)!important;
   --vault-facet:#a9bed018;--vault-edge:#b9d5f033;--vault-light:#50627a;
   opacity:.55!important;filter:none!important;
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back::before,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden])::before {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden])::before {
   content:""!important;display:block!important;position:absolute!important;inset:var(--vault-inset)!important;
   width:auto!important;height:auto!important;margin:0!important;z-index:-1!important;
   border:0!important;border-radius:0!important;clip-path:inherit!important;transform:none!important;
@@ -89,32 +90,32 @@
   pointer-events:none!important;opacity:1!important;
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back::after,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden])::after {content:none!important;display:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden])::after {content:none!important;display:none!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back:not(:disabled):focus-visible,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):focus-visible {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):focus-visible {
   --rim:linear-gradient(135deg,#fff0b0,#ffdf70,#fff8da)!important;
   outline:2px solid #fff0b0!important;outline-offset:-4px!important;
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back:not(:disabled):active,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):active {filter:brightness(1.2) drop-shadow(0 0 7px var(--vault-light))!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):active {filter:brightness(1.2) drop-shadow(0 0 7px var(--vault-light))!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back:not(:disabled):active::before,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):active::before {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):active::before {
   box-shadow:inset 0 1px 0 #fff8,inset 0 0 12px var(--vault-light),inset 0 -3px 8px #01071399!important;
 }
 /* Read-only entitlement is a status, not an enticing purchase control. */
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel #skin-equip:disabled:not([hidden]) {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel button#skin-equip:disabled:not([hidden]) {
   background:linear-gradient(145deg,#171a30,#10172a)!important;
   color:#d9c9f8!important;border-color:#735ba1!important;
   box-shadow:none!important;opacity:1!important;filter:none!important;cursor:default!important;
 }
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel #skin-equip:disabled:not([hidden])[data-vault-equipped="true"] {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel button#skin-equip:disabled:not([hidden])[data-vault-equipped="true"] {
   background:linear-gradient(145deg,#17332f,#101f2a)!important;color:#98f5d2!important;border-color:#44a890!important;
 }
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel #skin-equip:disabled:not([hidden])::before {content:none!important;display:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel button#skin-equip:disabled:not([hidden])::before {content:none!important;display:none!important;}
 @media(prefers-reduced-motion:reduce) {
   :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]) {transition:none!important;animation:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]) {transition:none!important;animation:none!important;}
   :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #page-back:not(:disabled):active,
-:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):active {transform:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) :is(#skin-catalog-panel,#skin-detail-panel) button:is(#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip):not([hidden]):not(:disabled):active {transform:none!important;}
 }
 }
