@@ -182,7 +182,7 @@ function setSkinDetailScreen(index=0){
     for(const pane of document.querySelectorAll('[data-skin-detail-screen]'))pane.hidden=pane.dataset.skinDetailScreen!==skinDetailScreens[skinDetailScreen];
     el('skin-detail-prev').disabled=skinDetailScreen===0;
     el('skin-detail-next').disabled=skinDetailScreen===2;
-    el('skin-detail-page-label').textContent=['Overview','Board preview','Effects'][skinDetailScreen]+' · '+(skinDetailScreen+1)+' / 3';
+    el('skin-detail-page-label').textContent=(coreEdition?['Overview','Board','Effects']:['Overview','Board preview','Effects'])[skinDetailScreen]+' · '+(skinDetailScreen+1)+' / 3';
 }
 function paginateRows(rows,page,size,prevId,nextId,labelId){
     const count=Math.max(1,Math.ceil(rows.length/size)),current=Math.max(0,Math.min(count-1,page));
@@ -763,6 +763,22 @@ let previewSkinId = 'neon';
 let skinCatalogPage = 0;
 let skinDetailsOpen = false;
 const SKIN_PAGE_SIZE = 6;
+// P6.10: warm local catalog URLs once, without blocking navigation or saving state.
+const vaultArtCache = new Map();
+function vaultCatalogArt(skin) {
+    return coreEdition && vaultArtReady && (skin.prestige || skin.id === 'halloween-curse') ? '/assets/premium/vault-p68/hero-' + skin.id + '.webp' : skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
+}
+function warmVaultArt(entries) {
+    if (!coreEdition || typeof Image !== 'function') return;
+    for (const {skin} of entries) {
+        const url = vaultCatalogArt(skin);
+        if (vaultArtCache.has(url)) continue;
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = url;
+        vaultArtCache.set(url,image);
+    }
+}
 function setSkinPanel(detail) {
     skinDetailsOpen = detail;
     el('skin-catalog-panel').hidden = detail;
@@ -773,7 +789,7 @@ function setSkinPanel(detail) {
         el('page-title').textContent = 'Skin Details';
         const skin = getSkin(previewSkinId);
         const art = el('skin-detail-art');
-        art.src = coreEdition && vaultArtReady && (skin.prestige || skin.id === 'halloween-curse') ? '/assets/premium/vault-p68/hero-' + skin.id + '.webp' : skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
+        art.src = vaultCatalogArt(skin);
         art.alt = skin.name;
         el('skin-detail-description').textContent = skin.catalog.description + ' · ' + skin.catalog.rarity;
         if(coreEdition)el('rm-vault-detail-name').textContent=skin.name;
@@ -839,8 +855,8 @@ function showSkinPreview() {
     el('skin-preview-name').textContent = skin.name;
     const stage = el('skin-stage');
     stage.dataset.previewSkin = skin.id;
-    el('skin-home-preview').disabled=Boolean(skin.prestige);
-    el('skin-home-preview').textContent=skin.prestige?'Home preview coming soon':'Preview complete home screen';
+    el('skin-home-preview').disabled=!coreEdition && Boolean(skin.prestige);
+    el('skin-home-preview').textContent=!coreEdition && skin.prestige?'Home preview coming soon':'Preview complete home screen';
     el('skin-effect-preview').disabled=Boolean(skin.prestige);
     if(coreEdition){
         el('rm-vault-effects-canvas').hidden=Boolean(skin.prestige);
@@ -953,7 +969,9 @@ function renderSkinCatalog() {
             const art = document.createElement('img');
             art.className = 'rm-vault-art';
             art.alt = '';
-            art.src = coreEdition && vaultArtReady && (skin.prestige || skin.id === 'halloween-curse') ? '/assets/premium/vault-p68/hero-' + skin.id + '.webp' : skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
+            art.src = vaultCatalogArt(skin);
+            art.loading = 'eager';
+            art.decoding = 'async';
             button.append(art);
             if(vaultArtReady && (skin.prestige || skin.id === 'halloween-curse')) button.dataset.vaultHero='true';
             if(skin.prestige && !vaultArtReady){
@@ -978,12 +996,15 @@ function renderSkinCatalog() {
         return button;
     });
     el('skin-options').replaceChildren(...buttons);
+    warmVaultArt(coreEntries);
     if(coreEdition)ui.viewMenu.scrollTop=0;
     if(coreEdition){
         const hud = el('rm-vault-hud');
         if(hud){
             el('rm-vault-xp').textContent = profile ? String(profile.xp) : '—';
             el('rm-vault-coins').textContent = profile?.skinWallet ? walletBalance(profile.skinWallet).toLocaleString('en-US') : '—';
+            el('rm-vault-stars').textContent = profile ? String(careerSummary(profile).totalStars) : '—';
+            el('rm-vault-brain').textContent = daily ? String(daily.brainPoints) : '—';
         }
     }
     if (skinDetailsOpen) { el('page-title').textContent = 'Skin Details'; showSkinPreview(); }
@@ -1180,6 +1201,7 @@ function closeHomePreview() {
     const hub = el('home-hub');
     for (const area of hub.querySelectorAll('.home-hero, .home-actions')) area.inert = false;
     el('home-preview-bar').hidden = true;
+    if(coreEdition) delete hub.dataset.vaultHomePreview;
     renderSkinVariables(activeSkin());
     const profile = visibleProfile(ProfileStore.read().profile);
     refreshPremiumHome(profile, profile ? careerSummary(profile) : null);
@@ -1193,14 +1215,24 @@ function closeHomePreview() {
 el('skin-home-preview').onclick = () => {
     // Static cosmetic previews neither run game timers nor play sound. A paused
     // match must not prevent opening one from the visible store.
-    if (getSkin(previewSkinId).prestige || homePreviewSkin || el('skin-page').hidden || el('menu-page').hidden || ui.viewMenu.classList.contains('hidden')) return;
+    if ((!coreEdition && getSkin(previewSkinId).prestige) || homePreviewSkin || el('skin-page').hidden || el('menu-page').hidden || ui.viewMenu.classList.contains('hidden')) return;
     stopSkinPreview();
     const skin = getSkin(previewSkinId);
     el('home-preview-bar').dataset.sourceSkin = activeSkin().id;
     homePreviewSkin = skin.id;
     const hub = el('home-hub');
     for (const area of hub.querySelectorAll('.home-hero, .home-actions')) area.inert = true;
-    renderSkinVariables(skin);
+    if (coreEdition) {
+        // Keep actual Neon layout and active skin; only a scoped preview palette changes.
+        hub.dataset.vaultHomePreview = skin.id;
+        for (const [name,value] of Object.entries({
+            '--vault-preview-bg':skin.colors.bg,
+            '--vault-preview-accent':skin.accent,
+            '--vault-preview-x':skin.colors.x,
+            '--vault-preview-o':skin.colors.o,
+            '--vault-preview-arena':`url('/assets/premium/master/${skin.id}-master-arena.webp')`,
+        })) hub.style.setProperty(name,value);
+    } else renderSkinVariables(skin);
     const profile = visibleProfile(ProfileStore.read().profile);
     refreshPremiumHome(profile, profile ? careerSummary(profile) : null, skin);
     el('menu-page').hidden = true;
