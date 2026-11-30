@@ -1001,10 +1001,7 @@ function renderSkinCatalog() {
     if(coreEdition){
         const hud = el('rm-vault-hud');
         if(hud){
-            el('rm-vault-xp').textContent = profile ? String(profile.xp) : '—';
             el('rm-vault-coins').textContent = profile?.skinWallet ? walletBalance(profile.skinWallet).toLocaleString('en-US') : '—';
-            el('rm-vault-stars').textContent = profile ? String(careerSummary(profile).totalStars) : '—';
-            el('rm-vault-brain').textContent = daily ? String(daily.brainPoints) : '—';
         }
     }
     if (skinDetailsOpen) { el('page-title').textContent = 'Skin Details'; showSkinPreview(); }
