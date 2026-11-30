@@ -83,6 +83,29 @@ for(const name of [...references,...master,...legacy]){
    }catch(error){problems.push('Profile alpha: '+error.message);}
  }else console.log('PROFILE_ALPHA_ASSETS: PENDING (original fallback active)');
 
+// P6.8 optional pack; once ready, verify all bytes and retained originals.
+const vaultReady=readFileSync(join(root,'src','vault-p68-assets.js'),'utf8').includes('vaultArtReady = true');
+if(vaultReady){
+ try{
+  const dir='assets/premium/vault-p68', manifestBytes=readFileSync(join(root,'src','public',dir,'manifest.json')), manifest=JSON.parse(manifestBytes);
+  const names=[...skins.map(id=>'victory-'+id+'.webp'),...['obsidian-neon','celestial-void','synthwave-sunset','halloween-curse'].map(id=>'hero-'+id+'.webp')].sort();
+  if(JSON.stringify(Object.keys(manifest).sort())!==JSON.stringify(names))throw Error('Expected 20 Vault files');
+  let total=0;
+  for(const name of names){
+   const e=manifest[name],relative=join(dir,name),data=readFileSync(join(root,'src','public',relative));
+   const id=name.replace(/^(victory|hero)-/,'').replace(/\.webp$/,'');
+   const original=name.startsWith('victory-')?'src/public/assets/premium/master/'+id+'-master-victory.webp':id==='halloween-curse'?'src/public/assets/premium/reference/halloween-curse-reference-hero.webp':'src/public/assets/premium/master/'+id+'-master-arena.webp';
+   if(e.originalPath!==original||hash(readFileSync(join(root,original)))!==e.originalSha256)throw Error(name+': original mismatch');
+   if(data.length!==e.bytes||data.length>384*KiB||hash(data)!==e.sha256||data.length<30||data.subarray(0,4).toString()!=='RIFF'||data.subarray(8,12).toString()!=='WEBP'||data.readUInt32LE(4)+8!==data.length)throw Error(name+': invalid WebP or hash');
+   if(name.startsWith('victory-')&&(!(e.transparentFraction>=.02&&e.transparentFraction<1)||data.subarray(12,16).toString()!=='VP8X'||!(data[20]&16)))throw Error(name+': alpha missing');
+   for(const [label,target] of targets)if(hash(readFileSync(join(target,relative)))!==e.sha256)throw Error(label+': '+name+' mismatch');
+   total+=data.length;
+  }
+  if(total>6*MiB)throw Error('Vault pack exceeds budget');
+  for(const [label,target] of targets)if(hash(readFileSync(join(target,dir,'manifest.json')))!==hash(manifestBytes))throw Error(label+': Vault manifest mismatch');
+  console.log('VAULT_P68_ASSETS: PASS (20/20, '+total+' bytes)');
+ }catch(error){problems.push('Vault P6.8: '+error.message);}
+}else console.log('VAULT_P68_ASSETS: PENDING (master fallback)');
 for(const [group,total] of Object.entries(bytes))if(total>limits[group][1])problems.push(group+' exceeds '+limits[group][1]+' byte budget: '+total);
 const masterBytes=Object.entries(bytes).filter(([k])=>k!=='reference'&&k!=='legacy').reduce((sum,[,n])=>sum+n,0);
 if(masterBytes>24*MiB)problems.push('Master assets exceed 24 MiB overall budget');
