@@ -39,3 +39,10 @@
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > .rm-vault-card[data-ownership="prestige-preview"] .rm-vault-prestige-board {height:62%!important;max-width:85%!important;margin-bottom:5px!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > .rm-vault-card[data-ownership="prestige-preview"] .rm-vault-art {mask-image:linear-gradient(#000 68%,#000d 84%,transparent 100%)!important;}
 }
+
+/* P6.8 imported art: use true alpha and a single promotional board per card. */
+@layer neonControls {
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > .rm-vault-card[data-vault-hero="true"] .rm-vault-art {object-position:center!important;object-fit:cover!important;mask-image:none!important;-webkit-mask-image:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-options > .rm-vault-card[data-ownership="prestige-preview"][data-vault-hero="true"]::after {display:none!important;content:none!important;}
+:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #skin-page.rm-vault:not([hidden]) #skin-detail-panel [data-skin-detail-screen="effects"] #rm-vault-victory-art[data-vault-alpha="true"] {mask-image:none!important;-webkit-mask-image:none!important;}
+}
