@@ -1198,7 +1198,10 @@ function closeHomePreview() {
     const hub = el('home-hub');
     for (const area of hub.querySelectorAll('.home-hero, .home-actions')) area.inert = false;
     el('home-preview-bar').hidden = true;
-    if(coreEdition) delete hub.dataset.vaultHomePreview;
+    if(coreEdition) {
+        delete hub.dataset.vaultHomePreview;
+        ui.viewMenu.classList.remove('rm-vault-home-preview');
+    }
     renderSkinVariables(activeSkin());
     const profile = visibleProfile(ProfileStore.read().profile);
     refreshPremiumHome(profile, profile ? careerSummary(profile) : null);
@@ -1206,7 +1209,7 @@ function closeHomePreview() {
     el('menu-page').hidden = false;
     ui.viewMenu.scrollTop = 0;
     showSkinPreview();
-    el('skin-home-preview').focus?.();
+    el('skin-home-preview').focus?.({preventScroll:true});
     return true;
 }
 el('skin-home-preview').onclick = () => {
@@ -1222,6 +1225,7 @@ el('skin-home-preview').onclick = () => {
     if (coreEdition) {
         // Keep actual Neon layout and active skin; only a scoped preview palette changes.
         hub.dataset.vaultHomePreview = skin.id;
+        ui.viewMenu.classList.add('rm-vault-home-preview');
         for (const [name,value] of Object.entries({
             '--vault-preview-bg':skin.colors.bg,
             '--vault-preview-accent':skin.accent,
@@ -1237,7 +1241,8 @@ el('skin-home-preview').onclick = () => {
     el('home-preview-label').textContent = skin.name + ' · Preview only';
     el('home-preview-bar').hidden = false;
     ui.viewMenu.scrollTop = 0;
-    el('home-preview-close').focus?.();
+    el('home-preview-close').focus?.({preventScroll:true});
+    if (coreEdition) ui.viewMenu.scrollTop = 0;
 };
 el('home-preview-close').onclick = closeHomePreview;
 // Profile presentation reads the same active profile, summary and wallet as Home.
