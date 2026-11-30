@@ -125,6 +125,8 @@ try {
     await click('#skin-home-preview');
     const metrics=await page.evaluate(async()=>{
       await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const view=document.querySelector('#view-menu');
       const hub=document.querySelector('#home-hub');
       const hero=document.querySelector('#premium-hero-stage');
       const visible=e=>!!e&&e.getClientRects().length>0;
@@ -139,6 +141,8 @@ try {
       return {id:hub.dataset.vaultHomePreview,rootSkin:document.documentElement.dataset.skin,
         inert:hub.querySelector('.home-actions').inert,menuHidden:document.getElementById('menu-page').hidden,
         display:getComputedStyle(hub).display,arena:style.backgroundImage,arenaLoaded,parts,
+        previewView:view.classList.contains('rm-vault-home-preview'),scrollTop:view.scrollTop,
+        gridRows:getComputedStyle(hub).gridTemplateRows,
         viewport:{w:innerWidth,h:innerHeight},
         actions:[...hub.querySelectorAll('.play-row > button,.mode-grid > button')].filter(visible).length,
         rivals:[...hub.querySelectorAll('.premium-rival-card')].filter(visible).length,
@@ -147,6 +151,12 @@ try {
     check(metrics.id===id&&metrics.rootSkin==='neon',id+': preview changed actual root skin');
     check(metrics.inert&&metrics.menuHidden&&metrics.display==='grid',id+': preview layout or interaction guard missing');
     check(metrics.actions===6&&metrics.rivals===6,id+': incorrect Home actions or rivals');
+    check(metrics.previewView&&Math.abs(metrics.scrollTop)<=1,id+': preview view scrolled or inactive');
+    if(report.homePreviews.length){
+      const baseline=report.homePreviews[0];
+      for(const part of metrics.parts){const prior=baseline.parts.find(p=>p.id===part.id);if(part.id==='home-preview-close')continue;
+        check(!!prior&&['x','y','w','h'].every(k=>Math.abs(part.rect[k]-prior.rect[k])<=2),id+': unstable geometry '+part.id);}
+    }
     check(metrics.arenaLoaded,id+': Home arena failed to decode');
     check(id==='neon'||metrics.arena.includes(id+'-master-arena.webp'),id+': wrong arena');
     check(metrics.storage===storage,id+': preview modified persisted data');
@@ -159,7 +169,7 @@ try {
     report.homePreviews.push(metrics);
     await click('#home-preview-close');
     check(await page.locator('#skin-equip').isDisabled(),id+': preview granted ownership');
-    check(await page.evaluate(()=>!document.querySelector('#home-hub').dataset.vaultHomePreview&&document.querySelector('#home-hub').hidden&&document.documentElement.dataset.skin==='neon'),id+': failed to restore store');
+    check(await page.evaluate(()=>!document.querySelector('#home-hub').dataset.vaultHomePreview&&document.querySelector('#home-hub').hidden&&!document.querySelector('#view-menu').classList.contains('rm-vault-home-preview')&&document.documentElement.dataset.skin==='neon'),id+': failed to restore store');
     check(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))===storage,id+': exit changed persisted data');
     await click('#page-back');
   }
