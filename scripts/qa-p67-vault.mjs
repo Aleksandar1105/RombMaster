@@ -110,6 +110,60 @@ try {
   check(beforeVictory.every((y,i)=>Math.abs(y-afterVictory[i])<=2),'Victory preview moved action buttons');
   report.victoryPositions={before:beforeVictory,after:afterVictory};
   check(await page.locator('#skin-equip').isDisabled(),'Preview changed equip availability');
+  // P6.10: capture every actual Home preview and verify the read-only boundary.
+  await click('#skin-detail-prev');
+  await click('#skin-detail-prev');
+  await click('#page-back');
+  await click('#skin-tab-store');
+  report.homePreviews=[];
+  for(let i=0;i<report.ids.length;i++){
+    const id=report.ids[i];
+    if(i>0&&i%6===0)await click('#skin-page-next');
+    await click('#skin-options [data-skin-id="'+id+'"]');
+    check(await page.locator('#skin-home-preview').isEnabled(),id+': Home preview unavailable');
+    const storage=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+    await click('#skin-home-preview');
+    const metrics=await page.evaluate(async()=>{
+      await document.fonts.ready;
+      const hub=document.querySelector('#home-hub');
+      const hero=document.querySelector('#premium-hero-stage');
+      const visible=e=>!!e&&e.getClientRects().length>0;
+      const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right};};
+      const ids=['premium-home-progress','home-preview-bar','premium-hero-stage','premium-rivals-section','home-preview-close'];
+      const nodes=[...ids.map(id=>document.getElementById(id)),hub.querySelector('.play-row'),hub.querySelector('.mode-grid'),hub.querySelector('.home-help-footer')];
+      const parts=nodes.filter(visible).map(e=>({id:e.id||e.className,rect:rect(e)}));
+      const style=getComputedStyle(hero,'::before');
+      const url=style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+      let arenaLoaded=false;
+      if(url){const image=new Image();image.src=url;try{await image.decode();arenaLoaded=image.naturalWidth>0;}catch{}}
+      return {id:hub.dataset.vaultHomePreview,rootSkin:document.documentElement.dataset.skin,
+        inert:hub.querySelector('.home-actions').inert,menuHidden:document.getElementById('menu-page').hidden,
+        display:getComputedStyle(hub).display,arena:style.backgroundImage,arenaLoaded,parts,
+        viewport:{w:innerWidth,h:innerHeight},
+        actions:[...hub.querySelectorAll('.play-row > button,.mode-grid > button')].filter(visible).length,
+        rivals:[...hub.querySelectorAll('.premium-rival-card')].filter(visible).length,
+        storage:JSON.stringify(Object.entries(localStorage).sort())};
+    });
+    check(metrics.id===id&&metrics.rootSkin==='neon',id+': preview changed actual root skin');
+    check(metrics.inert&&metrics.menuHidden&&metrics.display==='grid',id+': preview layout or interaction guard missing');
+    check(metrics.actions===6&&metrics.rivals===6,id+': incorrect Home actions or rivals');
+    check(metrics.arenaLoaded,id+': Home arena failed to decode');
+    check(id==='neon'||metrics.arena.includes(id+'-master-arena.webp'),id+': wrong arena');
+    check(metrics.storage===storage,id+': preview modified persisted data');
+    for(const part of metrics.parts)check(part.rect.w>0&&part.rect.h>0&&part.rect.x>=-1&&part.rect.right<=metrics.viewport.w+1&&part.rect.y>=-1&&part.rect.bottom<=metrics.viewport.h+1,id+': clipped '+part.id);
+    check(metrics.parts.length===8,id+': missing Home section');
+    const rowParts=metrics.parts.filter(p=>p.id!=='home-preview-close').sort((a,b)=>a.rect.y-b.rect.y);
+    for(let j=1;j<rowParts.length;j++)check(rowParts[j].rect.y>=rowParts[j-1].rect.bottom-2,id+': overlapping '+rowParts[j].id);
+    await page.screenshot({path:dir+'/home-'+id+'.png',fullPage:false,animations:'disabled'});
+    delete metrics.storage;
+    report.homePreviews.push(metrics);
+    await click('#home-preview-close');
+    check(await page.locator('#skin-equip').isDisabled(),id+': preview granted ownership');
+    check(await page.evaluate(()=>!document.querySelector('#home-hub').dataset.vaultHomePreview&&document.querySelector('#home-hub').hidden&&document.documentElement.dataset.skin==='neon'),id+': failed to restore store');
+    check(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))===storage,id+': exit changed persisted data');
+    await click('#page-back');
+  }
+  check(report.homePreviews.length===16,'Expected 16 complete Home preview screenshots');
   await context.close();
 } catch(e){report.failures.push(e.stack||String(e));}
 finally{
