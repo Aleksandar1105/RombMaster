@@ -131,3 +131,12 @@
    :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content {grid-template-rows:44px 20px 30px 58px 64px minmax(180px,auto) 64px 50px!important;}
  }
 }
+
+/* P7.3b — remove the legacy title trophy; Daily uses its dedicated outcome
+   symbol in row 6. Do not change Arcade or the main match victory art. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-result="victory"] #daily-title::before,
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-result="victory"] #daily-title::after {
+   content:none!important;display:none!important;background:none!important;
+ }
+}
