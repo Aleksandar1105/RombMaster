@@ -65,14 +65,11 @@ try {
   check(new Set(report.ids).size===16,'Expected 16 unique skins');
   check(pagerPositions.length===3&&Math.max(...pagerPositions)-Math.min(...pagerPositions)<=2,'Pager moved between store pages');
   report.pagerPositions=pagerPositions;
-  check(await page.locator('.rm-vault-prestige-board:visible').count()===3,'Prestige sample boards missing');
-  const prestige=await page.locator('.rm-vault-card[data-ownership="prestige-preview"]').evaluateAll(cards=>cards.map(card=>{
-    const art=card.querySelector('img'),board=card.querySelector('canvas');
-    const a=art.getBoundingClientRect(),b=board.getBoundingClientRect();
-    return {id:card.dataset.skinId,position:getComputedStyle(art).objectPosition,artHeight:a.height,boardHeight:b.height,boardTop:b.top,artTop:a.top,boardBottom:b.bottom,artBottom:a.bottom};
-  }));
-  for(const c of prestige)check(c.position==='50% 0%'&&c.boardHeight>0&&c.boardHeight<c.artHeight&&c.boardTop>=c.artTop-1&&c.boardBottom<=c.artBottom+1,'Prestige composition '+c.id);
+  const prestige=await page.locator('.rm-vault-card[data-ownership="prestige-preview"]').evaluateAll(cards=>cards.map(card=>({id:card.dataset.skinId,hero:card.dataset.vaultHero,src:card.querySelector('img').getAttribute('src'),image:card.querySelector('img').naturalWidth>0,overlay:!!card.querySelector('canvas')})));
+  check(prestige.length===3,'Expected three Prestige cards');
+  for(const c of prestige)check(c.hero==='true'&&c.image&&!c.overlay&&c.src==='/assets/premium/vault-p68/hero-'+c.id+'.webp','Prestige promotional art '+c.id);
   report.prestige=prestige;
+  check(report.screens.flatMap(s=>s.cards).some(c=>c.id==='halloween-curse'&&c.src==='/assets/premium/vault-p68/hero-halloween-curse.webp'),'Clean Halloween hero missing');
   check(await page.locator('#skin-page-next').isDisabled(),'Last page next not disabled');
   await click('#skin-tab-collection');
   const collection=await capture('collection');
@@ -92,6 +89,8 @@ try {
   report.effectOrder=effectOrder;
   check(await page.locator('#rm-vault-effects-canvas').isVisible(),'Capture canvas missing');
   check(await page.locator('#rm-vault-victory-art').evaluate(e=>e.naturalWidth>0),'Victory artwork missing');
+  check(await page.locator('#rm-vault-victory-art').getAttribute('data-vault-alpha')==='true','True alpha trophy not enabled');
+  check(await page.locator('#rm-vault-victory-art').getAttribute('src')==='/assets/premium/vault-p68/victory-royal.webp','Wrong alpha trophy');
   await click('#skin-effect-preview');
   const stableControls=async()=>page.evaluate(()=>['skin-victory-preview','skin-equip'].map(id=>document.getElementById(id).getBoundingClientRect().top));
   const beforeVictory=await stableControls();
