@@ -79,3 +79,21 @@
    :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content {height:auto!important;min-height:100%!important;grid-template-rows:44px auto auto auto auto minmax(180px,auto) auto 50px!important;}
  }
 }
+
+/* P7.2: final summary replaces the board, never the stored daily result. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-stage="3"] .daily-canvas-shell {display:none!important;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) #rm-daily-summary:not([hidden]) {display:grid!important;grid-column:1/-1;grid-row:6;align-self:center;justify-items:center;align-content:center;gap:clamp(12px,3dvh,26px);width:100%;min-width:0;padding:8px 0;background:none!important;border:0!important;box-shadow:none!important;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-complete {width:min(32vw,130px);aspect-ratio:1;color:#a6ffdf;filter:drop-shadow(0 0 14px #44dfb078);background:radial-gradient(ellipse,#37ae8266,transparent 70%);}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-complete svg {display:block;width:100%;height:100%;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px;padding:12px 3px;background:linear-gradient(90deg,transparent,#48ddfa90,#a078fb90,transparent) center bottom/100% 1px no-repeat,linear-gradient(115deg,#08162ce8,#0b1029ed 62%,#19132fe8);}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-metrics > div {display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;text-align:center;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-metrics > div + div {border-left:1px solid #7891b438;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-metrics strong {font:800 clamp(1.15rem,5.8vw,1.9rem)/1.15 system-ui,sans-serif;color:#e8f8ff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-shadow:0 0 9px #62d9ff55;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) #rm-daily-earned {color:#9effd5;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-metrics span {font:650 clamp(.65rem,2.8vw,.84rem)/1.25 system-ui,sans-serif;color:#c7d9ec;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-practice-note {font-size:.82rem;color:#b5cce5;text-align:center;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-stage="3"] #daily-feedback:empty {min-height:0!important;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) #daily-next-btn:not([hidden]):focus-visible {outline:2px solid #f7eaff!important;outline-offset:-4px!important;}
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) #daily-next-btn:not([hidden]):active {filter:brightness(1.2)!important;transform:scale(.98)!important;}
+}
