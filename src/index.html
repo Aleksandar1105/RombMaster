@@ -546,12 +546,15 @@
     <div id="daily-modal" class="daily-modal" hidden>
         <div class="glass-panel daily-content" role="dialog" aria-modal="true"
              aria-labelledby="daily-title">
+            <div class="rm-daily-brand" aria-hidden="true">DAILY CHALLENGE</div>
             <p id="daily-step" class="daily-step">Challenge 1 of 3</p>
+            <div class="rm-daily-progress" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div>
             <h2 id="daily-title">Daily Brain Challenge</h2>
             <p id="daily-instruction">Find a tactical move.</p>
             <div class="daily-canvas-shell"><canvas id="daily-canvas"
                  aria-label="Daily tactical board. Tap a dotted line to select it."></canvas></div>
             <p id="daily-feedback" role="status" aria-live="polite"></p>
+            <p class="rm-daily-reward">Complete all three · +30 Brain Points</p>
             <div class="daily-actions">
                 <button id="daily-next-btn" type="button" class="btn-primary" hidden>Next Challenge</button>
                 <button id="daily-close-btn" type="button" class="btn-secondary" aria-label="Back to menu">Back</button>
