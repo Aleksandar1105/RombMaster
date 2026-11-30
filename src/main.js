@@ -68,6 +68,7 @@ import './neon-p512-alpha-generated.css';
 import './neon-p513-stats-stability.css';
 import './neon-p61-store-gallery.css';
 import './neon-p67c-vault-finish.css';
+import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
 import { missionFor, drawOpening } from './career-missions.js';
@@ -772,7 +773,7 @@ function setSkinPanel(detail) {
         el('page-title').textContent = 'Skin Details';
         const skin = getSkin(previewSkinId);
         const art = el('skin-detail-art');
-        art.src = skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
+        art.src = coreEdition && vaultArtReady && (skin.prestige || skin.id === 'halloween-curse') ? '/assets/premium/vault-p68/hero-' + skin.id + '.webp' : skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
         art.alt = skin.name;
         el('skin-detail-description').textContent = skin.catalog.description + ' · ' + skin.catalog.rarity;
         if(coreEdition)el('rm-vault-detail-name').textContent=skin.name;
@@ -844,7 +845,8 @@ function showSkinPreview() {
     if(coreEdition){
         el('rm-vault-effects-canvas').hidden=Boolean(skin.prestige);
         const victoryArt=el('rm-vault-victory-art');
-        victoryArt.src='/assets/premium/master/'+skin.id+'-master-victory.webp';
+        victoryArt.src=vaultArtReady ? '/assets/premium/vault-p68/victory-'+skin.id+'.webp' : '/assets/premium/master/'+skin.id+'-master-victory.webp';
+        victoryArt.dataset.vaultAlpha=String(vaultArtReady);
         victoryArt.alt=skin.name+' victory artwork';
     }
     const crest=el('seasonal-crest');
@@ -951,9 +953,10 @@ function renderSkinCatalog() {
             const art = document.createElement('img');
             art.className = 'rm-vault-art';
             art.alt = '';
-            art.src = skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
+            art.src = coreEdition && vaultArtReady && (skin.prestige || skin.id === 'halloween-curse') ? '/assets/premium/vault-p68/hero-' + skin.id + '.webp' : skin.prestige ? '/assets/premium/master/' + skin.id + '-master-arena.webp' : ['neon','royal'].includes(skin.id) ? '/assets/premium/master/' + skin.id + '-master-store.webp' : '/assets/premium/reference/' + skin.id + '-reference-hero.webp';
             button.append(art);
-            if(skin.prestige){
+            if(vaultArtReady && (skin.prestige || skin.id === 'halloween-curse')) button.dataset.vaultHero='true';
+            if(skin.prestige && !vaultArtReady){
                 const sample=document.createElement('canvas');
                 sample.width=sample.height=320;
                 sample.className='rm-vault-prestige-board';
