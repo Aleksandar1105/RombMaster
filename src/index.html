@@ -553,6 +553,15 @@
             <p id="daily-instruction">Find a tactical move.</p>
             <div class="daily-canvas-shell"><canvas id="daily-canvas"
                  aria-label="Daily tactical board. Tap a dotted line to select it."></canvas></div>
+            <section id="rm-daily-summary" class="rm-daily-summary" aria-label="Daily results" hidden>
+                <div class="rm-daily-complete" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 4 96 50 50 96 4 50Z" stroke="currentColor" stroke-width="2"/><path d="M50 13 87 50 50 87 13 50Z" stroke="currentColor" opacity=".4"/><path d="m32 50 13 13 24-27" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="rm-daily-metrics">
+                    <div><strong id="rm-daily-earned">—</strong><span>Brain Points today</span></div>
+                    <div><strong id="rm-daily-streak">—</strong><span>Day streak</span></div>
+                    <div><strong id="rm-daily-total">—</strong><span>Total Brain Points</span></div>
+                </div>
+                <p class="rm-daily-practice-note">Practice sets do not award Brain Points.</p>
+            </section>
             <p id="daily-feedback" role="status" aria-live="polite"></p>
             <p class="rm-daily-reward">Complete all three · +30 Brain Points</p>
             <div class="daily-actions">
