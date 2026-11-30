@@ -34,6 +34,16 @@ try {
       const view=document.querySelector('#view-menu');
       return {viewport:{w:innerWidth,h:innerHeight},cards,controls,overflow:{document:document.documentElement.scrollHeight-innerHeight,view:view.scrollHeight-view.clientHeight},title:document.querySelector('#page-title').textContent,detailArt:visible(document.querySelector('#skin-detail-art'))?!!document.querySelector('#skin-detail-art').naturalWidth:null};
     });
+    // P6.9: verify actual computed faceted glass on enabled Vault controls, not just source rules.
+    const glass=await page.evaluate(()=>[...document.querySelectorAll('#page-back,#skin-tab-store,#skin-tab-collection,#skin-page-prev,#skin-page-next,#skin-detail-prev,#skin-detail-next,#skin-home-preview,#skin-effect-preview,#skin-victory-preview,#skin-equip')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{const s=getComputedStyle(e),p=getComputedStyle(e,'::before');return {id:e.id,disabled:e.disabled,pressed:e.getAttribute('aria-pressed'),rim:s.backgroundImage,clip:s.clipPath,face:p.backgroundImage,layer:p.display,content:p.content,hit:p.pointerEvents,height:e.getBoundingClientRect().height,width:e.getBoundingClientRect().width};}));
+    for(const g of glass){
+      check(g.height>=43&&g.width>=43,name+': undersized control '+g.id);
+      if(g.disabled&&g.id==='skin-equip'){check(g.layer==='none',name+': disabled entitlement appears interactive');continue;}
+      if(g.disabled)continue;
+      check(g.rim.includes('radial-gradient')&&g.clip.includes('polygon')&&g.layer==='block'&&g.face.includes('radial-gradient')&&g.hit==='none',name+': missing faceted material '+g.id);
+      if(g.id==='skin-tab-store'||g.id==='skin-tab-collection')check(g.rim.includes(g.pressed==='true'?'238, 186, 255':'138, 240, 255'),name+': incorrect tab color '+g.id);
+    }
+    metrics.glass=glass;
     await page.screenshot({path:dir+'/'+name+'.png',fullPage:false,animations:'disabled'});
     report.screens.push({name,...metrics});
     for(const c of metrics.cards){check(c.image,name+': missing art '+c.id);check(c.rect.w>0&&c.rect.h>0,name+': zero card '+c.id);}
