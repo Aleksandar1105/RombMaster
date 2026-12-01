@@ -53,7 +53,16 @@ try {
         const titleArt=[pseudo(title,'::before'),pseudo(title,'::after')];
         const shellArt=pseudo(shell,'::after');
         const summaryEmblem=!!visible(modal.querySelector('#rm-daily-summary .rm-daily-complete'));
-        const layout={titleArt,shellArt,summaryEmblem,arena:getComputedStyle(modal).backgroundImage,summaryArt:getComputedStyle(modal.querySelector('.rm-daily-complete')).backgroundImage,hudVisible:!!visible(modal.querySelector('#rm-daily-duel-hud')),titleBackground:getComputedStyle(title).backgroundImage,titleRect:rect(title),shellRect:rect(shell),instructionRect:rect(modal.querySelector('#daily-instruction'))};
+        const brand=modal.querySelector('.rm-daily-brand'),canvas=modal.querySelector('#daily-canvas');
+        const canvasVisible=!!visible(canvas);
+        const canvasStyle=getComputedStyle(canvas),shellStyle=getComputedStyle(shell);
+        let pixels=null;
+        if(canvasVisible){
+          const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+          const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];
+          pixels={corners:[[2,2],[w-3,2],[2,h-3],[w-3,h-3]].map(([x,y])=>alpha(x,y)),center:alpha(Math.floor(w/2),Math.floor(h/2))};
+        }
+        const layout={brandRect:rect(brand),modalRect:rect(modal),canvasVisible,canvasBackground:canvasStyle.backgroundColor,canvasImage:canvasStyle.backgroundImage,shellBackground:shellStyle.backgroundColor,pixels,titleArt,shellArt,summaryEmblem,arena:getComputedStyle(modal).backgroundImage,summaryArt:getComputedStyle(modal.querySelector('.rm-daily-complete')).backgroundImage,hudVisible:!!visible(modal.querySelector('#rm-daily-duel-hud')),titleBackground:getComputedStyle(title).backgroundImage,titleRect:rect(title),shellRect:rect(shell),instructionRect:rect(modal.querySelector('#daily-instruction'))};
         return {stage:modal.dataset.stage,result:modal.dataset.result,practice:modal.dataset.practice,parts,buttons,layout,scroll:modal.scrollHeight-modal.clientHeight,scrollTop:modal.scrollTop,viewport:{w:innerWidth,h:innerHeight}};
       });
       for(const p of m.parts)check(p.rect.w>0&&p.rect.h>0&&p.rect.x>=-1&&p.rect.y>=-1&&p.rect.right<=m.viewport.w+1&&p.rect.bottom<=m.viewport.h+1,tag+' '+name+' bounds '+p.id);
@@ -64,6 +73,13 @@ try {
       const noArt=p=>p.display==='none'||p.content==='none'||p.content==='normal';
       const l=m.layout;
       check(l.arena.includes('neon-daily-arena.webp'),tag+' '+name+' dedicated arena');
+      check(Math.abs(l.brandRect.x+l.brandRect.w/2-l.modalRect.x-l.modalRect.w/2)<=1,tag+' '+name+' header centered in full viewport');
+      if(l.canvasVisible){
+        check(l.canvasBackground==='rgba(0, 0, 0, 0)'&&l.canvasImage==='none'&&l.shellBackground==='rgba(0, 0, 0, 0)',tag+' '+name+' transparent board surroundings');
+        check(l.pixels.corners.every(a=>a===0)&&l.pixels.center===255,tag+' '+name+' transparent canvas corners and opaque board center');
+        const reference=report.screens.find(screen=>screen.name===tag+'-01-warmup');
+        if(reference)check(['x','y','w','h'].every(k=>Math.abs(l.shellRect[k]-reference.layout.shellRect[k])<=2),tag+' '+name+' stable board shell');
+      }
       check(l.hudVisible===(m.stage==='2'),tag+' '+name+' duel HUD visibility');
       check(l.titleArt.every(noArt)&&l.titleBackground==='none',tag+' '+name+' no legacy title trophy');
       check(l.titleRect.h<=58.5&&l.titleRect.bottom<=l.instructionRect.y+1,tag+' '+name+' title stays within its track');
