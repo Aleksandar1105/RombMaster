@@ -69,6 +69,7 @@ import './neon-p513-stats-stability.css';
 import './neon-p61-store-gallery.css';
 import './neon-p67c-vault-finish.css';
 import './neon-p71-daily.css';
+import './neon-p81-settings-help.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
