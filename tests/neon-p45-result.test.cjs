@@ -110,14 +110,27 @@ test('P4.17: actual Core reward summary shows positive match rewards only, no ex
  assert.equal(summary.children[0].children.length,1);assert.equal(summary.children[0].children[0].children[1].textContent,'+50');
 });
 
-test('P4.18: all seven Core Neon Back controls use one 70 by 44 size and material',()=>{
+test('P4.18/P8.4a: seven screen-exit Back controls keep 70 by 44 and tutorial step actions are equal',()=>{
  const css=read('src/neon-p414-final-ux.css').split('/* P4.18')[1];
+ const help=read('src/neon-p81-settings-help.css'),main=read('src/main.js');
  assert.ok(css);
- for(const id of ['page-back','game-back-btn','result-back-btn','daily-close-btn','tutorial-back','arcade-back','arcade-progress-back']) assert.ok(css.includes('#'+id),id);
+ for(const id of ['page-back','game-back-btn','result-back-btn','daily-close-btn','arcade-back','arcade-progress-back']) assert.ok(css.includes('#'+id),id);
  assert.match(css,/width:70px!important;min-width:70px!important;max-width:70px!important/);
  assert.match(css,/height:44px!important;min-height:44px!important;max-height:44px!important/);
  assert.ok(css.includes(':not([hidden])'));assert.ok(css.includes('var(--p418-facet)'));
  assert.ok(!css.includes('#home-hub'));assert.ok(css.includes(':focus-visible'));
+ assert.ok(!css.includes('#tutorial-back'),'Previous must not inherit compact exit sizing');
+ const exitRule=help.match(/#closeHelpBtn\s*\{[^}]*width:70px!important;min-width:70px!important;max-width:70px!important;[^}]*height:44px!important;[^}]*\}/);
+ assert.ok(exitRule,'Tutorial exit Back remains compact');
+ assert.ok(main.includes("el('closeHelpBtn').textContent = 'Back'"));
+ assert.ok(main.includes("el('tutorial-back').textContent = 'Previous'"));
+ const actions=help.split('/* P8.4a')[1];assert.ok(actions);
+ assert.ok(actions.includes('.tutorial-actions > #tutorial-back:not([hidden])'));
+ assert.ok(actions.includes('.tutorial-actions > #tutorial-next:not([hidden])'));
+ assert.match(actions,/width:100%!important;min-width:0!important;max-width:none!important/);
+ assert.match(actions,/height:48px!important;min-height:48px!important;max-height:48px!important/);
+ assert.ok(help.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
+ assert.ok(help.includes('clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)'));
 });
 test('P4.18: only victory with visible next action gets two equal columns; preserve launch hierarchy',()=>{
  const css=read('src/neon-p414-final-ux.css').split('/* P4.18')[1];
