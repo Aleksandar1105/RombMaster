@@ -128,3 +128,60 @@
    :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-options {grid-template-rows:100px 78px 78px 38px 44px!important;}
  }
 }
+
+/* P8.4 — expose the arena, remove opaque art rectangle, teach on a diamond. */
+.rm-comfort-emblem,.rm-tutorial-board {display:none;}
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) > .home-shell,:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])),:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #comfort-settings:not([hidden]),:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #comfort-settings:not([hidden]) > .comfort-options {
+   background:transparent!important;background-color:transparent!important;background-image:none!important;
+   border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #comfort-settings:not([hidden])::before,:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #comfort-settings:not([hidden])::after,
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #comfort-settings:not([hidden]) > .comfort-options::before,:root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #comfort-settings:not([hidden]) > .comfort-options::after {
+   content:none!important;display:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-options {
+   align-self:center!important;align-content:center!important;grid-template-rows:clamp(120px,23dvh,205px) 78px 78px auto 32px!important;
+   gap:clamp(8px,1.7dvh,16px)!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .speaker-art {display:none!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem {
+   display:block!important;grid-column:1;grid-row:1;justify-self:center;align-self:center;
+   width:min(68vw,240px);height:100%;max-height:205px;overflow:visible;background:none!important;
+   filter:drop-shadow(0 0 10px #34d9f577) drop-shadow(0 0 18px #a06aff44);
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-toggle {min-height:72px!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-toggle:has(#sound-toggle) {grid-row:2!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-toggle:has(#haptics-toggle) {grid-row:3!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex > .help-content {
+   grid-template-rows:44px 22px 32px 46px 76px minmax(140px,1fr) 48px 50px!important;
+   gap:clamp(5px,.85dvh,8px)!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-step-title {grid-row:4!important;align-self:end!important;font-size:clamp(1.05rem,4.7vw,1.55rem)!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-step-text {grid-row:5!important;align-self:center!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-demo {grid-row:6!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-demo .rm-tutorial-legacy {display:none!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-demo .rm-tutorial-board {display:block!important;width:min(84vw,340px)!important;height:100%!important;max-height:340px!important;max-width:100%!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-cell {fill:#172c40;stroke:none;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-owned-x {fill:#623247;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-owned-o {fill:#16485b;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-symbol {font:900 25px system-ui,sans-serif;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-x,:root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-captured {fill:#ffacbf;filter:drop-shadow(0 0 3px #ff527d);}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-o {fill:#a2f7ff;filter:drop-shadow(0 0 3px #31dfff);}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-edge {fill:none;stroke:#8da9bf;stroke-width:1.7;stroke-dasharray:3 5;stroke-linecap:round;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-solid {stroke:#d6efff;stroke-width:2.7;stroke-dasharray:none;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-dot {fill:#b8d6e6;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .rm-demo-captured {display:none;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex:not([data-tutorial-step="1"]) .rm-demo-setup {stroke:#d6efff;stroke-width:2.7;stroke-dasharray:none;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex:not([data-tutorial-step="1"]) .rm-demo-move {stroke:#ffe29a;stroke-width:4;stroke-dasharray:3 5;filter:drop-shadow(0 0 3px #ffb94a);}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .rm-demo-move {stroke:#ff8ba8;stroke-dasharray:none;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .rm-demo-target {fill:#623247;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex #tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .rm-demo-captured {display:block;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .tutorial-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .tutorial-actions > button:not([hidden]) {width:100%!important;max-width:none!important;min-width:0!important;}
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex .tutorial-actions:has(#tutorial-back[hidden]) {grid-template-columns:minmax(0,1fr)!important;}
+ @media (max-height:640px),(orientation:landscape) {
+   :root[data-skin="neon"][data-edition="core"] #help-modal.flex > .help-content {height:auto!important;min-height:100%!important;grid-template-rows:44px 22px 32px auto auto 180px 48px 50px!important;}
+   :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-options {grid-template-rows:115px 78px 78px auto 32px!important;}
+ }
+}
