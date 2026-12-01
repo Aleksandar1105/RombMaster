@@ -2152,7 +2152,18 @@ const dailyCapture = (result,player) => {
     for (const sq of result?.capturedSquares || []) dailyRenderer.spawnParticles(sq.r,sq.c,player);
 };
 
+const updateDailyDuelHud = board => {
+    const hud = coreEdition ? el('rm-daily-duel-hud') : null;
+    if (!hud) return;
+    hud.hidden = !board;
+    if (board) {
+        el('rm-daily-you-score').textContent = String(board.score[1]);
+        el('rm-daily-computer-score').textContent = String(board.score[0]);
+    }
+};
+
 const closeDaily = () => {
+    updateDailyDuelHud(null);
     stopDailyEffects();
     dailyModal.hidden = true;
     if(dailyModal.dataset){dailyModal.dataset.result='';delete dailyModal.dataset.stage;delete dailyModal.dataset.practice;}
@@ -2165,6 +2176,7 @@ const showDaily = () => {
     stopDailyEffects();
     if(dailyModal.dataset)dailyModal.dataset.result='';
     const state = DailyProgress.read(dailyDate);
+    updateDailyDuelHud(null);
     const summary = coreEdition ? el('rm-daily-summary') : null;
     if (summary) summary.hidden = true;
     dailyFeedback.textContent = '';
@@ -2208,6 +2220,7 @@ const showDaily = () => {
         return;
     }
     dailyPuzzle = createDailyPuzzle(dailyDate, index, practiceRound);
+    if (dailyPuzzle.type === 'duel') updateDailyDuelHud(dailyPuzzle.board);
     el('daily-step').textContent = `Challenge ${index + 1} of 3`;
     el('daily-title').textContent = dailyPuzzle.title;
     if (practiceRound) el('daily-step').textContent = `Practice · ${index + 1} of 3`;
@@ -2260,21 +2273,22 @@ dailyCanvas.addEventListener('pointerdown', event => {
         }
         Game.playCosmeticSound(captured ? 'capture' : 'move');
         animateDaily(lastMove);
-        const score = `You ${board.score[1]} · Computer ${board.score[0]}`;
+        updateDailyDuelHud(board);
+        const score = coreEdition && el('rm-daily-duel-hud') ? '' : `You ${board.score[1]} · Computer ${board.score[0]} · `;
         if (!board.isGameOver()) {
-            dailyFeedback.textContent = score + (human.points ? ' · Capture! Play again.' : ' · Your turn.');
+            dailyFeedback.textContent = score + (human.points ? 'Capture! Play again.' : 'Your turn.');
             return;
         }
         if (board.score[1] <= board.score[0]) {
             duelLost = true;
             if(dailyModal.dataset)dailyModal.dataset.result='defeat';
             dailyCanvas.hidden=true;
-            dailyFeedback.textContent = score + ' · ' + dailyPuzzle.retry;
+            dailyFeedback.textContent = score + dailyPuzzle.retry;
             dailyNext.textContent = 'Retry duel';
             dailyNext.hidden = false;
             return;
         }
-        dailyFeedback.textContent = score + ' · ' + dailyPuzzle.success;
+        dailyFeedback.textContent = score + dailyPuzzle.success;
     } else {
         if (!evaluateDailyMove(dailyPuzzle, move).correct) {
             dailyFeedback.textContent = dailyPuzzle.retry;
