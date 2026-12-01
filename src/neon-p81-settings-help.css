@@ -185,3 +185,12 @@
    :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #comfort-settings:not([hidden])) #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-options {grid-template-rows:115px 78px 78px auto 32px!important;}
  }
 }
+
+/* P8.4a — Previous is a step action, not the compact exit Back. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #help-modal.flex > .help-content .tutorial-actions > #tutorial-back:not([hidden]),:root[data-skin="neon"][data-edition="core"] #help-modal.flex > .help-content .tutorial-actions > #tutorial-next:not([hidden]) {
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  justify-self:stretch!important;align-self:center!important;transform:none!important;scale:none!important;
+ }
+}
