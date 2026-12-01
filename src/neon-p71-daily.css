@@ -202,3 +202,39 @@
  :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content {grid-template-rows:44px 20px 30px 58px 64px 46px minmax(180px,auto) 64px 50px!important;}
  }
 }
+
+/* P7.4c — handset feedback: centered header, visible arena outside the
+   opaque active-cell footprint, more compact but fixed vertical tracks.
+   Renderer already paints only active Neon cells; leave it unchanged. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content {
+   grid-template-columns:74px minmax(0,1fr) 74px!important;
+   grid-template-rows:44px 20px 30px 58px 48px 46px minmax(0,1fr) 58px 50px!important;
+   gap:clamp(4px,.7dvh,7px)!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content > .rm-daily-brand {
+   grid-column:2!important;grid-row:1!important;
+   justify-self:stretch!important;text-align:center!important;
+   padding:0!important;margin:0!important;
+   font-size:clamp(.76rem,3.55vw,1.15rem)!important;
+   letter-spacing:.045em!important;white-space:nowrap!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .daily-canvas-shell {
+   background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .daily-canvas-shell > #daily-canvas:not([hidden]) {
+   background:transparent!important;background-image:none!important;
+   border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) #daily-feedback {
+   height:58px!important;max-height:58px!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) #daily-instruction {
+   max-width:100%;padding:0 4px!important;box-sizing:border-box!important;
+ }
+ @media (max-height:640px),(orientation:landscape) {
+   :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content {
+     grid-template-rows:44px 20px 30px 58px 48px 46px minmax(180px,auto) 58px 50px!important;
+   }
+ }
+}
