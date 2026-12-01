@@ -32,12 +32,15 @@ try{
     const modal=document.querySelector(help?'#help-modal':'#view-menu'),title=document.querySelector(help?'#tutorial-title':'#page-title');
     const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
-    const selectors=help?['#closeHelpBtn','#tutorial-title','#tutorial-count','.rm-tutorial-rail','#tutorial-demo','#tutorial-step-title','#tutorial-step-text','#tutorial-play','#tutorial-back','#tutorial-next']:['#page-back','#page-title','.speaker-art','.comfort-toggle:has(#sound-toggle)','.comfort-toggle:has(#haptics-toggle)','.rm-comfort-note','#comfort-status'];
+    const selectors=help?['#closeHelpBtn','#tutorial-title','#tutorial-count','.rm-tutorial-rail','#tutorial-demo','#tutorial-step-title','#tutorial-step-text','#tutorial-play','#tutorial-back','#tutorial-next']:['#page-back','#page-title','.rm-comfort-emblem','.comfort-toggle:has(#sound-toggle)','.comfort-toggle:has(#haptics-toggle)','.rm-comfort-note','#comfort-status'];
     const parts=selectors.map(id=>({id,e:document.querySelector(id)})).filter(p=>visible(p.e)).map(p=>({id:p.id,rect:rect(p.e)}));
     const buttons=parts.filter(p=>document.querySelector(p.id).tagName==='BUTTON').map(p=>{const e=document.querySelector(p.id);return {...p,rim:getComputedStyle(e).backgroundImage,face:getComputedStyle(e,'::before').backgroundImage};});
     const t=rect(title);
     const textFits=title.scrollWidth<=title.clientWidth+1;
-    return {parts,buttons,textFits,center:t.x+t.w/2-innerWidth/2,scroll:modal.scrollHeight-modal.clientHeight,scrollTop:modal.scrollTop,viewport:{w:innerWidth,h:innerHeight},arena:getComputedStyle(modal).backgroundImage,step:modal.dataset.tutorialStep,practice:modal.dataset.practiceWon,phase:document.querySelector('#tutorial-demo').dataset.phase,diagramBackground:getComputedStyle(document.querySelector('#tutorial-demo')).backgroundImage};
+    const surfaces=['#view-menu > .home-shell','#menu-page','#comfort-settings','.comfort-options'].map(id=>{const c=getComputedStyle(document.querySelector(id));return {id,color:c.backgroundColor,image:c.backgroundImage};});
+    const board=document.querySelector('.rm-tutorial-board');
+    const polish={surfaces,emblem:visible(document.querySelector('.rm-comfort-emblem')),legacySpeaker:visible(document.querySelector('.speaker-art')),board:visible(board),cells:board.querySelectorAll('.rm-demo-cell').length,starters:board.querySelectorAll('.rm-demo-owned-x,.rm-demo-owned-o').length,captured:visible(board.querySelector('.rm-demo-captured')),legacyDemo:visible(document.querySelector('.rm-tutorial-legacy'))};
+    return {parts,buttons,textFits,polish,center:t.x+t.w/2-innerWidth/2,scroll:modal.scrollHeight-modal.clientHeight,scrollTop:modal.scrollTop,viewport:{w:innerWidth,h:innerHeight},arena:getComputedStyle(modal).backgroundImage,step:modal.dataset.tutorialStep,practice:modal.dataset.practiceWon,phase:document.querySelector('#tutorial-demo').dataset.phase,diagramBackground:getComputedStyle(document.querySelector('#tutorial-demo')).backgroundImage};
    },help);
    check(Math.abs(m.center)<=1&&m.textFits,tag+' '+name+' centered title');
    check(m.scroll<=2&&Math.abs(m.scrollTop)<=1,tag+' '+name+' no scroll');
@@ -45,7 +48,16 @@ try{
    for(const p of m.parts)check(p.rect.w>0&&p.rect.h>0&&p.rect.x>=-1&&p.rect.y>=-1&&p.rect.right<=m.viewport.w+1&&p.rect.bottom<=m.viewport.h+1,tag+' '+name+' bounds '+p.id);
    for(let i=0;i<m.parts.length;i++)for(let j=i+1;j<m.parts.length;j++){const a=m.parts[i],b=m.parts[j];check(!(a.rect.x<b.rect.right-1&&a.rect.right>b.rect.x+1&&a.rect.y<b.rect.bottom-1&&a.rect.bottom>b.rect.y+1),tag+' '+name+' overlap '+a.id+' '+b.id);}
    for(const b of m.buttons)check(b.rect.h>=43&&b.rect.w>=43&&b.rim.includes('gradient')&&b.face.includes('gradient'),tag+' '+name+' glass '+b.id);
-   if(help)check(m.diagramBackground==='none',tag+' '+name+' transparent diagram');
+   if(help){
+     check(m.diagramBackground==='none',tag+' '+name+' transparent diagram');
+     check(m.polish.board&&!m.polish.legacyDemo&&m.polish.cells===13&&m.polish.starters===4,tag+' '+name+' diamond board');
+     check(m.polish.captured===(m.phase==='capture'||m.phase==='won'),tag+' '+name+' capture state');
+     const prev=m.buttons.find(b=>b.id==='#tutorial-back'),next=m.buttons.find(b=>b.id==='#tutorial-next');
+     if(prev&&next)check(Math.abs(prev.rect.w-next.rect.w)<=1,tag+' '+name+' balanced actions');
+   }else{
+     check(m.polish.emblem&&!m.polish.legacySpeaker,tag+' '+name+' transparent speaker');
+     for(const p of m.polish.surfaces)check(p.color==='rgba(0, 0, 0, 0)'&&p.image==='none',tag+' '+name+' transparent '+p.id);
+   }
    report.screens.push({name:tag+'-'+name,...m});
    await page.screenshot({path:dir+'/'+tag+'-'+name+'.png',animations:'disabled'});
   };
