@@ -445,6 +445,10 @@ workflows:
           node scripts/qa-p8-settings-help.mjs > artifacts/settings-help-qa/browser.log 2>&1 || browser_status=$?
           cat artifacts/settings-help-qa/browser.log
           npm test > artifacts/settings-help-qa/regression.log 2>&1 || regression_status=$?
+          if [ "$regression_status" -ne 0 ]; then
+            echo "Regression failure details:"
+            grep -n -B 3 -A 35 '^not ok ' artifacts/settings-help-qa/regression.log || true
+          fi
           tail -n 80 artifacts/settings-help-qa/regression.log
           printf 'browser=%s\nregression=%s\n' "$browser_status" "$regression_status" > artifacts/settings-help-qa/status.txt
           test "$browser_status" = 0 && test "$regression_status" = 0
