@@ -156,7 +156,7 @@ const menuPages = {
     'career-page': 'Career',
     'quick-settings': 'Quick Play',
     'player-settings': coreEdition ? 'Profile' : 'Player profile',
-    'comfort-settings': 'Sound & feedback',
+    'comfort-settings': coreEdition ? 'Settings' : 'Sound & feedback',
     'skin-page': 'Skin Store',
     ...(el('arcade-page')?{'arcade-page':'Challenge Arena'}:{}),
 };
@@ -2029,6 +2029,13 @@ let tutorialIndex = 0;
 let practiceWon = false;
 const updateTutorial = () => {
     const step = tutorialStep(tutorialIndex);
+    if (coreEdition) {
+        const help = el('help-modal');
+        help.dataset.tutorialStep = String(tutorialIndex + 1);
+        help.dataset.practiceWon = String(practiceWon);
+        el('closeHelpBtn').textContent = 'Back';
+        el('tutorial-back').textContent = 'Previous';
+    }
     el('tutorial-count').textContent = `Step ${tutorialIndex + 1} of ${TUTORIAL_STEPS.length}`;
     el('tutorial-step-title').textContent = step.title;
     el('tutorial-step-text').textContent = step.text;
@@ -2057,6 +2064,7 @@ el('helpBtn').onclick = () => {
     tutorialIndex = 0;
     updateTutorial();
     el('help-modal').classList.add('flex');
+    if (coreEdition) { el('help-modal').scrollTop = 0; el('closeHelpBtn').focus?.({preventScroll:true}); }
 };
 el('tutorial-next').onclick = () => {
     if (tutorialIndex < TUTORIAL_STEPS.length - 1) {
@@ -2071,7 +2079,10 @@ el('tutorial-back').onclick = () => {
         updateTutorial();
     }
 };
-el('closeHelpBtn').onclick = () => el('help-modal').classList.remove('flex');
+el('closeHelpBtn').onclick = () => {
+    el('help-modal').classList.remove('flex');
+    if (coreEdition) el('helpBtn').focus?.({preventScroll:true});
+};
 
 // Daily practice is entirely independent of the currently saved match.
 // One deterministic challenge set per device-local date. No timer or FOMO gate.
