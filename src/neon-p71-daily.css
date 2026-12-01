@@ -132,11 +132,27 @@
  }
 }
 
-/* P7.3b — remove the legacy title trophy; Daily uses its dedicated outcome
-   symbol in row 6. Do not change Arcade or the main match victory art. */
+/* P7.3b — Daily titles are text only. The outcome has exactly one
+   dedicated emblem in row 6, never a legacy title trophy. */
 @layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content > #daily-title {
+   display:block!important;position:static!important;transform:none!important;
+   height:auto!important;min-height:0!important;max-height:58px!important;
+   background:none!important;padding:0!important;margin:0!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content > #daily-title::before,
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content > #daily-title::after,
  :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-result="victory"] #daily-title::before,
  :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-result="victory"] #daily-title::after {
    content:none!important;display:none!important;background:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-stage="3"] .daily-canvas-shell::before,
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-stage="3"] .daily-canvas-shell::after {
+   content:none!important;display:none!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]):not([data-stage="3"])[data-result="victory"] .daily-canvas-shell:has(#daily-canvas[hidden])::after,
+ :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden])[data-result="defeat"] .daily-canvas-shell:has(#daily-canvas[hidden])::after {
+   border-radius:16px!important;
+   width:min(36vw,140px);max-height:100%;
  }
 }
