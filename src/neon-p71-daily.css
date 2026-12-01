@@ -162,7 +162,7 @@
 .rm-daily-duel-hud {display:none;}
 @layer neonControls {
  :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) {
-   background:radial-gradient(ellipse at 8% 23%,#177d9f38,transparent 45%),radial-gradient(ellipse at 92% 72%,#9a3fbf30,transparent 48%),linear-gradient(180deg,#060c2070,#08132744 45%,#080b20a8),url('/assets/premium/master/neon-gameplay-arena-v2.webp') center/cover no-repeat!important;
+   background:linear-gradient(180deg,#060c2044,#0813270d 45%,#080b2055),url('/assets/premium/master/neon-daily-arena.webp') center/cover no-repeat,url('/assets/premium/master/neon-gameplay-arena-v2.webp') center/cover no-repeat!important;
  }
  :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) > .daily-content {grid-template-rows:44px 20px 30px 58px 64px 46px minmax(0,1fr) 64px 50px!important;gap:clamp(4px,.8dvh,8px)!important;}
  :root[data-skin="neon"][data-edition="core"] #daily-modal:not([hidden]) .rm-daily-brand {
