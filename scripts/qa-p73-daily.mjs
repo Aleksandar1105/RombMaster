@@ -48,13 +48,30 @@ try {
         const selectors=['#daily-close-btn','.rm-daily-brand','#daily-step','.rm-daily-progress','#daily-title','#daily-instruction','#daily-canvas','#rm-daily-summary','#daily-feedback','.rm-daily-reward','#daily-next-btn'];
         const parts=selectors.map(s=>({id:s,e:document.querySelector(s)})).filter(p=>visible(p.e)).map(p=>({id:p.id,rect:rect(p.e)}));
         const buttons=[...modal.querySelectorAll('button')].filter(visible).map(e=>({id:e.id,height:rect(e).h,width:rect(e).w,rim:getComputedStyle(e).backgroundImage,face:getComputedStyle(e,'::before').backgroundImage}));
-        return {stage:modal.dataset.stage,result:modal.dataset.result,practice:modal.dataset.practice,parts,buttons,scroll:modal.scrollHeight-modal.clientHeight,scrollTop:modal.scrollTop,viewport:{w:innerWidth,h:innerHeight}};
+        const title=modal.querySelector('#daily-title'),shell=modal.querySelector('.daily-canvas-shell');
+        const pseudo=(el,which)=>{const p=getComputedStyle(el,which);return {display:p.display,content:p.content,background:p.backgroundImage};};
+        const titleArt=[pseudo(title,'::before'),pseudo(title,'::after')];
+        const shellArt=pseudo(shell,'::after');
+        const summaryEmblem=!!visible(modal.querySelector('#rm-daily-summary .rm-daily-complete'));
+        const layout={titleArt,shellArt,summaryEmblem,titleBackground:getComputedStyle(title).backgroundImage,titleRect:rect(title),shellRect:rect(shell),instructionRect:rect(modal.querySelector('#daily-instruction'))};
+        return {stage:modal.dataset.stage,result:modal.dataset.result,practice:modal.dataset.practice,parts,buttons,layout,scroll:modal.scrollHeight-modal.clientHeight,scrollTop:modal.scrollTop,viewport:{w:innerWidth,h:innerHeight}};
       });
       for(const p of m.parts)check(p.rect.w>0&&p.rect.h>0&&p.rect.x>=-1&&p.rect.y>=-1&&p.rect.right<=m.viewport.w+1&&p.rect.bottom<=m.viewport.h+1,tag+' '+name+' bounds '+p.id);
       for(let i=0;i<m.parts.length;i++)for(let j=i+1;j<m.parts.length;j++){
         const a=m.parts[i],b=m.parts[j];check(!(a.rect.x<b.rect.right-1&&a.rect.right>b.rect.x+1&&a.rect.y<b.rect.bottom-1&&a.rect.bottom>b.rect.y+1),tag+' '+name+' overlap '+a.id+' '+b.id);
       }
       check(m.scroll<=2&&Math.abs(m.scrollTop)<=1,tag+' '+name+' no scroll');
+      const noArt=p=>p.display==='none'||p.content==='none'||p.content==='normal';
+      const l=m.layout;
+      check(l.titleArt.every(noArt)&&l.titleBackground==='none',tag+' '+name+' no legacy title trophy');
+      check(l.titleRect.h<=58.5&&l.titleRect.bottom<=l.instructionRect.y+1,tag+' '+name+' title stays within its track');
+      if(m.stage==='3'){
+        check(l.summaryEmblem&&noArt(l.shellArt),tag+' '+name+' single summary emblem');
+      }else if(m.result==='victory'||m.result==='defeat'){
+        check(!l.summaryEmblem&&!noArt(l.shellArt)&&l.shellRect.h>0&&l.instructionRect.bottom<=l.shellRect.y+1,tag+' '+name+' single outcome emblem in board track');
+      }else{
+        check(!l.summaryEmblem&&noArt(l.shellArt)&&m.parts.some(p=>p.id==='#daily-canvas'),tag+' '+name+' active board visible, no outcome art');
+      }
       for(const b of m.buttons)check(b.height>=43&&b.width>=43&&b.rim.includes('gradient')&&b.face.includes('gradient'),tag+' '+name+' glass '+b.id);
       report.screens.push({name:tag+'-'+name,...m});
       await page.screenshot({path:dir+'/'+tag+'-'+name+'.png',animations:'disabled'});
