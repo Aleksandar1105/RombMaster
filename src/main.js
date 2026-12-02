@@ -70,6 +70,7 @@ import './neon-p61-store-gallery.css';
 import './neon-p67c-vault-finish.css';
 import './neon-p71-daily.css';
 import './neon-p81-settings-help.css';
+import './neon-p91-wallet-hud.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
@@ -82,7 +83,7 @@ import { TUTORIAL_STEPS, tutorialStep } from './tutorial.js';
 import { Renderer } from './renderer.js';
 import { CONSTANTS } from './constants.js';
 import { Board } from './board.js';
-import { SKINS, SKIN_KEY, getSkin, activeSkin, setActiveSkin, unlockedSkin, readSkin, saveSkin, skinCatalog, seasonalCatalog, prestigeCatalog, seasonStatus, seasonalPriceLabel, WALLET_KEY, SKIN_PRICES, syncWallet, walletBalance, buyWalletSkin, skinUnlockLabel, CHARACTERS, getCharacter, characterEntitlement, buyWalletCharacter, skinVictoryPreview } from './skins.js';
+import { SKINS, SKIN_KEY, getSkin, activeSkin, setActiveSkin, unlockedSkin, readSkin, saveSkin, skinCatalog, seasonalCatalog, prestigeCatalog, seasonStatus, seasonalPriceLabel, WALLET_KEY, SKIN_PRICES, syncWallet, walletBalance, gemBalance, buyWalletSkin, skinUnlockLabel, CHARACTERS, getCharacter, characterEntitlement, buyWalletCharacter, skinVictoryPreview } from './skins.js';
 import { nearestLegalLine, canvasPoint } from './input.js';
 import { duelReply, createDailyPuzzle, evaluateDailyMove, localDateKey } from './daily-challenge.js';
 import { DailyProgress } from './daily-progress.js';
@@ -1004,6 +1005,8 @@ function renderSkinCatalog() {
         const hud = el('rm-vault-hud');
         if(hud){
             el('rm-vault-coins').textContent = profile?.skinWallet ? walletBalance(profile.skinWallet).toLocaleString('en-US') : '—';
+            const gems = el('rm-vault-gems');
+            if(gems) gems.textContent = profile?.skinWallet ? gemBalance(profile.skinWallet).toLocaleString('en-US') : '—';
         }
     }
     if (skinDetailsOpen) { el('page-title').textContent = 'Skin Details'; showSkinPreview(); }
@@ -1180,12 +1183,13 @@ function refreshPremiumHome(profile, summary, visualSkin = activeSkin()) {
         else if (id === 'premium-player-stars') setHomeMetric(id, value, summary ? '★ ' + summary.totalStars : '—');
         else el(id).textContent = value;
     }
-    const coinCounter = el('premium-player-coins');
-    if (coinCounter) {
+    const coinCounter = el('premium-player-coins'), gemCounter = el('premium-player-gems');
+    if (coinCounter || gemCounter) {
         const economy = skinState().wallet;
-        coinCounter.textContent = economy.status === 'ready'
-            ? walletBalance(economy.wallet).toLocaleString('en-US')
-            : '—';
+        if (coinCounter) coinCounter.textContent = economy.status === 'ready'
+            ? walletBalance(economy.wallet).toLocaleString('en-US') : '—';
+        if (gemCounter) gemCounter.textContent = economy.status === 'ready'
+            ? gemBalance(economy.wallet).toLocaleString('en-US') : '—';
     }
     const points = el('premium-brain-points');
     const daily = DailyProgress.read(localDateKey());
@@ -1258,6 +1262,7 @@ function renderProfileOverview(profile, summary, walletState) {
     const values = {
         'rm-profile-brain': daily?.status==='ready'?daily.progress.brainPoints:'—',
         'rm-profile-coins': walletState?.status === 'ready' ? walletBalance(walletState.wallet).toLocaleString('en-US') : '—',
+        'rm-profile-gems': walletState?.status === 'ready' ? gemBalance(walletState.wallet).toLocaleString('en-US') : '—',
         'rm-profile-xp': profile?.xp ?? '—',
         'rm-profile-stars': summary?.totalStars ?? '—',
         'rm-profile-cleared': summary ? summary.clearedLevels + ' / ' + campaignLimit : '—'

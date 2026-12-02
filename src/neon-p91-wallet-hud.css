@@ -1,0 +1,34 @@
+/* P9.1B — read-only Gems HUD, Core Neon only. No change to game screens or earning rules. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row .home-gem-count {
+   display:grid!important;grid-column:4/6!important;grid-row:2!important;
+   grid-template-columns:auto minmax(0,max-content)!important;grid-template-rows:auto auto!important;
+   gap:5px 2px!important;justify-content:center!important;justify-items:center!important;
+   align-items:center!important;align-self:start!important;justify-self:stretch!important;
+   min-width:0!important;max-width:100%!important;min-height:0!important;
+   margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+   background:none!important;box-shadow:none!important;color:#d9bcff!important;
+   font-variant-numeric:tabular-nums;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row #premium-player-xp {grid-column:6/8!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row #premium-player-stars {grid-column:8/10!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row :is(.rm-hud-number,#premium-player-coins,#premium-player-gems) {
+   font-size:clamp(12px,3.7vw,19px)!important;line-height:1.12!important;
+   font-weight:800!important;min-width:0!important;max-width:100%!important;
+   overflow-wrap:anywhere!important;text-align:center!important;color:inherit!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row .home-gem-count .wallet-symbol {grid-column:1!important;grid-row:1!important;width:clamp(11px,3.2vw,15px)!important;height:auto!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row .home-gem-count #premium-player-gems {grid-column:2!important;grid-row:1!important;justify-self:start!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row .home-gem-count .rm-hud-label {grid-column:1/-1!important;grid-row:2!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row .rm-hud-label {font-size:clamp(9px,2.5vw,12px)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]):has(#profile-section-players:checked) .rm-profile-metrics {grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]):has(#profile-section-players:checked) .rm-profile-metrics strong {font-size:clamp(.78rem,3.6vw,1.2rem)!important;overflow-wrap:anywhere!important;min-width:0!important;max-width:100%!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]):has(#profile-section-players:checked) .rm-profile-metrics > div:has(#rm-profile-gems)::before {background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M2 9 7 3h10l5 6-10 12Z%27 fill=%27%237b4bb9%27 stroke=%27%23e4caff%27 stroke-width=%271.5%27/%3E%3Cpath d=%27M2 9h20M8 9l4 12 4-12-4-6Z%27 fill=%27none%27 stroke=%27%23e4caff%27 stroke-width=%271.2%27/%3E%3C/svg%3E")!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #player-settings:not([hidden])) #menu-page:not([hidden]):has(> #player-settings:not([hidden])) > #player-settings:not([hidden]):has(#profile-section-players:checked) .rm-profile-metrics #rm-profile-gems {color:#d9bcff!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud > span.rm-vault-balance > :is(#rm-vault-coins,#rm-vault-gems) {font-size:clamp(.78rem,3.5vw,1.12rem)!important;font-weight:800!important;min-width:0!important;overflow-wrap:anywhere!important;font-variant-numeric:tabular-nums!important;line-height:1.1!important;grid-column:2;grid-row:1;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud .rm-vault-balance > svg.wallet-symbol {width:clamp(14px,4.2vw,20px)!important;height:auto!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud .rm-vault-gems > svg.wallet-symbol {color:#d9bcff!important;filter:drop-shadow(0 0 4px #aa76ef70)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud .rm-vault-gems #rm-vault-gems {color:#d9bcff!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu:has(#menu-page:not([hidden]) > #skin-page:not([hidden])) #menu-page:not([hidden]):has(> #skin-page:not([hidden])) > #rm-vault-hud .rm-vault-caption {grid-column:1/-1;grid-row:2;text-align:center;}
+}
