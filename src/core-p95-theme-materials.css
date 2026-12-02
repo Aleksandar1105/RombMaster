@@ -1,0 +1,84 @@
+/* P9.5B — Core non-Neon material candidate. Player-facing readiness stays gated in skins.js.
+   Existing artwork and shared board renderer; no layout, navigation, or economy logic changes. */
+:root[data-edition="core"][data-skin="royal"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="royal"] {
+  --p95-bg:#17130d; --p95-ink:#fff5da; --p95-edge:#e5c478; --p95-selected:#c7a55d;
+  --p95-face:linear-gradient(155deg,#52411f,#211b14 48%,#110e0a 75%,#47361c); --p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321); --p95-radius:4px; --p95-font:Georgia,serif;
+  --p95-arena:url('/assets/premium/master/royal-master-arena.webp');
+  --p95-victory:url('/assets/premium/vault-p68/victory-royal.webp');
+}
+:root[data-edition="core"][data-skin="cyber"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="cyber"] {
+  --p95-bg:#180b28; --p95-ink:#f5f0ff; --p95-edge:#e85aff; --p95-selected:#b0f83d;
+  --p95-face:repeating-linear-gradient(120deg,#ff38b812 0 1px,transparent 1px 14px),linear-gradient(135deg,#40205b,#150d24 55%,#263627); --p95-rim:linear-gradient(135deg,#ff59db,#6542ac 44%,#b0f83d); --p95-radius:0px; --p95-font:system-ui,sans-serif;
+  --p95-arena:url('/assets/premium/master/cyber-master-arena.webp');
+  --p95-victory:url('/assets/premium/vault-p68/victory-cyber.webp');
+}
+:root[data-edition="core"][data-skin="ice"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="ice"] {
+  --p95-bg:#101d2b; --p95-ink:#f1fbff; --p95-edge:#a8edff; --p95-selected:#ffac70;
+  --p95-face:linear-gradient(120deg,#70dfff44,transparent 32%,#111d2c 53%,#ff813c38),linear-gradient(165deg,#325269,#172534); --p95-rim:linear-gradient(125deg,#c9f7ff,#69badb 43%,#ff995b 84%); --p95-radius:6px; --p95-font:system-ui,sans-serif;
+  --p95-arena:url('/assets/premium/master/ice-master-arena.webp');
+  --p95-victory:url('/assets/premium/vault-p68/victory-ice.webp');
+}
+:root[data-edition="core"][data-skin="wood"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="wood"] {
+  --p95-bg:#39261c; --p95-ink:#fff3dc; --p95-edge:#dfb480; --p95-selected:#9de5d2;
+  --p95-face:repeating-linear-gradient(4deg,#efc79112 0 2px,transparent 2px 7px),linear-gradient(150deg,#755035,#3f281b 62%,#5d3d28); --p95-rim:linear-gradient(140deg,#f1d2a6,#9b6b42,#d0aa78); --p95-radius:10px; --p95-font:Georgia,serif;
+  --p95-arena:url('/assets/premium/master/wood-master-arena.webp');
+  --p95-victory:url('/assets/premium/vault-p68/victory-wood.webp');
+}
+:root[data-edition="core"][data-skin="white"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="white"] {
+  --p95-bg:#f4f5f7; --p95-ink:#182334; --p95-edge:#65758b; --p95-selected:#17679a;
+  --p95-face:linear-gradient(150deg,#ffffff,#edf1f5 60%,#dce4ec); --p95-rim:linear-gradient(135deg,#cbd5df,#8b9aac,#e1e7ee); --p95-radius:8px; --p95-font:system-ui,sans-serif;
+  --p95-arena:url('/assets/premium/master/white-master-arena.webp');
+  --p95-victory:url('/assets/premium/vault-p68/victory-white.webp');
+}
+
+/* Root-scoped materials are separate from the read-only Board preview. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#view-menu,#view-game,#overlay.flex,#help-modal.flex,#daily-modal:not([hidden])) {
+  color:var(--p95-ink);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 88%,transparent),color-mix(in srgb,var(--p95-bg) 64%,transparent) 52%,color-mix(in srgb,var(--p95-bg) 92%,transparent)),var(--p95-arena) center/cover no-repeat,var(--p95-bg);
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#page-title,#tutorial-title,#daily-title,#arcade-title,#result-title,#match-mode) {
+  color:var(--p95-ink)!important;font-family:var(--p95-font);text-shadow:none!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #menu-page > :is(#quick-settings,#career-page,#player-settings,#skin-page,#comfort-settings,#arcade-page):not([hidden]),
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#help-modal .help-content,#daily-modal .daily-content,#overlay .center-panel,#overlay .result-actions) {
+  background:transparent;box-shadow:none;border-color:transparent;color:var(--p95-ink);
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(.game-confirm-content,.career-reset-content,#rm-player-management-panel,#scoreboard .player-card,#view-game #turn-status,#overlay #result-score,#overlay .rm-result-metric,#menu-page .comfort-toggle,#menu-page .mission-detail,#menu-page .arena-selection,#rm-vault-hud > span) {
+  background:var(--p95-face);color:var(--p95-ink);border:1px solid var(--p95-edge);border-radius:var(--p95-radius);box-shadow:none;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice) {
+  color:var(--p95-ink)!important;background:var(--p95-face)!important;border:1px solid var(--p95-edge)!important;border-radius:var(--p95-radius);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--p95-edge) 45%,transparent);text-shadow:none!important;clip-path:none;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice) :is(strong,small,span) {color:inherit;text-shadow:none;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice)::before {display:none;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#setup-play,#nextCareerBtn,#daily-next-btn,#tutorial-next,#confirm-dialog-accept):not(:disabled):not([hidden]),
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #menu-page button:is(.selected,[aria-pressed="true"]):not(.rm-vault-card):not(:disabled) {
+  border-color:var(--p95-selected)!important;box-shadow:inset 0 0 0 1px var(--p95-selected),inset 0 0 10px color-mix(in srgb,var(--p95-selected) 24%,transparent);
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game) :is(button,input,select):focus-visible {outline:2px solid var(--p95-selected)!important;outline-offset:2px;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game) button:not(:disabled):not([aria-disabled="true"]):active {filter:brightness(.88);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game) button:is(:disabled,[aria-disabled="true"]) {opacity:.6;filter:none;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game #scoreboard .player-card.active {border-color:var(--gem)!important;box-shadow:inset 0 0 0 1px var(--gem);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game #canvas-wrapper {background:transparent;box-shadow:none;border:0;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game #canvas {background:transparent;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="victory"] .rm-result-trophy {display:block;width:min(60vw,180px);height:clamp(80px,21dvh,180px);margin-inline:auto;background:var(--p95-victory) center/contain no-repeat;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="defeat"],[data-outcome="draw"]) .rm-result-trophy {display:grid;place-items:center;width:clamp(64px,18dvh,128px);aspect-ratio:1;margin-inline:auto;background:var(--p95-rim);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="defeat"],[data-outcome="draw"]) .rm-result-trophy::before {display:grid;place-items:center;width:85%;height:85%;background:var(--p95-face);color:var(--p95-ink);clip-path:inherit;font:700 clamp(24px,8vw,48px)/1 system-ui,sans-serif;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="defeat"] .rm-result-trophy::before {content:"×";}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="draw"] .rm-result-trophy::before {content:"=";}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .rm-result-trophy {pointer-events:none;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .rm-result-overview:not([hidden]) {display:grid;justify-items:center;gap:8px;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .result-actions > button {min-height:44px;}
+:root[data-edition="core"] #skin-stage:is([data-preview-skin="royal"],[data-preview-skin="cyber"],[data-preview-skin="ice"],[data-preview-skin="wood"],[data-preview-skin="white"]) {background:linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 75%,transparent),color-mix(in srgb,var(--p95-bg) 90%,transparent)),var(--p95-arena) center/cover no-repeat!important;border-color:var(--p95-edge)!important;color:var(--p95-ink)!important;}
+:root[data-edition="core"] #skin-stage:is([data-preview-skin="royal"],[data-preview-skin="cyber"],[data-preview-skin="ice"],[data-preview-skin="wood"],[data-preview-skin="white"]) :is(.skin-sample-score,.skin-sample-controls) > span {background:var(--p95-face)!important;border-color:var(--p95-edge)!important;color:var(--p95-ink)!important;border-radius:var(--p95-radius)!important;}
+:root[data-edition="core"] #skin-stage:is([data-preview-skin="royal"],[data-preview-skin="cyber"],[data-preview-skin="ice"],[data-preview-skin="wood"],[data-preview-skin="white"]) .skin-sample-score > span:first-child {border-color:var(--skin-x)!important;}
+:root[data-edition="core"] #skin-stage:is([data-preview-skin="royal"],[data-preview-skin="cyber"],[data-preview-skin="ice"],[data-preview-skin="wood"],[data-preview-skin="white"]) .skin-sample-score > span:last-child {border-color:var(--skin-o)!important;}
+:root[data-edition="core"] #skin-stage:is([data-preview-skin="royal"],[data-preview-skin="cyber"],[data-preview-skin="ice"],[data-preview-skin="wood"],[data-preview-skin="white"]) :is(#skin-preview-name,#skin-preview) {color:var(--p95-ink)!important;}
+@media(prefers-reduced-motion:reduce) {
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#view-game) button {transition:none!important;animation:none!important;}
+}
