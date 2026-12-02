@@ -73,7 +73,15 @@ try{
    await click('#skin-detail-next');
    await capture(id+'-effects-preview','[data-skin-detail-screen="effects"]','actual-preview','/assets/premium/vault-p68/victory-'+id+'.webp');
    check(await snapshot()===before,tag+' '+id+' previews preserve persisted data');
+   // Back follows the real detail hierarchy: Effects → Board → Overview → catalog.
    await click('#page-back');
+   check(await page.locator('[data-skin-detail-screen="board"]').isVisible(),tag+' '+id+' Back returns to Board');
+   await click('#page-back');
+   check(await page.locator('[data-skin-detail-screen="overview"]').isVisible(),tag+' '+id+' Back returns to Overview');
+   await click('#page-back');
+   await page.locator('#skin-catalog-panel').waitFor({state:'visible',timeout:10000});
+   check(await page.locator('#skin-catalog-panel').isVisible(),tag+' '+id+' Back returns to catalog');
+   check(await snapshot()===before,tag+' '+id+' Back preserves persisted data');
   }
   // Other scenes are visual fixture captures on the normal built DOM only.
   // Apply temporary root attributes, never invoke an equip/purchase action.
