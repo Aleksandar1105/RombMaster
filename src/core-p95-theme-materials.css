@@ -82,3 +82,14 @@
 @media(prefers-reduced-motion:reduce) {
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#view-game) button {transition:none!important;animation:none!important;}
 }
+
+/* P9.5C — authored, theme-specific outcome crests; no new entitlement or game logic. */
+:root[data-edition="core"][data-skin="royal"] {--p95-defeat:url('/assets/premium/outcomes-p95/royal-defeat.svg');--p95-draw:url('/assets/premium/outcomes-p95/royal-draw.svg');}
+:root[data-edition="core"][data-skin="cyber"] {--p95-defeat:url('/assets/premium/outcomes-p95/cyber-defeat.svg');--p95-draw:url('/assets/premium/outcomes-p95/cyber-draw.svg');}
+:root[data-edition="core"][data-skin="ice"] {--p95-defeat:url('/assets/premium/outcomes-p95/ice-defeat.svg');--p95-draw:url('/assets/premium/outcomes-p95/ice-draw.svg');}
+:root[data-edition="core"][data-skin="wood"] {--p95-defeat:url('/assets/premium/outcomes-p95/wood-defeat.svg');--p95-draw:url('/assets/premium/outcomes-p95/wood-draw.svg');}
+:root[data-edition="core"][data-skin="white"] {--p95-defeat:url('/assets/premium/outcomes-p95/white-defeat.svg');--p95-draw:url('/assets/premium/outcomes-p95/white-draw.svg');}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="defeat"],[data-outcome="draw"]) .rm-result-trophy {display:block;clip-path:none;background:var(--p95-outcome-art) center/contain no-repeat;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="defeat"] {--p95-outcome-art:var(--p95-defeat);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="draw"] {--p95-outcome-art:var(--p95-draw);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="defeat"],[data-outcome="draw"]) .rm-result-trophy::before {content:none;display:none;}

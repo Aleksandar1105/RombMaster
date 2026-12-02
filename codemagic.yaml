@@ -456,6 +456,65 @@ workflows:
       - artifacts/settings-help-qa/*
 
 
+  rombmaster-core-theme-qa:
+    name: RombMaster Core Theme Browser QA
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      node: "22"
+    scripts:
+      - name: Install locked application dependencies
+        script: |
+          set -eu
+          npm ci --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000
+      - name: Install isolated Playwright package
+        script: |
+          set -eu
+          mkdir -p "$HOME/rombmaster-qa"
+          npm install --prefix "$HOME/rombmaster-qa" --no-save --package-lock=false --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000 playwright@1.51.1
+          echo "RM_QA_MODULE_ROOT=$HOME/rombmaster-qa" >> "$CM_ENV"
+      - name: Locate preinstalled Chrome or install minimal headless browser
+        script: |
+          set -eu
+          chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          if [ -x "$chrome" ]; then
+            "$chrome" --version
+            echo "RM_QA_CHROME=$chrome" >> "$CM_ENV"
+            echo "Using preinstalled Chrome; no browser download."
+          else
+            echo "Chrome unavailable; installing only Chromium headless shell."
+            python3 - <<'PY'
+          import os, subprocess
+          env=dict(os.environ, PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT="30000")
+          subprocess.run([os.path.expanduser("~/rombmaster-qa/node_modules/.bin/playwright"), "install", "chromium", "--only-shell"], env=env, timeout=180, check=True)
+          PY
+          fi
+      - name: Build real Core web app and verify packaged assets
+        script: |
+          set -eu
+          mkdir -p artifacts/core-theme-qa
+          git rev-parse HEAD > artifacts/core-theme-qa/source-commit.txt
+          npm run build
+          node scripts/verify-theme-assets.mjs --dist
+      - name: Capture Chromium screenshots and run regression checks
+        script: |
+          set -eu
+          browser_status=0
+          regression_status=0
+          node scripts/qa-p95-core-themes.mjs > artifacts/core-theme-qa/browser.log 2>&1 || browser_status=$?
+          cat artifacts/core-theme-qa/browser.log
+          npm test > artifacts/core-theme-qa/regression.log 2>&1 || regression_status=$?
+          if [ "$regression_status" -ne 0 ]; then
+            echo "Regression failure details:"
+            grep -n -B 3 -A 35 '^not ok ' artifacts/core-theme-qa/regression.log || true
+          fi
+          tail -n 80 artifacts/core-theme-qa/regression.log
+          printf 'browser=%s\nregression=%s\n' "$browser_status" "$regression_status" > artifacts/core-theme-qa/status.txt
+          test "$browser_status" = 0 && test "$regression_status" = 0
+    artifacts:
+      - artifacts/core-theme-qa/*
+
+
   rombmaster-vault-p68-import:
     name: RombMaster P6.8 Vault Asset Import
     instance_type: mac_mini_m2

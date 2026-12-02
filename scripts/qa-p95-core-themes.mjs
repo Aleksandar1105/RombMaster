@@ -1,0 +1,131 @@
+// P9.5C: real built app previews + explicitly labelled CSS-only scene fixtures.
+ // Never enable the production readiness gate or write entitlements. Test browser only.
+import {mkdir,writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import assert from 'node:assert/strict';
+const require=createRequire(process.env.RM_QA_MODULE_ROOT?process.env.RM_QA_MODULE_ROOT+'/package.json':import.meta.url);
+const {chromium}=require('playwright');
+const dir='artifacts/core-theme-qa';
+await mkdir(dir,{recursive:true});
+const report={checks:[],screens:[],failures:[],browserErrors:[],scope:'Real Vault previews; other non-Neon screens are DOM/CSS visual fixtures, not equip or gameplay QA.'};
+const check=(ok,label)=>{report.checks.push({label,pass:!!ok});if(!ok)report.failures.push(label);};
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
+const ids=['neon','royal','cyber','ice','wood','white'];
+const colors={
+ royal:['#17130d','#f8cd69','#eaedfa','#d9ae50','#ffdc85','#f8fafc'],
+ cyber:['#180b28','#ff38b8','#b0f83d','#9568ff','#ffcb4e','#f8fafc'],
+ ice:['#111d2c','#ff813c','#78dfff','#789cb7','#fbd16b','#f8fafc'],
+ wood:['#39261c','#ffcc8b','#8adbc6','#ad8051','#ffe09b','#f8fafc'],
+ white:['#f4f5f7','#b72b52','#17679a','#65758b','#946100','#182334']
+};
+let browser;
+try{
+ for(let i=0;i<80;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)break;}catch{}if(i===79)throw Error('Preview unavailable');await new Promise(r=>setTimeout(r,250));}
+ browser=await chromium.launch({headless:true,timeout:20000,...(process.env.RM_QA_CHROME?{executablePath:process.env.RM_QA_CHROME}:{})});
+ for(const viewport of [{width:360,height:780},{width:412,height:915}]){
+  const tag=viewport.width+'x'+viewport.height;
+  const ctx=await browser.newContext({viewport,deviceScaleFactor:1,isMobile:true,hasTouch:true,reducedMotion:'reduce',timezoneId:'Europe/Skopje'});
+  await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+  const page=await ctx.newPage();
+  page.on('pageerror',e=>report.browserErrors.push(tag+': '+e.message));
+  const click=s=>page.locator(s).click({timeout:10000});
+  const snapshot=()=>page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+  const ready=()=>page.waitForFunction(()=>document.documentElement.dataset.rmReady==='1',{},{timeout:25000});
+  const open=async()=>{await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await ready();};
+  const capture=async(name,selector,kind,expectedAsset=null)=>{
+   const m=await page.evaluate(async({selector,expectedAsset})=>{
+    await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const scene=document.querySelector(selector);
+    const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';
+    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+    const controls=[...scene.querySelectorAll('button,input,select')].filter(visible).map(e=>({id:e.id||e.textContent.trim().slice(0,28),rect:rect(e),disabled:e.disabled,color:getComputedStyle(e).color,background:getComputedStyle(e).backgroundImage}));
+    const style=getComputedStyle(scene);
+    let asset=null;
+    if(expectedAsset){const image=new Image();image.src=expectedAsset;try{await image.decode();asset=image.naturalWidth>0;}catch{asset=false;}}
+    const trophy=scene.querySelector('.rm-result-trophy');
+    return {skin:document.documentElement.dataset.skin,sceneVisible:visible(scene),scene:rect(scene),viewport:{w:innerWidth,h:innerHeight},background:style.backgroundImage,ink:style.color,overflow:{x:scene.scrollWidth-scene.clientWidth,y:scene.scrollHeight-scene.clientHeight},controls,asset,trophy:trophy&&visible(trophy)?getComputedStyle(trophy).backgroundImage:null};
+   },{selector,expectedAsset});
+   check(m.sceneVisible,tag+' '+name+' scene visible');
+   check(m.scene.w>0&&m.scene.h>0,tag+' '+name+' scene dimensions');
+   check(m.overflow.x<=2,tag+' '+name+' no horizontal overflow');
+   for(const c of m.controls)check(c.rect.w>0&&c.rect.h>0&&c.rect.x>=-2&&c.rect.right<=m.viewport.w+2,tag+' '+name+' control bounds '+c.id);
+   if(expectedAsset)check(m.asset,tag+' '+name+' asset decodes');
+   await page.screenshot({path:dir+'/'+tag+'-'+name+'.png',fullPage:false,animations:'disabled'});
+   report.screens.push({tag,name,kind,...m});
+   return m;
+  };
+  await open();
+  await capture('neon-home','#home-hub','actual');
+  await click('#home-skin-store');
+  for(const id of ids){
+   await click('#skin-options [data-skin-id="'+id+'"]');
+   const before=await snapshot();
+   check(await page.locator('#skin-equip').isDisabled(),tag+' '+id+' equip remains gated');
+   await click('#skin-home-preview');
+   const home=await capture(id+'-home-preview','#home-hub','actual-preview');
+   check(home.skin==='neon',tag+' '+id+' preview preserves active skin');
+   check(await page.evaluate(()=>document.querySelector('#home-hub .home-actions').inert),tag+' '+id+' preview inert');
+   await click('#home-preview-close');
+   await click('#skin-detail-next');
+   await capture(id+'-board-preview','#skin-stage','actual-preview');
+   check(await page.locator('#skin-stage').getAttribute('data-preview-skin')===id,tag+' '+id+' real board preview');
+   await click('#skin-detail-next');
+   await capture(id+'-effects-preview','[data-skin-detail-screen="effects"]','actual-preview','/assets/premium/vault-p68/victory-'+id+'.webp');
+   check(await snapshot()===before,tag+' '+id+' previews preserve persisted data');
+   await click('#page-back');
+  }
+  // Other scenes are visual fixture captures on the normal built DOM only.
+  // Apply temporary root attributes, never invoke an equip/purchase action.
+  // Real app still uses Neon renderer/state. No claims of actual skin navigation or rewards.
+  const fixture=async(id,scene,selector,outcome=null)=>{
+   const before=await snapshot();
+   await page.evaluate(({id,values,scene,outcome})=>{
+    const root=document.documentElement;
+    root.dataset.skin=id;
+    const [bg,x,o,accent,gold,ink]=values;
+    for(const [k,v] of Object.entries({'--skin-bg':bg,'--skin-x':x,'--skin-o':o,'--skin-accent':accent,'--skin-gold':gold,'--skin-ink':ink,'--skin-panel':id==='white'?'#fff':bg,'--home-bg':bg,'--home-ink':ink}))root.style.setProperty(k,v);
+    const el=id=>document.getElementById(id);
+    el('home-hub').hidden=true;
+    el('menu-page').hidden=true;
+    el('view-menu').classList.remove('hidden');
+    el('view-game').classList.add('hidden');
+    el('overlay').classList.remove('flex');
+    el('help-modal').classList.remove('flex');
+    el('daily-modal').hidden=true;
+    if(scene==='gameplay'){
+      el('view-menu').classList.add('hidden');el('view-game').classList.remove('hidden');el('match-mode').textContent='Quick Play · Classic';el('game-back-btn').hidden=false;
+    }else if(scene==='result'){
+      el('view-menu').classList.add('hidden');el('overlay').classList.add('flex');el('overlay').dataset.outcome=outcome;
+      el('result-title').textContent={victory:'Victory',defeat:'Defeat',draw:'Draw'}[outcome];el('result-score').textContent=outcome==='victory'?'13 - 8':outcome==='defeat'?'8 - 13':'10 - 10';
+      el('career-reward').hidden=true;el('nextCareerBtn').hidden=true;el('result-stars').hidden=true;el('match-analysis').hidden=true;el('result-page-nav').hidden=true;
+      el('result-wallet').hidden=true;el('result-unlocks').hidden=true;el('overlay').querySelector('.up-next').hidden=true;
+    }else if(scene==='help')el('help-modal').classList.add('flex');
+    else if(scene==='daily')el('daily-modal').hidden=false;
+    else {
+      el('menu-page').hidden=false;
+      for(const section of el('menu-page').querySelectorAll(':scope > section'))section.hidden=section.id!==scene;
+      el('page-title').textContent={'quick-settings':'Quick Play','career-page':'Career','player-settings':'Profile','skin-page':'Skin Store','comfort-settings':'Settings','arcade-page':'Infinity'}[scene];
+    }
+   },{id,values:colors[id],scene,outcome});
+   const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':'/assets/premium/master/'+id+'-master-arena.webp';
+   const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
+   check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
+   if(outcome)check(!!m.trophy&&m.trophy.includes(outcome==='victory'?'victory-'+id:id+'-'+outcome),tag+' '+id+' '+outcome+' crest CSS');
+   check(await snapshot()===before,tag+' '+id+' '+scene+' fixture did not change persisted data');
+   await open(); // discard all DOM mutations, assert real gate still restores Neon
+   check(await page.locator('html').getAttribute('data-skin')==='neon',tag+' '+id+' reload restores Neon');
+  };
+  for(const id of ids.slice(1)){
+   for(const scene of ['quick-settings','career-page','player-settings','skin-page','comfort-settings','arcade-page'])await fixture(id,scene,'#view-menu');
+   await fixture(id,'gameplay','#view-game');
+   await fixture(id,'help','#help-modal');
+   await fixture(id,'daily','#daily-modal');
+   for(const outcome of ['victory','defeat','draw'])await fixture(id,'result','#overlay',outcome);
+  }
+  await ctx.close();
+ }
+}catch(e){report.failures.push(e.stack||String(e));}
+finally{await browser?.close();server.kill();check(report.browserErrors.length===0,'No uncaught browser errors');await writeFile(dir+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify({checks:report.checks.length,screens:report.screens.length,failures:report.failures,browserErrors:report.browserErrors},null,2));}
+assert.equal(report.failures.length,0,'P9.5C visual QA failed; inspect report and screenshots');
+console.log('P9.5C CORE THEME VISUAL QA: PASS');
