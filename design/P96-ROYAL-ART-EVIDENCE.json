@@ -1,0 +1,83 @@
+{
+  "status": "generated-verified-local-not-yet-in-repository",
+  "totalBytes": 1660850,
+  "images": {
+    "home": {
+      "bytes": 248366,
+      "sha256": "e465e1953b8b240d5a7c450cd5648179213db17978a2d01f0df197178c7c6a26",
+      "quality": 80,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    },
+    "quick": {
+      "bytes": 232862,
+      "sha256": "23eb51df5084767ef561b4f105c481828d151f53d150dc3657f695aa7958a4cc",
+      "quality": 85,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    },
+    "career": {
+      "bytes": 253120,
+      "sha256": "eddd0164ce222ecb956c234329d58afd7012909c8ba5a6ddfb7eb07ed8289c85",
+      "quality": 70,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    },
+    "gameplay": {
+      "bytes": 200104,
+      "sha256": "7ca0e38de0d43f65b6f22620dec527c553f3e39c8ee45cb421b5a48c1a12db17",
+      "quality": 85,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    },
+    "victory": {
+      "bytes": 253202,
+      "sha256": "e3c67eb0507cf8f122ec988614804da9041f0a6fd7347084f43010561fa89e51",
+      "quality": 80,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    },
+    "defeat": {
+      "bytes": 250378,
+      "sha256": "1f4a0345f88fd28817e75f70d9f6e0c5ae73925755ef294fa0f92fef95099d7f",
+      "quality": 85,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    },
+    "draw": {
+      "bytes": 222818,
+      "sha256": "82442900b0e263863fdc9e4a6b0eec17c0354cac3351c608780e3cf17e9ffa9a",
+      "quality": 80,
+      "width": 1440,
+      "height": 2560,
+      "sourceDimensions": [
+        941,
+        1672
+      ]
+    }
+  }
+}
