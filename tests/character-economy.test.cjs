@@ -123,3 +123,42 @@ test('six rivals cover 100 levels and match all six collectible milestones',asyn
   assert.ok(fs.existsSync(path.resolve(__dirname,'../src/public/assets/premium/master','rival-'+w.rival.toLowerCase()+'-master.webp')));
  }
 });
+
+// P9.1A — backward-compatible Gems storage; no earning or spending policy yet.
+test('legacy wallet gains zero Gems without changing Coins or cosmetic ownership',async()=>{
+ const {s,storage}=await load();
+ const legacy={version:1,stars:{1:3},daily:10,spent:400,owned:['cyber'],characters:['circuit-valkyrie']};
+ storage.setItem('guest',JSON.stringify(legacy));
+ const before=s.walletBalance(legacy), state=s.syncWallet(storage,'guest',empty,daily);
+ assert.equal(state.status,'ready');assert.equal(s.gemBalance(state.wallet),0);
+ assert.equal(s.walletBalance(state.wallet),before);
+ assert.deepEqual(JSON.parse(storage.getItem('guest')),{...legacy,gems:0});
+ assert.equal(s.syncWallet(storage,'guest',empty,daily).status,'ready');
+ assert.deepEqual(JSON.parse(storage.getItem('guest')),{...legacy,gems:0});
+});
+test('Gems persist through Coin purchases, sync and isolated local wallets',async()=>{
+ const {s,p,storage}=await load();
+ const key=p.LocalSlots.storageKey(s.WALLET_KEY);
+ const d={completedTotal:10},state=s.syncWallet(storage,key,empty,d);
+ storage.setItem(key,JSON.stringify({...state.wallet,gems:42}));
+ const result=s.buyWalletCharacter(storage,key,'circuit-valkyrie',empty,d);
+ assert.equal(result.status,'ready');assert.equal(s.gemBalance(result.wallet),42);
+ assert.equal(s.walletBalance(result.wallet),600);
+ assert.equal(p.LocalSlots.createPlayer('Second','fox').status,'ready');
+ const other=p.LocalSlots.storageKey(s.WALLET_KEY);
+ assert.notEqual(other,key);assert.equal(s.gemBalance(s.syncWallet(storage,other,empty,daily).wallet),0);
+ assert.equal(p.LocalSlots.switchTo('guest').status,'ready');
+ assert.equal(s.gemBalance(s.syncWallet(storage,key,empty,d).wallet),42);
+});
+test('invalid Gems values fail closed and failed migration leaves legacy bytes intact',async()=>{
+ const {s,storage}=await load();
+ const legacy={version:1,stars:{},daily:0,spent:0,owned:[]};
+ for(const gems of [-1,1.5,1000001,'5',null]){
+  const raw=JSON.stringify({...legacy,gems});storage.setItem('bad',raw);
+  assert.equal(s.syncWallet(storage,'bad',empty,daily).status,'invalid');
+  assert.equal(storage.getItem('bad'),raw);
+ }
+ const raw=JSON.stringify(legacy);storage.setItem('guest',raw);storage.fail=true;
+ assert.equal(s.syncWallet(storage,'guest',empty,daily).status,'unavailable');
+ assert.equal(storage.getItem('guest'),raw);
+});

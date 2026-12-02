@@ -366,7 +366,7 @@ export function resultPresentation(score, mode) {
 // Offline test economy, no real-money or competitive advantage.
 // One atomic wallet record stores both entitlement and debit.
 // V25.4D6C — collectible cosmetics, shared per-player offline wallet.
-// All prices are balancing targets; Gems and real-money offers stay inactive.
+// P9.1A: Gems storage foundation; earning/spending and real-money offers stay inactive until policy approval.
 const characterArt=id=>'/assets/premium/master/avatar-'+id+'-master.webp';
 const makeCharacter=(id,label,category,extra={})=>Object.freeze({id,label,category,art:characterArt(id),...extra});
 export const CHARACTERS=Object.freeze([
@@ -399,8 +399,11 @@ export function skinUnlockLabel(id){return SKIN_REWARDS[id]?'Win Career level '+
 const coreIds=SKINS.map(s=>s.id).filter(id=>id!=='neon');
 function earnedCoins(w){return Object.values(w.stars).reduce((n,s)=>n+60+s*20,0)+w.daily*100;}
 export function walletBalance(w){return w?earnedCoins(w)-w.spent:0;}
+// Legacy v1 wallets have no Gems field. Retain the existing key and coin math.
+export function gemBalance(w){return w?.gems ?? 0;}
+const validGems=w=>!Object.hasOwn(w,'gems')||(Number.isSafeInteger(w.gems)&&w.gems>=0&&w.gems<=1_000_000);
 function validWallet(w){
- return w?.version===1&&w.stars&&typeof w.stars==='object'&&!Array.isArray(w.stars)&&Object.entries(w.stars).every(([k,v])=>/^(?:[1-9]|[1-9][0-9]|100)$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=3)
+ return w?.version===1&&validGems(w)&&w.stars&&typeof w.stars==='object'&&!Array.isArray(w.stars)&&Object.entries(w.stars).every(([k,v])=>/^(?:[1-9]|[1-9][0-9]|100)$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=3)
  &&Number.isSafeInteger(w.daily)&&w.daily>=0&&w.daily<=1000000&&Number.isSafeInteger(w.spent)&&w.spent>=0&&Array.isArray(w.owned)&&w.owned.every(id=>coreIds.includes(id))&&new Set(w.owned).size===w.owned.length&&walletBalance(w)>=0
  &&(w.characters===undefined||(Array.isArray(w.characters)&&w.characters.every(id=>getCharacter(id)?.currency==='coins')&&new Set(w.characters).size===w.characters.length));
 }
@@ -411,6 +414,7 @@ export function syncWallet(storage,key,profile,daily){
   if(raw!==null&&(typeof raw!=='string'||raw.length>20000))return {status:'invalid',wallet:null};
   const w=raw===null?{version:1,stars:{},daily:0,spent:0,owned:coreIds.filter(id=>unlockedSkin(id,profile,daily))}:JSON.parse(raw);
   if(!validWallet(w))return {status:'invalid',wallet:null};
+  if(!Object.hasOwn(w,'gems'))w.gems=0;
   for(const [level,stars] of Object.entries(profile.stars||{}))w.stars[level]=Math.max(w.stars[level]||0,stars);
   w.daily=Math.max(w.daily,daily.completedTotal||0);
   for(const [id,level] of Object.entries(SKIN_REWARDS))if(w.stars[level]&&!w.owned.includes(id))w.owned.push(id);
