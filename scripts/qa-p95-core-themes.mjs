@@ -41,10 +41,12 @@ try{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
     const controls=[...scene.querySelectorAll('button,input,select')].filter(visible).map(e=>({id:e.id||e.textContent.trim().slice(0,28),rect:rect(e),disabled:e.disabled,color:getComputedStyle(e).color,background:getComputedStyle(e).backgroundImage}));
     const style=getComputedStyle(scene);
+    const sceneRect=scene.getBoundingClientRect();
+    const overflowDetails=scene.scrollWidth-scene.clientWidth>2?[...scene.querySelectorAll('*')].filter(visible).map(e=>({id:e.id||e.className?.baseVal||String(e.className||e.tagName),rect:rect(e),scrollWidth:e.scrollWidth,clientWidth:e.clientWidth})).filter(e=>e.rect.x<sceneRect.left-2||e.rect.right>sceneRect.right+2||e.scrollWidth-e.clientWidth>2).slice(0,30):[];
     let asset=null;
     if(expectedAsset){const image=new Image();image.src=expectedAsset;try{await image.decode();asset=image.naturalWidth>0;}catch{asset=false;}}
     const trophy=scene.querySelector('.rm-result-trophy');
-    return {skin:document.documentElement.dataset.skin,sceneVisible:visible(scene),scene:rect(scene),viewport:{w:innerWidth,h:innerHeight},background:style.backgroundImage,ink:style.color,overflow:{x:scene.scrollWidth-scene.clientWidth,y:scene.scrollHeight-scene.clientHeight},controls,asset,trophy:trophy&&visible(trophy)?getComputedStyle(trophy).backgroundImage:null};
+    return {skin:document.documentElement.dataset.skin,sceneVisible:visible(scene),scene:rect(scene),viewport:{w:innerWidth,h:innerHeight},background:style.backgroundImage,ink:style.color,overflow:{x:scene.scrollWidth-scene.clientWidth,y:scene.scrollHeight-scene.clientHeight},controls,overflowDetails,asset,trophy:trophy&&visible(trophy)?getComputedStyle(trophy).backgroundImage:null};
    },{selector,expectedAsset});
    check(m.sceneVisible,tag+' '+name+' scene visible');
    check(m.scene.w>0&&m.scene.h>0,tag+' '+name+' scene dimensions');
@@ -96,13 +98,13 @@ try{
     const el=id=>document.getElementById(id);
     el('home-hub').hidden=true;
     el('menu-page').hidden=true;
-    el('view-menu').classList.remove('hidden');
-    el('view-game').classList.add('hidden');
+    el('view-menu').classList.remove('hidden');el('view-menu').classList.add('active-view');
+    el('view-game').classList.add('hidden');el('view-game').classList.remove('active-view');
     el('overlay').classList.remove('flex');
     el('help-modal').classList.remove('flex');
     el('daily-modal').hidden=true;
     if(scene==='gameplay'){
-      el('view-menu').classList.add('hidden');el('view-game').classList.remove('hidden');el('match-mode').textContent='Quick Play · Classic';el('game-back-btn').hidden=false;
+      el('view-menu').classList.add('hidden');el('view-menu').classList.remove('active-view');el('view-game').classList.remove('hidden');el('view-game').classList.add('active-view');el('match-mode').textContent='Quick Play · Classic';el('game-back-btn').hidden=false;
     }else if(scene==='result'){
       el('view-menu').classList.add('hidden');el('overlay').classList.add('flex');el('overlay').dataset.outcome=outcome;
       el('result-title').textContent={victory:'Victory',defeat:'Defeat',draw:'Draw'}[outcome];el('result-score').textContent=outcome==='victory'?'13 - 8':outcome==='defeat'?'8 - 13':'10 - 10';
@@ -119,6 +121,10 @@ try{
    const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':'/assets/premium/master/'+id+'-master-arena.webp';
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
+   if(scene==='gameplay'){
+    check(await page.locator('#view-game').evaluate(e=>e.classList.contains('active-view')),tag+' '+id+' gameplay active view');
+    if(m.overflow.x>2)console.log(JSON.stringify({tag,id,scene,overflow:m.overflow,sceneBounds:m.scene,details:m.overflowDetails}));
+   }
    if(outcome)check(!!m.trophy&&m.trophy.includes(outcome==='victory'?'victory-'+id:id+'-'+outcome),tag+' '+id+' '+outcome+' crest CSS');
    check(await snapshot()===before,tag+' '+id+' '+scene+' fixture did not change persisted data');
    await open(); // discard all DOM mutations, assert real gate still restores Neon

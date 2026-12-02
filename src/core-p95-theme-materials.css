@@ -37,6 +37,11 @@
 }
 
 /* Root-scoped materials are separate from the read-only Board preview. */
+/* P9.5C.2: keep the inherited wide arena banner inside the padded match shell. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game .arena-brand {
+  width:min(100%,540px);max-width:100%;box-sizing:border-box;
+}
+
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#view-menu,#view-game,#overlay.flex,#help-modal.flex,#daily-modal:not([hidden])) {
   color:var(--p95-ink);
   background:linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 88%,transparent),color-mix(in srgb,var(--p95-bg) 64%,transparent) 52%,color-mix(in srgb,var(--p95-bg) 92%,transparent)),var(--p95-arena) center/cover no-repeat,var(--p95-bg);
