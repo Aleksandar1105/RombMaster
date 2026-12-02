@@ -83,7 +83,7 @@ import { TUTORIAL_STEPS, tutorialStep } from './tutorial.js';
 import { Renderer } from './renderer.js';
 import { CONSTANTS } from './constants.js';
 import { Board } from './board.js';
-import { SKINS, SKIN_KEY, getSkin, activeSkin, setActiveSkin, unlockedSkin, readSkin, saveSkin, skinCatalog, seasonalCatalog, prestigeCatalog, seasonStatus, seasonalPriceLabel, WALLET_KEY, SKIN_PRICES, syncWallet, walletBalance, gemBalance, buyWalletSkin, skinUnlockLabel, CHARACTERS, getCharacter, characterEntitlement, buyWalletCharacter, skinVictoryPreview } from './skins.js';
+import { SKINS, SKIN_KEY, getSkin, activeSkin, setActiveSkin, unlockedSkin, readSkin, saveSkin, skinCatalog, seasonalCatalog, prestigeCatalog, seasonStatus, seasonalPriceLabel, WALLET_KEY, SKIN_PRICES, syncWallet, walletBalance, gemBalance, buyWalletSkin, skinUnlockLabel, coreSkinReady, CHARACTERS, getCharacter, characterEntitlement, buyWalletCharacter, skinVictoryPreview } from './skins.js';
 import { nearestLegalLine, canvasPoint } from './input.js';
 import { duelReply, createDailyPuzzle, evaluateDailyMove, localDateKey } from './daily-challenge.js';
 import { DailyProgress } from './daily-progress.js';
@@ -762,7 +762,8 @@ function renderSkinVariables(skin) {
 }
 function syncSkin() {
     const {profile,daily,key} = skinState();
-    applySkin(coreEdition ? 'neon' : readSkin(localStorage,key,profile,daily));
+    const selected=readSkin(localStorage,key,profile,daily);
+    applySkin(coreEdition&&!coreSkinReady(selected)?'neon':selected);
 }
 let previewSkinId = 'neon';
 let skinCatalogPage = 0;
@@ -889,10 +890,12 @@ function showSkinPreview() {
     el('skin-equip').disabled = activeSkin().id === skin.id || (!unlocked&&(!price||!profile?.skinWallet||balance<price));
     el('skin-equip').textContent = activeSkin().id === skin.id ? 'Equipped' : unlocked ? 'Equip skin' : price ? 'Buy · '+price+' Coins' : 'Locked';
     if (coreEdition) {
-        el('skin-equip').disabled = true;
-        el('skin-equip').textContent = skin.id === 'neon' ? 'Equipped' : 'Preview only';
-        el('skin-equip').dataset.vaultEquipped=String(skin.id === 'neon');
-        el('skin-status').textContent = skin.id === 'neon' ? 'Included' : skin.name + ' · Preview only';
+        const ready=coreSkinReady(skin.id), equipped=activeSkin().id===skin.id;
+        el('skin-equip').disabled = !ready||equipped||(!unlocked&&(!price||!profile?.skinWallet||balance<price));
+        el('skin-equip').textContent = equipped?'Equipped':!ready?(unlocked?'Owned · Theme pending':'Preview only'):unlocked?'Equip skin':price?'Buy · '+price+' Coins':'Locked';
+        el('skin-equip').dataset.vaultEquipped=String(equipped);
+        const requirement=skin.offer||skin.prestige?'Preview only':skinUnlockLabel(skin.id,true);
+        el('skin-status').textContent = equipped?'Included':unlocked?'Owned · Full theme pending':!ready?requirement+' · Theme pending':requirement;
     } else if(skin.prestige){
         el('skin-equip').disabled=true;
         el('skin-equip').textContent='Prestige · Preview only';
@@ -928,13 +931,13 @@ function showSkinPreview() {
 }
 function renderSkinCatalog() {
     const {profile,daily} = skinState();
-    const coreEntries = coreEdition ? [...skinCatalog(profile,daily,'neon',false), ...seasonalCatalog(), ...prestigeCatalog()]
-        .map(entry => ({...entry, owned: entry.skin.id === 'neon', status: entry.skin.id === 'neon' ? 'Equipped' : 'Preview only'})) : [];
+    const coreEntries = coreEdition ? [...skinCatalog(profile,daily,activeSkin().id,false), ...seasonalCatalog(), ...prestigeCatalog()]
+        .map(entry => ({...entry, status:entry.owned?(entry.skin.id===activeSkin().id?'Equipped':'Owned'):entry.skin.offer||entry.skin.prestige?'Preview only':skinUnlockLabel(entry.skin.id,true)})) : [];
     const entries = coreEdition ? coreEntries.filter(entry => !collectionOnly || entry.owned)
         : prestigeOnly ? prestigeCatalog() : seasonalOnly ? seasonalCatalog() : skinCatalog(profile,daily,activeSkin().id,collectionOnly);
     const owned = skinCatalog(profile,daily,activeSkin().id,true);
-    el('skin-owned-count').textContent = coreEdition ? (collectionOnly ? coreEntries.filter(e=>e.owned).length+' / '+coreEntries.length+' owned' : coreEntries.length+' skins · Preview catalog') : prestigeOnly ? '3 Prestige skins · Preview only' : seasonalOnly ? entries.filter(e=>e.active).length+' seasonal offers in season · Preview all '+entries.length : owned.length + ' / ' + SKINS.length + ' skins unlocked · '+(profile?.skinWallet?walletBalance(profile.skinWallet)+' Coins':'Wallet unavailable');
-    // Core combines all three catalogs into one read-only store; category tabs stay hidden.
+    el('skin-owned-count').textContent = coreEdition ? (collectionOnly ? coreEntries.filter(e=>e.owned).length+' / '+coreEntries.length+' owned' : coreEntries.length+' skins · '+coreEntries.filter(e=>e.owned).length+' owned') : prestigeOnly ? '3 Prestige skins · Preview only' : seasonalOnly ? entries.filter(e=>e.active).length+' seasonal offers in season · Preview all '+entries.length : owned.length + ' / ' + SKINS.length + ' skins unlocked · '+(profile?.skinWallet?walletBalance(profile.skinWallet)+' Coins':'Wallet unavailable');
+    // Core combines all catalogs; ownership is real, unfinished themes remain preview-only.
     if (coreEdition) {
         el('skin-tab-seasonal').hidden = true;
         el('skin-tab-prestige').hidden = true;
@@ -1060,13 +1063,13 @@ if(el('skin-victory-preview')) el('skin-victory-preview').onclick=()=>{
     Game.playCosmeticSound('win',skin.id);
 };
 el('skin-equip').onclick = () => {
-    if (coreEdition) return;
+    if (coreEdition&&!coreSkinReady(previewSkinId)) return;
     const {profile,daily,key,walletKey,originalProfile} = skinState();
     if(!unlockedSkin(previewSkinId,profile,daily)&&SKIN_PRICES[previewSkinId]){
       const id=previewSkinId, owner=LocalSlots.read().index?.activeId;
       confirmDialog.open({heading:'Unlock '+getSkin(id).name+'?',detail:'Spend '+SKIN_PRICES[id]+' earned Coins on this cosmetic skin?',confirmLabel:'Buy skin',cancelLabel:'Cancel',onConfirm:()=>{
         if(LocalSlots.read().index?.activeId!==owner)return;
-        const fresh=skinState(), result=buyWalletSkin(localStorage,fresh.walletKey,id,fresh.originalProfile,fresh.daily);
+        const fresh=skinState(), result=buyWalletSkin(localStorage,fresh.walletKey,id,fresh.originalProfile,fresh.daily,coreEdition);
         renderSkinCatalog();
         if(!['ready','owned'].includes(result.status))el('skin-status').textContent='Purchase unavailable: '+result.status;
         else el('skin-status').textContent='Unlocked! Equip this skin.';
@@ -1843,7 +1846,7 @@ function refreshCareerSkins() {
 el('career-skin').onchange = () => {
     const {profile, daily, key} = skinState();
     const id = el('career-skin').value;
-    if (saveSkin(localStorage, key, id, profile, daily) === 'ready') {
+    if ((!coreEdition||coreSkinReady(id)) && saveSkin(localStorage, key, id, profile, daily) === 'ready') {
         applySkin(id);
         refreshCareer();
     } else {

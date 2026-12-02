@@ -398,6 +398,10 @@ export function characterCatalog(profile,wallet,equipped){
 export const WALLET_KEY='rombmaster_wallet_v1';
 export const SKIN_REWARDS=Object.freeze({royal:30,wood:60,white:90});
 export const CORE_SKIN_REWARDS=Object.freeze({royal:30,wood:20,white:10});
+// Full Core theme readiness is a release gate, independent of wallet ownership.
+// Do not sell or activate unfinished themes in the player-facing Core UI.
+export const CORE_READY_SKINS=Object.freeze(['neon']);
+export const coreSkinReady=id=>CORE_READY_SKINS.includes(id);
 export const CORE_BOSS_LEVELS=Object.freeze([5,10,15,20,25,30]);
 export const BOSS_GEMS=15, DAILY_GEMS=10;
 export const SKIN_PRICES=Object.freeze({cyber:600,ice:900});

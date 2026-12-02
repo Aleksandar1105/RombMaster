@@ -241,3 +241,16 @@ test('Core reward and purchase isolation survives switching player and Career re
  assert.equal(p.LocalSlots.switchTo('guest').status,'ready');
  assert.equal(s.gemBalance(s.syncWallet(storage,key,empty,d,true).wallet),0);
 });
+
+test('Core theme readiness is separate from earned skin entitlement',async()=>{
+ const {s,storage}=await load();
+ const p={stars:{10:1,20:1,30:1}};
+ const result=s.syncWallet(storage,'guest',p,daily,true);
+ assert.equal(result.status,'ready');
+ for(const id of ['white','wood','royal']){
+  assert.equal(s.unlockedSkin(id,{skinWallet:result.wallet},daily),true);
+  assert.equal(s.coreSkinReady(id),false);
+ }
+ assert.equal(s.coreSkinReady('neon'),true);
+ for(const id of ['cyber','ice','halloween-curse','obsidian-neon','unknown'])assert.equal(s.coreSkinReady(id),false);
+});
