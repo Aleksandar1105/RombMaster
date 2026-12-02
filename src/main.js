@@ -153,14 +153,14 @@ const askBeforeReplacing = (heading, detail, onConfirm, sourceButton) => {
     } else onConfirm();
 };
 
-const arcade=mountArcade({game:Game,confirmLeave: options=>confirmDialog.open(options)});
+const arcade=mountArcade({game:Game,confirmLeave: options=>confirmDialog.open(options),core:coreEdition});
 const menuPages = {
     'career-page': 'Career',
     'quick-settings': 'Quick Play',
     'player-settings': coreEdition ? 'Profile' : 'Player profile',
     'comfort-settings': coreEdition ? 'Settings' : 'Sound & feedback',
     'skin-page': 'Skin Store',
-    ...(el('arcade-page')?{'arcade-page':'Challenge Arena'}:{}),
+    ...(el('arcade-page')?{'arcade-page':coreEdition?'Infinity':'Challenge Arena'}:{}),
 };
 let pageTrigger = null;
 let returningFromMatch = false;
@@ -383,9 +383,9 @@ function showHome() {
 }
 document.querySelectorAll('[data-page]').forEach(button => {
     button.onclick = () => {
-        pageTrigger = button;
         const selected = button.dataset.page;
-        if (coreEdition && selected === 'arcade-page') return;
+        if (coreEdition && selected === 'arcade-page' && !coreInfinityAvailable()) return;
+        pageTrigger = button;
         if (coreEdition && button.id === 'startBtn' && !returningFromMatch) {
             const profile = ProfileStore.read();
             const saved = Game.refreshSavedGame();
@@ -551,11 +551,11 @@ function renderRoute(profile, selected) {
     setText('career-chapter-count',chapterCleared+' / 5 completed');
     const chapterMeter=el('career-chapter-progress');
     if(chapterMeter)chapterMeter.value=chapterCleared;
-    setText('career-level-play','Play Level '+selected);
+    setText('career-level-play',coreEdition&&selected===campaignLimit&&profile.stars?.[campaignLimit]>0?'Play Infinity ∞':'Play Level '+selected);
     const portrait=el('career-mission-portrait');
     const guidedFox=selected===5;
     if(portrait)portrait.dataset.rival=guidedFox?'guided-fox':world.rival.toLowerCase();
-    setText('career-mission-level','LEVEL '+selected+' / '+campaignLimit+(selected===world.end?' · BOSS BATTLE':''));
+    setText('career-mission-level','LEVEL '+selected+' / '+campaignLimit+((coreEdition?selected%5===0:selected===world.end)?' · BOSS BATTLE':''));
     setText('career-mission-title',mission?.title||(selected===world.end?'Boss Battle':'Career mission'));
     setText('career-mission-rival',guidedFox?'Fox · '+world.name:world.rival+' · '+world.name);
     renderChapterMissions(profile, selected, first, world, chapterCleared);
@@ -572,7 +572,7 @@ function renderRoute(profile, selected) {
         button.type = 'button';
         button.disabled = level > profile.unlockedLevel;
         button.dataset.levelState=button.disabled?'locked':profile.stars[level]?'cleared':'available';
-        button.dataset.boss=String(careerWorld(level)?.end===level);
+        button.dataset.boss=String(coreEdition?level%5===0:careerWorld(level)?.end===level);
         button.setAttribute('aria-pressed', String(level === selected));
         const number = document.createElement('b');
         number.textContent = level;
@@ -623,13 +623,13 @@ Game.rewardWalletSnapshot=()=>{
 Game.rewardSkinName=id=>getSkin(id).name;
 // Read-only result presentation. The final move remains the only reward writer.
 let resultAnimation=0;
-// Infinity uses the existing Career Level 100 entitlement; no extra reward or unlock write.
+// Infinity is derived from durable Career completion.
+function coreInfinityAvailable(){const state=ProfileStore.read();return state.status==='ready'&&Boolean(state.profile.stars?.[campaignLimit]);}
 function isInfinityResult(){
     const outcome=Game.careerOutcome;
-    return !coreEdition && Game.settings.careerLevel===CAREER_LEVEL_COUNT &&
-        outcome?.status==='ready' && outcome.victory===true &&
-        Boolean(outcome.profile?.stars?.[CAREER_LEVEL_COUNT]);
+    return Game.settings.careerLevel===campaignLimit && outcome?.status==='ready' && outcome.victory===true && Boolean(outcome.profile?.stars?.[campaignLimit]);
 }
+function openCoreInfinity(){if(!coreEdition||!coreInfinityAvailable()||!arcade)return false;el('home-arcade').onclick();return !el('arcade-page').hidden;}
 function renderPremiumResult(){
     const overview=document.querySelector('#overlay .rm-result-overview');
     if(!overview)return;
@@ -677,7 +677,8 @@ function renderPremiumResult(){
         if (Number.isSafeInteger(wallet?.gems) && wallet.gems > 0) metric('Gems earned',wallet.gems);
         if (Number.isSafeInteger(outcome.earnedXP) && outcome.earnedXP > 0) metric('XP earned',outcome.earnedXP);
         if (metrics.children.length) summary.append(metrics);
-        else summary.hidden=true;
+        if(isInfinityResult()){const note=document.createElement('p');note.className='rm-infinity-copy';note.textContent='Career complete · Infinity unlocked';summary.append(note);}
+        summary.hidden=!summary.children.length;
         return;
     }
     metric('Coins earned',wallet?.coins);
@@ -1763,6 +1764,7 @@ for (const [id, direction] of [['previous-chapter', -1], ['next-chapter', 1]]) {
 function startSelectedCareer(sourceButton) {
     const level = Number(careerSelect.value);
     const state = ProfileStore.read();
+    if(coreEdition&&sourceButton?.id==='career-level-play'&&level===campaignLimit&&coreInfinityAvailable()){openCoreInfinity();return;}
     if (!['ready', 'empty'].includes(state.status) ||
         !Number.isInteger(level) || level < 1 || level > campaignLimit || level > state.profile.unlockedLevel) {
         careerStatus.textContent = 'This career level is not available.';
@@ -2010,13 +2012,14 @@ el('againBtn').onclick = () => {
 
 el('nextCareerBtn').onclick = () => {
     const current = Game.settings.careerLevel;
-    if (!current || (coreEdition && current >= campaignLimit)) return;
+    if (!current || current > campaignLimit) return;
     const state = ProfileStore.read();
-    if(current===CAREER_LEVEL_COUNT){
-        if(!isInfinityResult()||state.status!=='ready'||!state.profile.stars?.[CAREER_LEVEL_COUNT])return;
+    if(current===campaignLimit){
+        if(!isInfinityResult()||state.status!=='ready'||!state.profile.stars?.[campaignLimit])return;
         // Return through the normal match cleanup, then preselect the existing mode.
         // The player confirms Start in the Arena; persisted Infinity progress is reused.
         el('backMenuBtn').click();
+        if(coreEdition){openCoreInfinity();return;}
         el('home-arcade').click();
         const infinity=el('arcade-infinity');
         if(infinity&&!infinity.disabled)infinity.click();

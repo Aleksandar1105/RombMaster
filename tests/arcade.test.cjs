@@ -45,3 +45,25 @@ test('paced AI matches synchronous rules and applies exactly one edge per reply'
   }
  }
 });
+
+test('Infinity Core entitlement requires actual Level 30 victory; legacy edition requires 100',async()=>{
+ const mod=new vm.SourceTextModule(fs.readFileSync(path.resolve(__dirname,'../src/profile.js'),'utf8'),{context:vm.createContext({})});
+ await mod.link(()=>{throw Error('unexpected dependency')});await mod.evaluate();
+ const {infinityUnlocked}=mod.namespace;
+ assert.equal(infinityUnlocked({unlockedLevel:30,stars:{29:3}},true),false);
+ assert.equal(infinityUnlocked({stars:{30:1}},true),true);
+ assert.equal(infinityUnlocked({stars:{30:3}},false),false);
+ assert.equal(infinityUnlocked({stars:{100:1}},false),true);
+ assert.equal(infinityUnlocked(null,true),false);
+});
+test('Core Infinity routes through Career completion with other Arcade modes guarded',()=>{
+ const main=fs.readFileSync(path.resolve(__dirname,'../src/main.js'),'utf8'),ui=fs.readFileSync(path.resolve(__dirname,'../src/arcade-ui.js'),'utf8');
+ assert.ok(main.includes("Game.settings.careerLevel===campaignLimit"));
+ assert.ok(main.includes("if(current===campaignLimit)"));
+ assert.ok(main.includes("if(coreEdition){openCoreInfinity();return;}"));
+ assert.ok(main.includes("coreEdition&&sourceButton?.id==='career-level-play'&&level===campaignLimit&&coreInfinityAvailable()"));
+ assert.ok(ui.includes("const allowedMode=mode=>!core||mode==='infinity'"));
+ assert.ok(ui.includes("if(!allowedMode(mode))return;"));
+ assert.ok(ui.includes("if(core)return;leave();category=0;"));
+ assert.ok(ui.includes("(careerEnd+round)"));
+});

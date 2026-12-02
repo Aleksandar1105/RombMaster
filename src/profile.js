@@ -2,6 +2,8 @@
 // existing Continue/Undo data remains compatible with quick matches.
 export const PROFILE_KEY = 'rombmaster_profile_v1';
 export const CAREER_LEVEL_COUNT = 100;
+// Core campaign boundary; legacy full-edition saves remain compatible.
+export function infinityUnlocked(profile,core=false){return Boolean(profile?.stars?.[core?30:CAREER_LEVEL_COUNT]>0);}
 export const CAREER_WORLDS = Object.freeze([["First Steps",1,10,"Rookie","🤖","Learn safe moves"],["Neon City",11,25,"Trickster","🦊","Avoid tactical traps"],["Crystal World",26,40,"Predator","🐲","Manage capture chains"],["Ancient Kingdom",41,60,"Phantom","🌙","Plan sacrifices"],["Cyber Arena",61,80,"Grandmaster","♜","Calculate the endgame"],["Master Realm",81,100,"Omega","◆","Master the arena"]].map(([name,start,end,rival,icon,focus])=>Object.freeze({name,start,end,rival,icon,focus})));
 // Core presents six rivals across its first 30 levels. Keep the legacy
 // world boundaries for full edition and historical saves beyond level 30.

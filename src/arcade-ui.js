@@ -1,24 +1,27 @@
 import {createArcade,arcadeMove,arcadeReply,timeoutArcade,BLITZ_MS,ARCADE_KEY,readArcade,recordArcade,arcadeSummary} from './arcade.js';
 import {Renderer} from './renderer.js';
 import {nearestLegalLine,canvasPoint} from './input.js';
-import {LocalSlots,ProfileStore,careerSummary} from './profile.js';
+import {LocalSlots,ProfileStore,careerSummary,infinityUnlocked} from './profile.js';
 import {localDateKey} from './daily-challenge.js';
 import {migrateEngagement,engagementView,PASS_TIERS} from './engagement.js';
-export function mountArcade({documentRef=document,windowRef=window,game,confirmLeave}){
+export function mountArcade({documentRef=document,windowRef=window,game,confirmLeave,core=false}){
  const el=id=>documentRef.getElementById(id);
  const page=el('arcade-page'),canvas=el('arcade-canvas');
  if(!page||!canvas)return null;
  const modeNames={puzzle:'Puzzle Master',perfect:'Perfect Move',blitz:'Blitz',survival:'Survival',infinity:'Infinity'};
  const modeButtons=page.querySelectorAll('[data-arcade]');
+ const careerEnd=core?30:100;
+ const allowedMode=mode=>!core||mode==='infinity';
+ if(core){page.setAttribute('aria-label','Infinity');for(const button of modeButtons)if(!allowedMode(button.dataset.arcade)){button.hidden=true;button.disabled=true;button.style.setProperty('display','none','important');}const progressButton=el('arcade-progress-open');progressButton.hidden=true;progressButton.disabled=true;progressButton.style.setProperty('display','none','important');}
  function highlightMode(mode){
   for(const button of modeButtons)button.setAttribute('aria-pressed',String(button.dataset.arcade===mode));
  }
  const renderer=new Renderer(canvas);
  let selectedMode=null;
- const descriptions={puzzle:'Find the correct tactical move.',perfect:'Choose the move with the biggest capture.',blitz:'Ten seconds per move. A timeout loses the round.',survival:'Win consecutive rounds as difficulty increases.',infinity:'Advance through endless stages after Career Level 100.'};
+ const descriptions={puzzle:'Find the correct tactical move.',perfect:'Choose the move with the biggest capture.',blitz:'Ten seconds per move. A timeout loses the round.',survival:'Win consecutive rounds as difficulty increases.',infinity:'Advance through endless stages after Career Level '+careerEnd+'.'};
  const picker=el('arcade-picker'), play=el('arcade-play'), progress=el('arcade-progress'), start=el('arcade-start');
  function show(view){picker.hidden=view!=='picker';play.hidden=view!=='play';progress.hidden=view!=='progress';page.dataset.arenaView=view;}
- function select(mode){selectedMode=mode;highlightMode(mode);el('arcade-selection-title').textContent=modeNames[mode];el('arcade-selection-description').textContent=descriptions[mode];start.disabled=false;}
+ function select(mode){if(!allowedMode(mode)||mode==='infinity'&&!unlockedInfinity())return;selectedMode=mode;highlightMode(mode);el('arcade-selection-title').textContent=modeNames[mode];el('arcade-selection-description').textContent=descriptions[mode];start.disabled=false;}
  let session=null,canAdvance=false,key=null,seed=1,last=null,timer=null,active=false,turnStart=0,elapsed=0,days=30;
  const categories=[['stats','Statistics',null],['daily','Daily missions','daily-arena-missions'],['weekly','Weekly missions','weekly-arena-missions'],['season','Season Pass','season-tiers'],['crests','Seasonal crests','season-collection'],['achievements','Achievements','arcade-achievements']];
  let category=0,listPage=0;
@@ -58,11 +61,11 @@ export function mountArcade({documentRef=document,windowRef=window,game,confirmL
  const now=()=>performance.now();
  const currentElapsed=()=>elapsed+(active?Math.max(0,now()-turnStart):0);
  const stopClock=()=>{if(timer!==null)clearInterval(timer);timer=null;if(active)elapsed=currentElapsed();active=false;};
- const unlockedInfinity=()=>Boolean(ProfileStore.read().profile?.stars?.[100]);
+ const unlockedInfinity=()=>{const state=ProfileStore.read();return state.status==='ready'&&infinityUnlocked(state.profile,core);};
  function rewards(data){
   const container=el('arcade-rewards');if(!container)return;
   const today=localDateKey(),infinity=el('arcade-infinity');
-  if(infinity){infinity.disabled=!unlockedInfinity();infinity.title=infinity.disabled?'Win Career Level 100 to unlock':'';}
+  if(infinity){infinity.disabled=!unlockedInfinity();infinity.title=infinity.disabled?'Win Career Level '+careerEnd+' to unlock':'';}
   try{
    const view=engagementView(data.engagement||migrateEngagement(data.history,today),today);
    if(!view)throw Error('Clock rollback');
@@ -75,7 +78,7 @@ export function mountArcade({documentRef=document,windowRef=window,game,confirmL
    el('season-progress').textContent='Season '+(view.season.id+1)+' · '+view.season.xp+' XP · Ends '+view.seasonEnd;
    list('season-tiers',view.tiers.map(t=>(t.earned?'✓ ':'🔒 ')+t.xp+' XP · Free: '+t.free+' | Premium preview: '+t.premium));
    list('season-collection',view.collection.map(id=>{const [season,tier]=id.split(':').map(Number);return 'Season '+(season+1)+' · '+PASS_TIERS[tier-1].free;}));
-   if(infinity)infinity.querySelector('small').textContent=infinity.disabled?'Win Career Level 100 to unlock':'Next stage '+(100+view.infinityNext);
+   if(infinity)infinity.querySelector('small').textContent=infinity.disabled?'Win Career Level '+careerEnd+' to unlock':'Next stage '+(careerEnd+view.infinityNext);
   }catch{el('season-progress').textContent='Rewards unavailable. Previous data preserved.';for(const id of ['daily-arena-missions','weekly-arena-missions','arcade-achievements','season-tiers','season-collection'])el(id).replaceChildren();el('arena-achievement-count').textContent='—';}
  }
  function refresh(){
@@ -121,17 +124,18 @@ export function mountArcade({documentRef=document,windowRef=window,game,confirmL
   tick();
  }
  function begin(mode,round=1){
+  if(!allowedMode(mode))return;
   page.dataset.result='';
   stopAI();stopClock();highlightMode(null);session=null;key=LocalSlots.storageKey(ARCADE_KEY);last=null;elapsed=0;canAdvance=false;canvas.hidden=true;el('arcade-next').hidden=true;
   if(mode==='infinity'){
-   if(!unlockedInfinity()){el('arcade-selection-description').textContent='Win Career level 100 first.';return;}
+   if(!unlockedInfinity()){el('arcade-selection-description').textContent='Win Career level '+careerEnd+' first.';return;}
    try{const read=readArcade(localStorage,key);if(read.status!=='ready')throw Error();const today=localDateKey(),view=engagementView(read.data.engagement||migrateEngagement(read.data.history,today),today);if(!view)throw Error();round=view.infinityNext;}
    catch{el('arcade-selection-description').textContent='Infinity progress unavailable.';return;}
   }
   try{session=createArcade(mode,seed,round);seed=seed%1000000+1;}
   catch{el('arcade-selection-description').textContent='Could not create a practice board. Try again.';return;}
   highlightMode(mode);show('play');canvas.hidden=false;el('arcade-next').hidden=true;
-  el('arcade-title').textContent=(session.puzzle?.title||modeNames[mode])+(mode==='infinity'?' · Stage '+(100+round):'');
+  el('arcade-title').textContent=(session.puzzle?.title||modeNames[mode])+(mode==='infinity'?' · Stage '+(careerEnd+round):'');
   el('arcade-instruction').textContent=session.puzzle?.instruction||(mode==='blitz'?'You have 10 seconds per move. A timeout loses the round.':'Win successive rounds as board size and difficulty increase.');
   el('arcade-feedback').textContent='Your turn';
   el('arcade-clock').textContent='';draw();resume();
@@ -146,7 +150,7 @@ export function mountArcade({documentRef=document,windowRef=window,game,confirmL
   leave();refresh();return true;
  }
  el('arcade-back').onclick=back;
- el('arcade-progress-open').onclick=()=>{leave();category=0;listPage=0;show('progress');refresh();};
+ el('arcade-progress-open').onclick=()=>{if(core)return;leave();category=0;listPage=0;show('progress');refresh();};
  el('arcade-progress-back').onclick=()=>{leave();refresh();};
  el('arcade-next').onclick=()=>{if(!session?.finished)return;begin(session.mode,session.mode==='survival'&&session.outcome==='win'?session.round+1:1);};
  el('arcade-period').onclick=()=>{days=days===30?7:30;refresh();};
@@ -163,5 +167,5 @@ export function mountArcade({documentRef=document,windowRef=window,game,confirmL
   if(session.finished)finish();else resume();
  });
  windowRef.addEventListener('resize',()=>{draw();if(!progress.hidden)renderPages();});
- return {enter(){leave();refresh();},leave,back,activity(){if(game.paused){stopAI();stopClock();}else resume();}};
+ return {enter(){leave();refresh();if(core&&!el('arcade-infinity').disabled)select('infinity');},leave,back,activity(){if(game.paused){stopAI();stopClock();}else resume();}};
 }
