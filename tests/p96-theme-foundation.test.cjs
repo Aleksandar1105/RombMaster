@@ -1,0 +1,35 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const contract=JSON.parse(read('design/theme-p96-asset-contract.json'));
+test('P9.6A: all five skin packs have a complete offline fallback and distinct future slots',()=>{
+ const css=read('src/theme-p96-assets.css');
+ assert.deepEqual(Object.keys(contract.packs),["royal","cyber","ice","wood","white"]);
+ assert.equal(contract.slots.length,13);
+ const candidates=new Set();
+ for(const [id,pack] of Object.entries(contract.packs)){
+  assert.deepEqual(Object.keys(pack.slots),contract.slots);
+  for(const [scene,slot] of Object.entries(pack.slots)){
+   assert.equal(slot.candidate,'/assets/themes/'+id+'/'+scene+'.webp');
+   assert.ok(!candidates.has(slot.candidate));candidates.add(slot.candidate);
+   assert.equal(slot.approved,null);
+   assert.ok(fs.existsSync(path.join(root,'src/public',slot.fallback.slice(1))),slot.fallback);
+   assert.ok(css.includes('--rm-theme-'+scene+'-bg:url(\''+slot.fallback+'\')'));
+  }
+  for(const crest of Object.values(pack.crests))assert.ok(fs.existsSync(path.join(root,'src/public',crest.slice(1))),crest);
+ }
+ assert.equal(candidates.size,65);
+});
+test('P9.6A: one candidate geometry stylesheet; frozen Neon and entitlement gate remain isolated',()=>{
+ const css=read('src/theme-p96-layout.css');
+ const main=read('src/main.js');
+ assert.ok(main.includes("import './theme-p96-assets.css';"));
+ assert.ok(main.includes("import './theme-p96-layout.css';"));
+ for(const id of Object.keys(contract.packs))assert.ok(css.includes('[data-skin="'+id+'"]'));
+ assert.ok(!css.includes('[data-skin="neon"]'));
+ assert.doesNotMatch(css,/url\(|background(?:-image)?:|--skin-|localStorage/);
+ assert.match(read('src/skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
+});

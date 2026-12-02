@@ -1,0 +1,31 @@
+# P9.6 — Neon-derived theme system and screen artwork
+
+Status: foundation candidate, isolated branch. P9.5C.2 remains on the active closed-test branch; no merge until its QA and this candidate's QA are complete.
+
+## Architecture
+- Keep the approved Neon files byte-identical. Home preview already reuses actual Neon layout and read-only state.
+- One candidate geometry sheet for Royal Gold, Cyber, Ice, Wood, White; separate artwork routing. This is a staged migration, not yet the final single source of truth for Neon.
+- Existing P9.5 materials and crests remain as fallbacks; no missing or remote asset referenced. The JSON contract reserves 65 independent file names, but does not claim that new artwork exists. Future approved assets replace the relevant CSS variable and manifest entry together.
+- Preserve original game renderer, actual match sizing, input, wallet, local slots, sound, career and navigation. CORE_READY_SKINS remains Neon only.
+
+## Visual direction
+| Skin | Material language | Lighting / X-O distinction |
+|---|---|---|
+| Royal Gold | Deep obsidian marble, brushed gold, architectural symmetry | Warm metal / cool ivory |
+| Cyber | Dark violet technology, circuit motifs, faceted metal | Magenta / acid green |
+| Ice | Frosted glass, crystal, silver, dark blue depth | Amber / ice blue |
+| Wood | Walnut, carved wood, bronze inlay, subtle grain | Warm copper / cool jade |
+| White | White ceramic, brushed steel, soft neutral stone | Wine / deep blue |
+
+## Asset production order
+Royal Gold pilot first: Home, Quick Play, Career, Gameplay, Victory, Defeat, Draw; validate on the real Home preview and isolated browser scenes, then repeat for the other four skins. Profile, Settings, Daily, Help, Arcade, Vault get distinct slots after core screens pass; reuse existing master art in the meantime. Existing outcome crests stay separate from backgrounds.
+- Portrait source 1440x2560 (9:16) or equivalent; safe crop for 360x780 and 412x915 and landscape fallback. Optimize to WebP, provisional 150–250 KB target per background. No baked text, logos, buttons, UI, dots, board, numbers, or score.
+- Gameplay: quiet center for canvas and low visual noise behind HUD/actions. Home: central emblem clearance and lower controls safe area. Career/Quick: calm readable center. Results: keep crest separate; victory upward light, defeat restrained, draw balanced.
+- Secondary screens: quiet functional treatment; no unnecessary effects. White must remain readable without darkening the entire theme.
+- Visual acceptance requires screenshots and actual Android interaction tests after owner approval; CSS fixtures do not prove a playable theme. Do not unlock, equip or sell until readiness passes. No paid generation without specific approval.
+
+## QA and integration gates
+1. Finish existing P9.5C.2 build on its original source.
+2. Run candidate browser matrix and regression suite on this branch. Compare before/after Neon Home and active gameplay on both portrait sizes; inspect all captured scenes, especially header, results and controls.
+3. Approve Royal visual pack before mass production. Then verify each complete skin, including real renderer colors, audio, animation, navigation, saved game and wallet isolation on device.
+4. Only after parity and review, migrate remaining Neon geometry to the common layout and remove duplicate rules; merge in controlled increments.

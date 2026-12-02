@@ -1,0 +1,107 @@
+/* P9.6A: screen-local asset routing. Unapproved assets use existing packaged fallback.
+   Keep artwork separate from layout, buttons, text and the board renderer. */
+:root[data-edition="core"][data-skin="royal"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="royal"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="royal"] {
+  --rm-theme-home-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-quick-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-career-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-gameplay-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-victory-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-defeat-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-draw-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-profile-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-settings-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-daily-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-help-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-arcade-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-vault-bg:url('/assets/premium/master/royal-master-arena.webp');
+}
+
+:root[data-edition="core"][data-skin="cyber"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="cyber"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="cyber"] {
+  --rm-theme-home-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-quick-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-career-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-gameplay-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-victory-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-defeat-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-draw-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-profile-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-settings-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-daily-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-help-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-arcade-bg:url('/assets/premium/master/cyber-master-arena.webp');
+  --rm-theme-vault-bg:url('/assets/premium/master/cyber-master-arena.webp');
+}
+
+:root[data-edition="core"][data-skin="ice"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="ice"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="ice"] {
+  --rm-theme-home-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-quick-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-career-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-gameplay-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-victory-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-defeat-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-draw-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-profile-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-settings-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-daily-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-help-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-arcade-bg:url('/assets/premium/master/ice-master-arena.webp');
+  --rm-theme-vault-bg:url('/assets/premium/master/ice-master-arena.webp');
+}
+
+:root[data-edition="core"][data-skin="wood"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="wood"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="wood"] {
+  --rm-theme-home-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-quick-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-career-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-gameplay-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-victory-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-defeat-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-draw-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-profile-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-settings-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-daily-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-help-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-arcade-bg:url('/assets/premium/master/wood-master-arena.webp');
+  --rm-theme-vault-bg:url('/assets/premium/master/wood-master-arena.webp');
+}
+
+:root[data-edition="core"][data-skin="white"],
+:root[data-edition="core"] #skin-stage[data-preview-skin="white"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="white"] {
+  --rm-theme-home-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-quick-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-career-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-gameplay-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-victory-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-defeat-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-draw-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-profile-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-settings-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-daily-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-help-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-arcade-bg:url('/assets/premium/master/white-master-arena.webp');
+  --rm-theme-vault-bg:url('/assets/premium/master/white-master-arena.webp');
+}
+
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#home-hub:not([hidden])) {--p95-arena:var(--rm-theme-home-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#menu-page:not([hidden]) #quick-settings:not([hidden])) {--p95-arena:var(--rm-theme-quick-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#menu-page:not([hidden]) #career-page:not([hidden])) {--p95-arena:var(--rm-theme-career-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game {--p95-arena:var(--rm-theme-gameplay-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="victory"] {--p95-arena:var(--rm-theme-victory-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="defeat"] {--p95-arena:var(--rm-theme-defeat-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="draw"] {--p95-arena:var(--rm-theme-draw-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#menu-page:not([hidden]) #player-settings:not([hidden])) {--p95-arena:var(--rm-theme-profile-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#menu-page:not([hidden]) #comfort-settings:not([hidden])) {--p95-arena:var(--rm-theme-settings-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #daily-modal:not([hidden]) {--p95-arena:var(--rm-theme-daily-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #help-modal.flex {--p95-arena:var(--rm-theme-help-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#menu-page:not([hidden]) #arcade-page:not([hidden])) {--p95-arena:var(--rm-theme-arcade-bg);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu:has(#menu-page:not([hidden]) #skin-page:not([hidden])) {--p95-arena:var(--rm-theme-vault-bg);}
+:root[data-edition="core"] #skin-stage:is([data-preview-skin="royal"],[data-preview-skin="cyber"],[data-preview-skin="ice"],[data-preview-skin="wood"],[data-preview-skin="white"]) {--p95-arena:var(--rm-theme-gameplay-bg);}
+:root[data-edition="core"] #home-hub:is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) {--vault-preview-arena:var(--rm-theme-home-bg)!important;}

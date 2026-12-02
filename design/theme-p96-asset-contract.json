@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "status": "foundation-candidate",
+  "reference": "Neon frozen",
+  "slots": [
+    "home",
+    "quick",
+    "career",
+    "gameplay",
+    "victory",
+    "defeat",
+    "draw",
+    "profile",
+    "settings",
+    "daily",
+    "help",
+    "arcade",
+    "vault"
+  ],
+  "packs": {
+    "royal": {
+      "slots": {
+        "home": {
+          "candidate": "/assets/themes/royal/home.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "quick": {
+          "candidate": "/assets/themes/royal/quick.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "career": {
+          "candidate": "/assets/themes/royal/career.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "gameplay": {
+          "candidate": "/assets/themes/royal/gameplay.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "victory": {
+          "candidate": "/assets/themes/royal/victory.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "defeat": {
+          "candidate": "/assets/themes/royal/defeat.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "draw": {
+          "candidate": "/assets/themes/royal/draw.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "profile": {
+          "candidate": "/assets/themes/royal/profile.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "settings": {
+          "candidate": "/assets/themes/royal/settings.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "daily": {
+          "candidate": "/assets/themes/royal/daily.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "help": {
+          "candidate": "/assets/themes/royal/help.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "arcade": {
+          "candidate": "/assets/themes/royal/arcade.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        },
+        "vault": {
+          "candidate": "/assets/themes/royal/vault.webp",
+          "fallback": "/assets/premium/master/royal-master-arena.webp",
+          "approved": null
+        }
+      },
+      "crests": {
+        "victory": "/assets/premium/vault-p68/victory-royal.webp",
+        "defeat": "/assets/premium/outcomes-p95/royal-defeat.svg",
+        "draw": "/assets/premium/outcomes-p95/royal-draw.svg"
+      }
+    },
+    "cyber": {
+      "slots": {
+        "home": {
+          "candidate": "/assets/themes/cyber/home.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "quick": {
+          "candidate": "/assets/themes/cyber/quick.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "career": {
+          "candidate": "/assets/themes/cyber/career.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "gameplay": {
+          "candidate": "/assets/themes/cyber/gameplay.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "victory": {
+          "candidate": "/assets/themes/cyber/victory.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "defeat": {
+          "candidate": "/assets/themes/cyber/defeat.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "draw": {
+          "candidate": "/assets/themes/cyber/draw.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "profile": {
+          "candidate": "/assets/themes/cyber/profile.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "settings": {
+          "candidate": "/assets/themes/cyber/settings.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "daily": {
+          "candidate": "/assets/themes/cyber/daily.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "help": {
+          "candidate": "/assets/themes/cyber/help.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "arcade": {
+          "candidate": "/assets/themes/cyber/arcade.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        },
+        "vault": {
+          "candidate": "/assets/themes/cyber/vault.webp",
+          "fallback": "/assets/premium/master/cyber-master-arena.webp",
+          "approved": null
+        }
+      },
+      "crests": {
+        "victory": "/assets/premium/vault-p68/victory-cyber.webp",
+        "defeat": "/assets/premium/outcomes-p95/cyber-defeat.svg",
+        "draw": "/assets/premium/outcomes-p95/cyber-draw.svg"
+      }
+    },
+    "ice": {
+      "slots": {
+        "home": {
+          "candidate": "/assets/themes/ice/home.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "quick": {
+          "candidate": "/assets/themes/ice/quick.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "career": {
+          "candidate": "/assets/themes/ice/career.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "gameplay": {
+          "candidate": "/assets/themes/ice/gameplay.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "victory": {
+          "candidate": "/assets/themes/ice/victory.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "defeat": {
+          "candidate": "/assets/themes/ice/defeat.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "draw": {
+          "candidate": "/assets/themes/ice/draw.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "profile": {
+          "candidate": "/assets/themes/ice/profile.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "settings": {
+          "candidate": "/assets/themes/ice/settings.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "daily": {
+          "candidate": "/assets/themes/ice/daily.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "help": {
+          "candidate": "/assets/themes/ice/help.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "arcade": {
+          "candidate": "/assets/themes/ice/arcade.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        },
+        "vault": {
+          "candidate": "/assets/themes/ice/vault.webp",
+          "fallback": "/assets/premium/master/ice-master-arena.webp",
+          "approved": null
+        }
+      },
+      "crests": {
+        "victory": "/assets/premium/vault-p68/victory-ice.webp",
+        "defeat": "/assets/premium/outcomes-p95/ice-defeat.svg",
+        "draw": "/assets/premium/outcomes-p95/ice-draw.svg"
+      }
+    },
+    "wood": {
+      "slots": {
+        "home": {
+          "candidate": "/assets/themes/wood/home.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "quick": {
+          "candidate": "/assets/themes/wood/quick.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "career": {
+          "candidate": "/assets/themes/wood/career.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "gameplay": {
+          "candidate": "/assets/themes/wood/gameplay.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "victory": {
+          "candidate": "/assets/themes/wood/victory.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "defeat": {
+          "candidate": "/assets/themes/wood/defeat.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "draw": {
+          "candidate": "/assets/themes/wood/draw.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "profile": {
+          "candidate": "/assets/themes/wood/profile.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "settings": {
+          "candidate": "/assets/themes/wood/settings.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "daily": {
+          "candidate": "/assets/themes/wood/daily.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "help": {
+          "candidate": "/assets/themes/wood/help.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "arcade": {
+          "candidate": "/assets/themes/wood/arcade.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        },
+        "vault": {
+          "candidate": "/assets/themes/wood/vault.webp",
+          "fallback": "/assets/premium/master/wood-master-arena.webp",
+          "approved": null
+        }
+      },
+      "crests": {
+        "victory": "/assets/premium/vault-p68/victory-wood.webp",
+        "defeat": "/assets/premium/outcomes-p95/wood-defeat.svg",
+        "draw": "/assets/premium/outcomes-p95/wood-draw.svg"
+      }
+    },
+    "white": {
+      "slots": {
+        "home": {
+          "candidate": "/assets/themes/white/home.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "quick": {
+          "candidate": "/assets/themes/white/quick.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "career": {
+          "candidate": "/assets/themes/white/career.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "gameplay": {
+          "candidate": "/assets/themes/white/gameplay.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "victory": {
+          "candidate": "/assets/themes/white/victory.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "defeat": {
+          "candidate": "/assets/themes/white/defeat.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "draw": {
+          "candidate": "/assets/themes/white/draw.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "profile": {
+          "candidate": "/assets/themes/white/profile.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "settings": {
+          "candidate": "/assets/themes/white/settings.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "daily": {
+          "candidate": "/assets/themes/white/daily.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "help": {
+          "candidate": "/assets/themes/white/help.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "arcade": {
+          "candidate": "/assets/themes/white/arcade.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        },
+        "vault": {
+          "candidate": "/assets/themes/white/vault.webp",
+          "fallback": "/assets/premium/master/white-master-arena.webp",
+          "approved": null
+        }
+      },
+      "crests": {
+        "victory": "/assets/premium/vault-p68/victory-white.webp",
+        "defeat": "/assets/premium/outcomes-p95/white-defeat.svg",
+        "draw": "/assets/premium/outcomes-p95/white-draw.svg"
+      }
+    }
+  }
+}
