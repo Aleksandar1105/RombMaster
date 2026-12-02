@@ -482,9 +482,10 @@ if(avatarGrid&&avatarSelect){
 }
 function characterStatus(c,entitlement,wallet){
     if(entitlement==='owned')return 'Owned';
-    if(entitlement==='locked')return coreEdition && c.level>campaignLimit?'Future Career · Level '+c.level:'Win level '+c.level;
+    if(entitlement==='locked')return 'Win level '+(coreEdition?(c.coreLevel||c.level):c.level);
     if(entitlement==='coins')return c.price+' Coins';
-    if(c.currency==='gems')return coreEdition?'Gem preview':c.price+' Gems · Preview';
+    if(entitlement==='gems')return c.price+' Gems';
+    if(c.currency==='gems')return c.price+' Gems · Preview';
     return 'Coming soon';
 }
 // Presentation only: derive progress from validated Career stars, never from wallet or unlocked level.
@@ -596,28 +597,28 @@ function renderRoute(profile, selected) {
 const skinState = () => {
     const state = ProfileStore.read();
     const daily=DailyProgress.read(localDateKey()).progress, walletKey=LocalSlots.storageKey(WALLET_KEY);
-    const wallet=syncWallet(localStorage,walletKey,state.profile,daily);
+    const wallet=syncWallet(localStorage,walletKey,state.profile,daily,coreEdition);
     return { profile: state.profile?{...state.profile,skinWallet:wallet.wallet}:null, originalProfile:state.profile,daily,wallet,walletKey,key:LocalSlots.storageKey(SKIN_KEY) };
 };
 // Profile equip and Career reset use the same per-slot wallet as the store.
 configureCharacterEconomy({
     entitlement(id,profile){
         const daily=DailyProgress.read(localDateKey()).progress;
-        const result=syncWallet(localStorage,LocalSlots.storageKey(WALLET_KEY),profile,daily);
-        return characterEntitlement(id,profile,result.wallet);
+        const result=syncWallet(localStorage,LocalSlots.storageKey(WALLET_KEY),profile,daily,coreEdition);
+        return characterEntitlement(id,profile,result.wallet,coreEdition);
     },
     preserve(profile){
         const daily=DailyProgress.read(localDateKey()).progress;
-        return syncWallet(localStorage,LocalSlots.storageKey(WALLET_KEY),profile,daily).status;
+        return syncWallet(localStorage,LocalSlots.storageKey(WALLET_KEY),profile,daily,coreEdition).status;
     }
 });
 // Presentation observes the persisted wallet; it never awards a second time.
 Game.rewardWalletSnapshot=()=>{
     const s=skinState();
     if(s.wallet.status!=='ready'||!s.walletKey||!s.wallet.wallet)return null;
-    return {key:s.walletKey,balance:walletBalance(s.wallet.wallet),owned:[...s.wallet.wallet.owned],
-        characters:CHARACTERS.filter(c=>characterEntitlement(c.id,s.originalProfile,s.wallet.wallet)==='owned').map(c=>c.id),
-        nextReward:CHARACTERS.filter(c=>c.category==='career'&&characterEntitlement(c.id,s.originalProfile,s.wallet.wallet)!=='owned').sort((a,b)=>a.level-b.level)[0]||null};
+    return {key:s.walletKey,balance:walletBalance(s.wallet.wallet),gems:gemBalance(s.wallet.wallet),owned:[...s.wallet.wallet.owned],
+        characters:CHARACTERS.filter(c=>characterEntitlement(c.id,s.originalProfile,s.wallet.wallet,coreEdition)==='owned').map(c=>c.id),
+        nextReward:CHARACTERS.filter(c=>c.category==='career'&&characterEntitlement(c.id,s.originalProfile,s.wallet.wallet,coreEdition)!=='owned').sort((a,b)=>a.level-b.level)[0]||null};
 };
 Game.rewardSkinName=id=>getSkin(id).name;
 // Read-only result presentation. The final move remains the only reward writer.
@@ -673,6 +674,7 @@ function renderPremiumResult(){
     }
     if (coreEdition) {
         if (Number.isSafeInteger(wallet?.coins) && wallet.coins > 0) metric('Coins earned',wallet.coins);
+        if (Number.isSafeInteger(wallet?.gems) && wallet.gems > 0) metric('Gems earned',wallet.gems);
         if (Number.isSafeInteger(outcome.earnedXP) && outcome.earnedXP > 0) metric('XP earned',outcome.earnedXP);
         if (metrics.children.length) summary.append(metrics);
         else summary.hidden=true;
@@ -1346,25 +1348,26 @@ const refreshCareer = () => {
     el('reset-career-btn').disabled = false;
     profileName.value = p.name;
     const walletState=skinState().wallet, characterWallet=walletState.wallet;
-    if(el('character-coins'))el('character-coins').textContent=walletState.status==='ready'?walletBalance(characterWallet)+' Coins':'Wallet unavailable';
+    if(el('character-coins'))el('character-coins').textContent=walletState.status==='ready'?walletBalance(characterWallet)+' Coins'+(coreEdition?' · '+gemBalance(characterWallet)+' Gems':''):'Wallet unavailable';
     for(const option of avatarSelect.options){
-        option.disabled=characterEntitlement(option.value,p,characterWallet)!=='owned';
+        option.disabled=characterEntitlement(option.value,p,characterWallet,coreEdition)!=='owned';
     }
     avatarSelect.value = p.avatar;
     if(el('profile-avatar-name'))el('profile-avatar-name').textContent=getCharacter(p.avatar)?.label||'Spark';
     if (p.avatar === 'neon-fox') avatarPreview.classList.add('neon-fox');
     else avatarPreview.classList.remove('neon-fox');
     avatarPreview.dataset.avatar = p.avatar;
-    if(coreEdition){el('rm-equipped-status').hidden=false;el('rm-equipped-status').textContent=characterEntitlement(p.avatar,p,characterWallet)==='owned'?'Equipped':'Unavailable';}
+    if(coreEdition){el('rm-equipped-status').hidden=false;el('rm-equipped-status').textContent=characterEntitlement(p.avatar,p,characterWallet,coreEdition)==='owned'?'Equipped':'Unavailable';}
     avatarPreview.textContent = PLAYER_AVATARS.find(item => item.id === p.avatar)?.icon || '✨';
     for (const choice of document.querySelectorAll('[data-profile-avatar]')) {
         const id = choice.dataset.profileAvatar;
         const c=getCharacter(id);
         if(!c)continue;
-        const entitlement=characterEntitlement(id,p,characterWallet);
-        choice.disabled=entitlement!=='owned'&&(entitlement!=='coins'||walletState.status!=='ready');
+        const entitlement=characterEntitlement(id,p,characterWallet,coreEdition);
+        const purchasable=entitlement==='coins'||entitlement==='gems';
+        choice.disabled=entitlement!=='owned'&&(!purchasable||walletState.status!=='ready');
         choice.dataset.entitlement=entitlement;
-        choice.dataset.affordable=String(entitlement==='coins'&&walletState.status==='ready'&&walletBalance(characterWallet)>=c.price);
+        choice.dataset.affordable=String(purchasable&&walletState.status==='ready'&&(entitlement==='gems'?gemBalance(characterWallet):walletBalance(characterWallet))>=c.price);
         choice.setAttribute('aria-pressed', String(id === p.avatar&&entitlement==='owned'));
         const lock=choice.querySelector('[data-avatar-lock]');
         if(lock){lock.textContent=id===p.avatar&&entitlement==='owned'?'Equipped':characterStatus(c,entitlement,characterWallet);lock.hidden=false;}
@@ -1709,26 +1712,27 @@ document.querySelectorAll('[data-profile-avatar]').forEach(choice => {
         clearProfileToast();
         const id=choice.dataset.profileAvatar,c=getCharacter(id);
         if(!c)return;
-        const current=skinState(), entitlement=characterEntitlement(id,current.originalProfile,current.wallet.wallet);
+        const current=skinState(), entitlement=characterEntitlement(id,current.originalProfile,current.wallet.wallet,coreEdition);
         if(!current.originalProfile)return;
         if(entitlement==='owned'){
             avatarSelect.value=id;
             avatarSelect.onchange();
             return;
         }
-        if(entitlement!=='coins')return;
+        if(entitlement!=='coins'&&entitlement!=='gems')return;
+        const currency=entitlement==='gems'?'Gems':'Coins';
         if(current.wallet.status!=='ready'){profileFeedback.textContent='Wallet unavailable. No purchase made.';return;}
-        if(walletBalance(current.wallet.wallet)<c.price){
-            profileFeedback.textContent='Need '+c.price+' Coins to unlock '+c.label+'.';return;
+        if((entitlement==='gems'?gemBalance(current.wallet.wallet):walletBalance(current.wallet.wallet))<c.price){
+            profileFeedback.textContent='Need '+c.price+' '+currency+' to unlock '+c.label+'.';return;
         }
         const owner=LocalSlots.read().index?.activeId;
         if(!owner)return;
         confirmDialog.open({
-            heading:'Unlock '+c.label+'?',detail:'Spend '+c.price+' earned Coins on this cosmetic character?',
+            heading:'Unlock '+c.label+'?',detail:'Spend '+c.price+' earned '+currency+' on this cosmetic character?',
             confirmLabel:'Buy character',cancelLabel:'Cancel',focusReturn:choice,
             onConfirm:()=>{
                 if(LocalSlots.read().index?.activeId!==owner)return;
-                const fresh=skinState(),result=buyWalletCharacter(localStorage,fresh.walletKey,id,fresh.originalProfile,fresh.daily);
+                const fresh=skinState(),result=buyWalletCharacter(localStorage,fresh.walletKey,id,fresh.originalProfile,fresh.daily,coreEdition);
                 refreshCareer();
                 if(['ready','owned'].includes(result.status))profileSuccess(profileFeedback,'Unlocked '+c.label+'! Select again to equip.');
                 else profileFeedback.textContent='Purchase unavailable: '+result.status;
@@ -2318,13 +2322,22 @@ dailyCanvas.addEventListener('pointerdown', event => {
         dailyFeedback.textContent = dailyPuzzle.success;
     }
     if (!practiceRound) {
+        const before = coreEdition&&dailyIndex===2 ? Game.rewardWalletSnapshot() : null;
         const progress = DailyProgress.recordSolved(dailyDate, dailyIndex);
         if (progress.status !== 'ready') {
             showDaily();
             dailyFeedback.textContent = dailyStatusMessage(progress.status);
             return;
         }
-        if (dailyIndex === 2) dailyFeedback.textContent += ' +30 Brain Points for today!';
+        if (dailyIndex === 2) {
+            dailyFeedback.textContent += ' +30 Brain Points for today!';
+            if(coreEdition){const after=Game.rewardWalletSnapshot();
+                if(before&&after&&before.key===after.key){const coins=after.balance-before.balance,gems=after.gems-before.gems;
+                    if(coins>0)dailyFeedback.textContent+=' +'+coins+' Coins';
+                    if(gems>0)dailyFeedback.textContent+=' +'+gems+' Gems';
+                }
+            }
+        }
     }
     dailySolved = true;
     if(dailyModal.dataset)dailyModal.dataset.result='victory';

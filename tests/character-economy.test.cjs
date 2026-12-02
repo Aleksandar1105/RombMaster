@@ -162,3 +162,82 @@ test('invalid Gems values fail closed and failed migration leaves legacy bytes i
  assert.equal(s.syncWallet(storage,'guest',empty,daily).status,'unavailable');
  assert.equal(storage.getItem('guest'),raw);
 });
+
+// P9.2 Core economy uses the same durable per-slot high-water marks as Coins.
+test('Core reward migration baselines historical milestones, then grants only new boss and Daily progress',async()=>{
+ const {s,storage}=await load();
+ const profile={...empty,stars:{5:1,10:2}}, d={completedTotal:3};
+ const initial=s.syncWallet(storage,'guest',profile,d,true);
+ assert.equal(initial.status,'ready');assert.equal(s.gemBalance(initial.wallet),0);
+ assert.equal(s.walletBalance(initial.wallet),480);
+ assert.ok(initial.wallet.owned.includes('white'));
+ const next={...profile,stars:{...profile.stars,15:1}};
+ const reward=s.syncWallet(storage,'guest',next,{completedTotal:4},true);
+ assert.equal(reward.status,'ready');assert.equal(s.gemBalance(reward.wallet),25);
+ assert.equal(s.walletBalance(reward.wallet),660);
+ assert.equal(s.gemBalance(s.syncWallet(storage,'guest',next,{completedTotal:4},true).wallet),25);
+ assert.equal(s.gemBalance(s.syncWallet(storage,'guest',empty,daily,true).wallet),25);
+ const improved={...next,stars:{...next.stars,15:3}};
+ assert.equal(s.gemBalance(s.syncWallet(storage,'guest',improved,{completedTotal:4},true).wallet),25);
+});
+test('Core six boss character rewards and three skins are reachable within 30 levels',async()=>{
+ const {s,storage}=await load();
+ const cs=s.CHARACTERS.filter(c=>c.coreLevel);
+ assert.deepEqual(Array.from(cs,c=>c.coreLevel),[5,10,15,20,25,30]);
+ const w=s.syncWallet(storage,'guest',empty,daily,true).wallet;
+ for(const c of cs){
+  assert.equal(s.characterEntitlement(c.id,empty,w,true),'locked');
+  assert.equal(s.characterEntitlement(c.id,{stars:{[c.coreLevel]:1}},w,true),'owned');
+  assert.equal(s.characterEntitlement(c.id,{stars:{[c.level]:1}},w,true),'owned');
+ }
+ const profile={stars:{5:1,10:1,15:1,20:1,25:1,30:1}};
+ const result=s.syncWallet(storage,'guest',profile,daily,true);
+ assert.equal(s.gemBalance(result.wallet),90);
+ for(const id of ['royal','wood','white'])assert.ok(result.wallet.owned.includes(id));
+ assert.equal(s.skinUnlockLabel('wood',true),'Win Career level 20');
+ assert.equal(s.skinUnlockLabel('white',true),'Win Career level 10');
+});
+test('Core Gems purchase preserves Coins, persists ownership and rejects duplicate or insufficient purchase',async()=>{
+ const {s,storage}=await load();
+ s.syncWallet(storage,'guest',empty,daily,true);
+ const d={completedTotal:10};
+ const funded=s.syncWallet(storage,'guest',empty,d,true);
+ assert.equal(s.gemBalance(funded.wallet),100);
+ const purchase=s.buyWalletCharacter(storage,'guest','moon-weaver',empty,d,true);
+ assert.equal(purchase.status,'ready');assert.equal(s.gemBalance(purchase.wallet),0);
+ assert.equal(s.walletBalance(purchase.wallet),1000);
+ assert.equal(s.characterEntitlement('moon-weaver',empty,purchase.wallet,true),'owned');
+ const raw=storage.getItem('guest');
+ assert.equal(s.buyWalletCharacter(storage,'guest','moon-weaver',empty,d,true).status,'owned');
+ assert.equal(s.buyWalletCharacter(storage,'guest','coral-corsair',empty,d,true).status,'insufficient');
+ assert.equal(s.buyWalletCharacter(storage,'guest','solar-sovereign',empty,d,true).status,'not-for-sale');
+ assert.equal(storage.getItem('guest'),raw);
+});
+test('Core wallet recovers a missed grant after failed write without double credit',async()=>{
+ const {s,storage}=await load();
+ s.syncWallet(storage,'guest',empty,daily,true);const raw=storage.getItem('guest');
+ storage.fail=true;
+ const p={stars:{5:1}},d={completedTotal:1};
+ assert.equal(s.syncWallet(storage,'guest',p,d,true).status,'unavailable');
+ assert.equal(storage.getItem('guest'),raw);
+ storage.fail=false;
+ assert.equal(s.gemBalance(s.syncWallet(storage,'guest',p,d,true).wallet),25);
+ assert.equal(s.gemBalance(s.syncWallet(storage,'guest',p,d,true).wallet),25);
+});
+test('Core reward and purchase isolation survives switching player and Career reset',async()=>{
+ const {s,p,storage}=await load();
+ const key=p.LocalSlots.storageKey(s.WALLET_KEY),d={completedTotal:10};
+ s.syncWallet(storage,key,empty,daily,true);
+ s.syncWallet(storage,key,empty,d,true);
+ const b=s.buyWalletCharacter(storage,key,'moon-weaver',empty,d,true);
+ assert.equal(b.status,'ready');
+ p.configureCharacterEconomy({entitlement(id,profile){return s.characterEntitlement(id,profile,s.syncWallet(storage,p.LocalSlots.storageKey(s.WALLET_KEY),profile,d,true).wallet,true);},preserve(profile){return s.syncWallet(storage,p.LocalSlots.storageKey(s.WALLET_KEY),profile,d,true).status;}});
+ assert.equal(p.ProfileStore.createCareerPlayer('Tester','spark').status,'ready');
+ assert.equal(p.ProfileStore.saveAvatar('moon-weaver').status,'ready');
+ assert.equal(p.ProfileStore.resetCareer().status,'ready');
+ assert.equal(p.ProfileStore.read().profile.avatar,'moon-weaver');
+ assert.equal(p.LocalSlots.createPlayer('Second','fox').status,'ready');
+ assert.equal(p.ProfileStore.saveAvatar('moon-weaver').status,'locked');
+ assert.equal(p.LocalSlots.switchTo('guest').status,'ready');
+ assert.equal(s.gemBalance(s.syncWallet(storage,key,empty,d,true).wallet),0);
+});
