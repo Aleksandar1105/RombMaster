@@ -96,8 +96,11 @@ test('P4.17: actual Core reward summary shows positive match rewards only, no ex
  const summary=node(),overview=node();
  const outcome={status:'ready',victory:true,earnedXP:200,walletReward:{coins:120},profile:{xp:600},newAchievements:[{title:'First Victory'}]};
  const Game={settings:{careerLevel:1},careerOutcome:outcome};
- const context={Game,coreEdition:true,resultAnimation:0,document:{querySelector:()=>overview,createElement:node},el:()=>summary};
- const render=vm.runInNewContext(source.slice(start,end)+'\nrenderPremiumResult',context);
+ const infinityStart=source.indexOf('function isInfinityResult(){'),infinityEnd=source.indexOf('function openCoreInfinity(){',infinityStart);
+ assert.ok(infinityStart>=0&&infinityEnd>infinityStart);
+ const context={Game,coreEdition:true,campaignLimit:30,resultAnimation:0,document:{querySelector:()=>overview,createElement:node},el:()=>summary};
+ // Run the real production entitlement helper, not a stub that bypasses it.
+ const render=vm.runInNewContext(source.slice(infinityStart,infinityEnd)+'\n'+source.slice(start,end)+'\nrenderPremiumResult',context);
  const original=JSON.stringify(outcome);render();
  assert.equal(summary.hidden,false);assert.equal(summary.children.length,1);
  assert.deepEqual(summary.children[0].children.map(card=>card.children.map(n=>n.textContent)),[['Coins earned','+120'],['XP earned','+200']]);
@@ -108,6 +111,15 @@ test('P4.17: actual Core reward summary shows positive match rewards only, no ex
  assert.equal(summary.hidden,true);assert.equal(summary.children.length,0);
  Game.careerOutcome={...outcome,earnedXP:50,walletReward:{coins:0}};render();
  assert.equal(summary.children[0].children.length,1);assert.equal(summary.children[0].children[0].children[1].textContent,'+50');
+ Game.settings.careerLevel=30;
+ Game.careerOutcome={...outcome,profile:{xp:600,stars:{30:1}},walletReward:{coins:80,gems:15},earnedXP:100};
+ const finalBefore=JSON.stringify(Game.careerOutcome);render();
+ assert.equal(summary.hidden,false);assert.equal(summary.children.length,2);
+ assert.deepEqual(summary.children[0].children.map(card=>card.children.map(n=>n.textContent)),[['Coins earned','+80'],['Gems earned','+15'],['XP earned','+100']]);
+ assert.equal(summary.children[1].textContent,'Career complete · Infinity unlocked');
+ assert.equal(JSON.stringify(Game.careerOutcome),finalBefore);
+ Game.careerOutcome={...Game.careerOutcome,victory:false};render();assert.equal(summary.hidden,true);
+ Game.careerOutcome={...outcome,profile:{stars:{29:3}},earnedXP:0,walletReward:{coins:0}};render();assert.equal(summary.hidden,true);
 });
 
 test('P4.18/P8.4a: seven screen-exit Back controls keep 70 by 44 and tutorial step actions are equal',()=>{

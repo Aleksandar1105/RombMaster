@@ -853,10 +853,19 @@ test('P5.3 Core Characters preserves all 25 catalog entries and real equip, filt
  assert.equal(card('spark').getAttribute('aria-pressed'),'true');
  assert.equal(status('spark'),'Equipped');
  assert.equal(status('neon-fox'),'Win level 5');
- assert.equal(status('crimson-sentinel'),'Future Career · Level 40');
- assert.equal(status('moon-weaver'),'Gem preview');
- assert.equal(card('crimson-sentinel').disabled,true);
- assert.equal(card('moon-weaver').disabled,true);
+ // P9.2: Core has six reachable boss rewards; Gems are spendable, not preview-only.
+ for(const [id,level] of [['azure-squire',5],['jade-huntress',10],['crimson-sentinel',15],['frost-oracle',20],['onyx-warden',25],['crown-ascendant',30]]){
+  assert.equal(status(id),'Win level '+level);assert.equal(card(id).disabled,true);
+ }
+ for(const [id,price] of [['moon-weaver',100],['coral-corsair',200],['prism-golem',300]]){
+  assert.equal(status(id),price+' Gems');assert.equal(card(id).dataset.entitlement,'gems');
+  assert.equal(card(id).disabled,false);assert.equal(card(id).dataset.affordable,'false');
+ }
+ const walletBefore=h.storage.get('rombmaster_wallet_v1');
+ assert.ok(walletBefore);assert.equal(JSON.parse(walletBefore).gems,0);
+ card('moon-weaver').click();
+ assert.equal(h.storage.get('rombmaster_wallet_v1'),walletBefore);
+ assert.equal(card('moon-weaver').dataset.entitlement,'gems');
  card('dragon').click();
  assert.equal(card('dragon').getAttribute('aria-pressed'),'true');
  assert.equal(status('dragon'),'Equipped');
