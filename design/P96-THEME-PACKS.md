@@ -29,3 +29,7 @@ Royal Gold pilot first: Home, Quick Play, Career, Gameplay, Victory, Defeat, Dra
 2. Run candidate browser matrix and regression suite on this branch. Compare before/after Neon Home and active gameplay on both portrait sizes; inspect all captured scenes, especially header, results and controls.
 3. Approve Royal visual pack before mass production. Then verify each complete skin, including real renderer colors, audio, animation, navigation, saved game and wallet isolation on device.
 4. Only after parity and review, migrate remaining Neon geometry to the common layout and remove duplicate rules; merge in controlled increments.
+
+## P9.6B — Royal pilot intake and routing verification
+
+Seven art briefs in design/P96-ROYAL-PILOT.md. Dry-run-first local Pillow importer validates seven distinct portrait sources and stages bounded WebP candidates; manifest preserves approval as null. Existing browser matrix now checks actual painted assets and independently probes each per-screen token, restoring paint before capture. Packaged verification checks hashes and bytes. No new artwork has been generated; no visual QA is claimed.

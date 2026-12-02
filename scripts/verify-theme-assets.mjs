@@ -107,6 +107,26 @@ if(vaultReady){
   console.log('VAULT_P68_ASSETS: PASS (20/20, '+total+' bytes)');
  }catch(error){problems.push('Vault P6.8: '+error.message);}
 }else console.log('VAULT_P68_ASSETS: PENDING (master fallback)');
+// P9.6: staged artwork is verified separately from the legacy pack.
+try{
+ const contract=JSON.parse(readFileSync(join(root,'design/theme-p96-asset-contract.json'),'utf8'));
+ const css=readFileSync(join(root,'src/theme-p96-assets.css'),'utf8');
+ let count=0,total=0;
+ for(const [id,pack] of Object.entries(contract.packs)){
+  for(const [scene,slot] of Object.entries(pack.slots)){
+   if(slot.approved!==null)throw Error(id+'/'+scene+': production approval is not part of this stage');
+   if(slot.preview===null)continue;
+   if(slot.preview!==slot.candidate||slot.candidate!=='/assets/themes/'+id+'/'+scene+'.webp')throw Error(id+'/'+scene+': unexpected asset path');
+   const relative=slot.preview.slice(1),data=readFileSync(join(root,'src/public',relative));
+   if(data.length!==slot.bytes||data.length>250*KiB||hash(data)!==slot.sha256||data.length<20||data.subarray(0,4).toString()!=='RIFF'||data.subarray(8,12).toString()!=='WEBP'||data.readUInt32LE(4)+8!==data.length)throw Error(relative+': invalid staged artwork');
+   if(!css.includes("--rm-theme-"+scene+"-bg:url('"+slot.preview+"')"))throw Error(relative+': not routed');
+   for(const [label,target] of targets)if(hash(readFileSync(join(target,relative)))!==slot.sha256)throw Error(label+': '+relative+' mismatch');
+   count++;total+=data.length;
+  }
+ }
+ if(total>16*MiB)throw Error('P9.6 preview pack exceeds total budget');
+ console.log('P96_THEME_PREVIEW_ASSETS: '+(count?'PASS':'PENDING')+' ('+count+'/65 staged, '+total+' bytes)');
+}catch(error){problems.push('P9.6 theme pack: '+error.message);}
 for(const [group,total] of Object.entries(bytes))if(total>limits[group][1])problems.push(group+' exceeds '+limits[group][1]+' byte budget: '+total);
 const masterBytes=Object.entries(bytes).filter(([k])=>k!=='reference'&&k!=='legacy').reduce((sum,[,n])=>sum+n,0);
 if(masterBytes>24*MiB)problems.push('Master assets exceed 24 MiB overall budget');

@@ -16,8 +16,15 @@ test('P9.6A: all five skin packs have a complete offline fallback and distinct f
    assert.equal(slot.candidate,'/assets/themes/'+id+'/'+scene+'.webp');
    assert.ok(!candidates.has(slot.candidate));candidates.add(slot.candidate);
    assert.equal(slot.approved,null);
+   assert.ok(slot.preview===null||slot.preview===slot.candidate);
+   if(slot.preview){
+    const data=fs.readFileSync(path.join(root,'src/public',slot.preview.slice(1)));
+    assert.equal(data.length,slot.bytes);
+    assert.equal(require('node:crypto').createHash('sha256').update(data).digest('hex'),slot.sha256);
+    assert.ok(data.length<=250*1024);
+   }else{assert.equal(slot.sha256,null);assert.equal(slot.bytes,null);}
    assert.ok(fs.existsSync(path.join(root,'src/public',slot.fallback.slice(1))),slot.fallback);
-   assert.ok(css.includes('--rm-theme-'+scene+'-bg:url(\''+slot.fallback+'\')'));
+   assert.ok(css.includes('--rm-theme-'+scene+'-bg:url(\''+(slot.preview||slot.fallback)+'\')'));
   }
   for(const crest of Object.values(pack.crests))assert.ok(fs.existsSync(path.join(root,'src/public',crest.slice(1))),crest);
  }

@@ -1,6 +1,6 @@
 // P9.5C: real built app previews + explicitly labelled CSS-only scene fixtures.
  // Never enable the production readiness gate or write entitlements. Test browser only.
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -12,6 +12,9 @@ const report={checks:[],screens:[],failures:[],browserErrors:[],scope:'Real Vaul
 const check=(ok,label)=>{report.checks.push({label,pass:!!ok});if(!ok)report.failures.push(label);};
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
 const ids=['neon','royal','cyber','ice','wood','white'];
+const themeContract=JSON.parse(await readFile(new URL('../design/theme-p96-asset-contract.json',import.meta.url),'utf8'));
+const sceneSlots={'quick-settings':'quick','career-page':'career','player-settings':'profile','skin-page':'vault','comfort-settings':'settings','arcade-page':'arcade',gameplay:'gameplay',help:'help',daily:'daily'};
+const routedAsset=(id,slot)=>themeContract.packs[id].slots[slot].preview||themeContract.packs[id].slots[slot].fallback;
 const colors={
  royal:['#17130d','#f8cd69','#eaedfa','#d9ae50','#ffdc85','#f8fafc'],
  cyber:['#180b28','#ff38b8','#b0f83d','#9568ff','#ffcb4e','#f8fafc'],
@@ -57,6 +60,34 @@ try{
    report.screens.push({tag,name,kind,...m});
    return m;
   };
+  // Probe the actual computed background, then perturb only the selected slot
+  // with a unique local URL query. This detects cross-wiring even when all
+  // scenes currently share the same fallback artwork. Restore before capture.
+  const verifyRoute=async(id,slot,tokenSelector,paintSelector,pseudo=null)=>{
+   const expected=routedAsset(id,slot);
+   const result=await page.evaluate(async({slot,expected,tokenSelector,paintSelector,pseudo})=>{
+    const token=document.querySelector(tokenSelector),paint=document.querySelector(paintSelector);
+    const prop='--rm-theme-'+slot+'-bg';
+    const original=token.style.getPropertyValue(prop),priority=token.style.getPropertyPriority(prop);
+    const probe=expected+'?rm-p96-scene='+slot;
+    const before=getComputedStyle(paint,pseudo).backgroundImage;
+    let routed,decoded=false;
+    try{
+     token.style.setProperty(prop,'url("'+probe+'")','important');
+     routed=getComputedStyle(paint,pseudo).backgroundImage;
+     const image=new Image();image.src=expected;await image.decode();decoded=image.naturalWidth>0;
+    }catch{}finally{
+     if(original)token.style.setProperty(prop,original,priority);else token.style.removeProperty(prop);
+    }
+    return {before,routed,restored:getComputedStyle(paint,pseudo).backgroundImage,decoded,expected,probe};
+   },{slot,expected,tokenSelector,paintSelector,pseudo});
+   const label=tag+' '+id+' '+slot;
+   check(result.before.includes(expected),label+' actual painted asset');
+   check(Boolean(result.routed?.includes(result.probe)),label+' independent slot routing');
+   check(result.decoded,label+' routed asset decodes');
+   check(result.before===result.restored,label+' route probe restores paint');
+   return result;
+  };
   await open();
   await capture('neon-home','#home-hub','actual');
   await click('#home-skin-store');
@@ -65,11 +96,13 @@ try{
    const before=await snapshot();
    check(await page.locator('#skin-equip').isDisabled(),tag+' '+id+' equip remains gated');
    await click('#skin-home-preview');
+   if(id!=='neon')await verifyRoute(id,'home','#home-hub','#premium-hero-stage','::before');
    const home=await capture(id+'-home-preview','#home-hub','actual-preview');
    check(home.skin==='neon',tag+' '+id+' preview preserves active skin');
    check(await page.evaluate(()=>document.querySelector('#home-hub .home-actions').inert),tag+' '+id+' preview inert');
    await click('#home-preview-close');
    await click('#skin-detail-next');
+   if(id!=='neon')await verifyRoute(id,'gameplay','#skin-stage','#skin-stage');
    await capture(id+'-board-preview','#skin-stage','actual-preview');
    check(await page.locator('#skin-stage').getAttribute('data-preview-skin')===id,tag+' '+id+' real board preview');
    await click('#skin-detail-next');
@@ -118,7 +151,9 @@ try{
       el('page-title').textContent={'quick-settings':'Quick Play','career-page':'Career','player-settings':'Profile','skin-page':'Skin Store','comfort-settings':'Settings','arcade-page':'Infinity'}[scene];
     }
    },{id,values:colors[id],scene,outcome});
-   const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':'/assets/premium/master/'+id+'-master-arena.webp';
+   const slot=outcome||sceneSlots[scene];
+   await verifyRoute(id,slot,selector,selector);
+   const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':routedAsset(id,slot);
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
    if(scene==='gameplay'){
