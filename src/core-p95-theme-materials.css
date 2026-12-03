@@ -44,7 +44,7 @@
 
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#view-menu,#view-game,#overlay.flex,#help-modal.flex,#daily-modal:not([hidden])) {
   color:var(--p95-ink);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 88%,transparent),color-mix(in srgb,var(--p95-bg) 64%,transparent) 52%,color-mix(in srgb,var(--p95-bg) 92%,transparent)),var(--p95-arena) center/cover no-repeat,var(--p95-bg);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 38%,transparent),color-mix(in srgb,var(--p95-bg) 22%,transparent) 52%,color-mix(in srgb,var(--p95-bg) 48%,transparent)),var(--p95-arena) center/cover no-repeat,var(--p95-bg)!important;
 }
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#page-title,#tutorial-title,#daily-title,#arcade-title,#result-title,#match-mode) {
   color:var(--p95-ink)!important;font-family:var(--p95-font);text-shadow:none!important;
@@ -98,3 +98,12 @@
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="defeat"] {--p95-outcome-art:var(--p95-defeat);}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="draw"] {--p95-outcome-art:var(--p95-draw);}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="defeat"],[data-outcome="draw"]) .rm-result-trophy::before {content:none;display:none;}
+
+/* P9.6D: let the screen-local artwork show through the outer shell.
+   Legacy :is(...:has(#career-page...)) has higher specificity than the
+   P9.5 ordinary background declaration. Keep this narrowly scoped override;
+   individual controls retain their own contrast surfaces. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu > .home-shell,
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #menu-page:not([hidden]) {
+  background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+}

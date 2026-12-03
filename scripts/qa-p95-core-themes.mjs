@@ -86,6 +86,7 @@ try{
    check(Boolean(result.routed?.includes(result.probe)),label+' independent slot routing');
    check(result.decoded,label+' routed asset decodes');
    check(result.before===result.restored,label+' route probe restores paint');
+   if(!result.before.includes(expected)||!result.routed?.includes(result.probe))console.log(JSON.stringify({route:label,...result}));
    return result;
   };
   await open();
