@@ -100,6 +100,12 @@ try{
    if(id!=='neon')await verifyRoute(id,'home','#home-hub','#premium-hero-stage','::before');
    const home=await capture(id+'-home-preview','#home-hub','actual-preview');
    check(home.skin==='neon',tag+' '+id+' preview preserves active skin');
+   if(id==='royal'){
+    const play=await page.locator('#startBtn').evaluate(e=>getComputedStyle(e).backgroundImage);
+    const exit=await page.locator('#home-preview-close').evaluate(e=>getComputedStyle(e).backgroundImage);
+    check(play.includes('rgb(255, 240, 189)')&&play.includes('rgb(173, 135, 56)'),tag+' royal Home primary gold rim');
+    check(exit.includes('rgb(255, 240, 189)')&&exit.includes('rgb(173, 135, 56)'),tag+' royal Home exit gold rim');
+   }
    check(await page.evaluate(()=>document.querySelector('#home-hub .home-actions').inert),tag+' '+id+' preview inert');
    await click('#home-preview-close');
    await click('#skin-detail-next');
@@ -157,6 +163,10 @@ try{
    const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':routedAsset(id,slot);
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
+   if(id==='royal'&&(scene==='quick-settings'||outcome)){
+    const action=await page.locator(outcome?'#againBtn':'#setup-play').evaluate(e=>({enabled:!e.disabled,bg:getComputedStyle(e).backgroundImage,color:getComputedStyle(e).color}));
+    check(action.enabled&&action.bg.includes('rgb(255, 241, 195)')&&action.color==='rgb(34, 22, 9)',tag+' royal '+(outcome||scene)+' primary gold action');
+   }
    // Check the covering surfaces, not merely the background on the root.
    const covers=outcome?['#overlay .glass-panel.center-panel']:sceneSlots[scene]&&selector==='#view-menu'?['#view-menu > .home-shell','#menu-page','#'+scene]:[];
    for(const cover of covers){

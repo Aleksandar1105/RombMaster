@@ -124,7 +124,7 @@
  box-shadow:inset 0 1px #fff0b675,inset 0 -1px #8f602d,0 3px 8px #0005!important;
  font-family:system-ui,sans-serif;font-weight:650;
 }
-:root[data-edition="core"][data-skin="royal"] :is(#menu-page,#overlay) :is(#setup-play,#career-start-btn,#nextCareerBtn,#againBtn):not([hidden]):not(:disabled) {
+:root[data-edition="core"][data-skin="royal"] :is(#menu-page,#overlay,#view-game #controls) button:is(#setup-play,#career-start-btn,#nextCareerBtn,#againBtn):not([hidden]):not(.rm-vault-card):not(.avatar-choice):not(:disabled) {
  background:linear-gradient(180deg,#fff1c3,#d8ab53 28%,#9d6925 72%,#e6bb70)!important;color:#221609!important;
  border-color:#ffdf94!important;text-shadow:none!important;
 }

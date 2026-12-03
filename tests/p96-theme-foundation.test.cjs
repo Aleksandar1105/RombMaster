@@ -50,7 +50,7 @@ test('P9.6E.1: Royal Home preview material isolated from live Neon and candidate
  assert.ok(main.includes("import './core-p95-theme-materials.css';\nimport './theme-p96-royal-preview.css';"));
  assert.match(preview,/@layer neonControls\s*\{/);
  const selectors=preview.split('\n').filter(line=>line.includes(':root')).map(line=>line.trim());
- assert.equal(selectors.length,6);
+ assert.equal(selectors.length,9);
  for(const selector of selectors)assert.ok(selector.startsWith(prefix),selector);
  assert.doesNotMatch(preview,/localStorage|sessionStorage|CORE_READY_SKINS/);
 });
