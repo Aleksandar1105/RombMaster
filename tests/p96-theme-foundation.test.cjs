@@ -50,7 +50,17 @@ test('P9.6E.1: Royal Home preview material isolated from live Neon and candidate
  assert.ok(main.includes("import './core-p95-theme-materials.css';\nimport './theme-p96-royal-preview.css';"));
  assert.match(preview,/@layer neonControls\s*\{/);
  const selectors=preview.split('\n').filter(line=>line.includes(':root')).map(line=>line.trim());
- assert.equal(selectors.length,9);
+ assert.equal(selectors.length,19);
  for(const selector of selectors)assert.ok(selector.startsWith(prefix),selector);
  assert.doesNotMatch(preview,/localStorage|sessionStorage|CORE_READY_SKINS/);
+});
+
+test('P9.6G: Royal secondary material overrides are isolated from all other skins',()=>{
+ const material=read('src/core-p95-theme-materials.css').split('/* P9.6G.1 —')[1];
+ assert.ok(material);
+ const selectors=material.split('\n').filter(line=>line.trim().startsWith(':root'));
+ assert.ok(selectors.length>=15);
+ for(const selector of selectors)assert.ok(selector.startsWith(':root[data-edition="core"][data-skin="royal"]'),selector);
+ assert.doesNotMatch(material,/localStorage|sessionStorage|CORE_READY_SKINS/);
+ for(const token of ['.rm-quick-mini-x','.rm-quick-mini-o','.tutorial-cell','.speaker-art','.rm-result-trophy'])assert.ok(material.includes(token),token);
 });
