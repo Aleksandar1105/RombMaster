@@ -107,3 +107,39 @@
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #menu-page:not([hidden]) {
   background:transparent!important;box-shadow:none!important;border-color:transparent!important;
 }
+
+/* P9.6E — unobstructed artwork; retain contrast on individual controls. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu > .home-shell,
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #menu-page:not([hidden]),
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #menu-page > :is(#quick-settings,#career-page,#player-settings,#skin-page,#comfort-settings,#arcade-page):not([hidden]),
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .glass-panel.center-panel {
+ background:none!important;box-shadow:none!important;border-color:transparent!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex :is(.result-actions,.rm-result-overview) {background:none!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+/* Royal pilot only: beveled brass edge, dark glass, prominent primary action. */
+:root[data-edition="core"][data-skin="royal"] :is(#menu-page,#overlay,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice) {
+ background:linear-gradient(165deg,#98713d 0%,#4b341be8 11%,#21170fe8 43%,#120e0ce8 75%,#513619e8 100%)!important;
+ border:1px solid #d7b36a!important;border-radius:7px!important;
+ box-shadow:inset 0 1px #fff0b675,inset 0 -1px #8f602d,0 3px 8px #0005!important;
+ font-family:system-ui,sans-serif;font-weight:650;
+}
+:root[data-edition="core"][data-skin="royal"] :is(#menu-page,#overlay) :is(#setup-play,#career-start-btn,#nextCareerBtn,#againBtn):not([hidden]):not(:disabled) {
+ background:linear-gradient(180deg,#fff1c3,#d8ab53 28%,#9d6925 72%,#e6bb70)!important;color:#221609!important;
+ border-color:#ffdf94!important;text-shadow:none!important;
+}
+:root[data-edition="core"][data-skin="royal"] #menu-page button:is(.selected,[aria-pressed="true"]):not(:disabled):not(.rm-vault-card) {outline:2px solid #ffe1a0;outline-offset:-3px;}
+:root[data-edition="core"][data-skin="royal"] :is(#page-title,#match-mode,#result-title) {background-image:none!important;background-color:transparent!important;clip-path:none!important;text-shadow:0 2px 5px #000!important;}
+:root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {filter:drop-shadow(0 0 16px #e7ad504d);}
+/* Actual read-only Home preview remains on Neon root; override only Royal preview
+   in the same important cascade layer, never the equipped Neon Home. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] {--p95-face:linear-gradient(165deg,#98713d,#4b341b 12%,#21170f 45%,#120e0c 75%,#513619)!important;--p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled),
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .home-help-footer #helpBtn:not([hidden]) {
+ background:var(--p95-rim)!important;box-shadow:0 3px 8px #0005!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled)::before,
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .home-help-footer #helpBtn:not([hidden])::before {background:var(--p95-face)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] #premium-hero-stage .neon-home-brand > img {filter:grayscale(1) sepia(.8) saturate(1.45) brightness(1.1)!important;}
+}

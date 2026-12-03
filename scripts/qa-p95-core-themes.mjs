@@ -157,6 +157,12 @@ try{
    const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':routedAsset(id,slot);
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
+   // Check the covering surfaces, not merely the background on the root.
+   const covers=outcome?['#overlay .glass-panel.center-panel']:sceneSlots[scene]&&selector==='#view-menu'?['#view-menu > .home-shell','#menu-page','#'+scene]:[];
+   for(const cover of covers){
+    const paint=await page.locator(cover).evaluate(e=>{const c=getComputedStyle(e);return {image:c.backgroundImage,color:c.backgroundColor,blur:c.backdropFilter};});
+    check(paint.image==='none'&&paint.color==='rgba(0, 0, 0, 0)'&&paint.blur==='none',tag+' '+id+' '+(outcome||scene)+' unobstructed '+cover);
+   }
    if(scene==='gameplay'){
     check(await page.locator('#view-game').evaluate(e=>e.classList.contains('active-view')),tag+' '+id+' gameplay active view');
     if(m.overflow.x>2)console.log(JSON.stringify({tag,id,scene,overflow:m.overflow,sceneBounds:m.scene,details:m.overflowDetails}));
