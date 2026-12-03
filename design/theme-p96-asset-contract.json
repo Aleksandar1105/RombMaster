@@ -24,57 +24,57 @@
           "candidate": "/assets/themes/royal/home.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/home.webp",
+          "sha256": "e465e1953b8b240d5a7c450cd5648179213db17978a2d01f0df197178c7c6a26",
+          "bytes": 248366
         },
         "quick": {
           "candidate": "/assets/themes/royal/quick.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/quick.webp",
+          "sha256": "23eb51df5084767ef561b4f105c481828d151f53d150dc3657f695aa7958a4cc",
+          "bytes": 232862
         },
         "career": {
           "candidate": "/assets/themes/royal/career.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/career.webp",
+          "sha256": "eddd0164ce222ecb956c234329d58afd7012909c8ba5a6ddfb7eb07ed8289c85",
+          "bytes": 253120
         },
         "gameplay": {
           "candidate": "/assets/themes/royal/gameplay.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/gameplay.webp",
+          "sha256": "7ca0e38de0d43f65b6f22620dec527c553f3e39c8ee45cb421b5a48c1a12db17",
+          "bytes": 200104
         },
         "victory": {
           "candidate": "/assets/themes/royal/victory.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/victory.webp",
+          "sha256": "e3c67eb0507cf8f122ec988614804da9041f0a6fd7347084f43010561fa89e51",
+          "bytes": 253202
         },
         "defeat": {
           "candidate": "/assets/themes/royal/defeat.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/defeat.webp",
+          "sha256": "1f4a0345f88fd28817e75f70d9f6e0c5ae73925755ef294fa0f92fef95099d7f",
+          "bytes": 250378
         },
         "draw": {
           "candidate": "/assets/themes/royal/draw.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/draw.webp",
+          "sha256": "82442900b0e263863fdc9e4a6b0eec17c0354cac3351c608780e3cf17e9ffa9a",
+          "bytes": 222818
         },
         "profile": {
           "candidate": "/assets/themes/royal/profile.webp",

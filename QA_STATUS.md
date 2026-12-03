@@ -1225,3 +1225,8 @@ Seven independent Royal Gold backgrounds generated and locally optimized: Home, 
 ## P9.6C.1 — Royal Gold transfer checkpoint (2026-12-03)
 
 Local archive independently re-opened and verified: 7/7 distinct WebP files decode at 1440×2560; per-file SHA-256 and bytes match P96-ROYAL-ART-EVIDENCE.json, total 1,660,850 bytes. ZIP SHA-256: 5fb7712d348e9114a2e47e2323c689cd5118811ae93508054ff03f544eacdde7. A Windows transfer helper P96C-Import-RoyalGold.ps1 is supplied alongside the archive in chat: it clones only the candidate branch into a fresh temporary checkout, validates ancestry and archive, runs existing dry-run and apply importer, targeted tests and source asset verifier, appends progress to six docs, stages only approved paths, makes a normal non-force push and verifies the remote commit. Execution, 7/65 repository staging, browser matrix and Android visual review remain OPEN until reported. No production approval, no Neon or gameplay changes. The previously supplied P9.5C logs (444/444 regression, 10 visual overflow failures in the newer of those two logs) do not confirm the later P9.5C.2 fix; await build evidence with source commit. Next: run Core Theme Browser QA on candidate only after verified transfer. Do not activate non-Neon skins.
+
+
+## P9.6C.1 - Royal Gold preview assets imported (2026-12-03)
+
+Seven exact WebP candidates imported, SHA-256 and byte budget verified; P9.6 targeted tests and source asset verifier PASS. 7/65 staged in this candidate branch, production approval remains null. No Neon, gameplay, wallet or release gate change. Browser matrix and Android visual review remain OPEN. Next: run RombMaster Core Theme Browser QA for this commit.

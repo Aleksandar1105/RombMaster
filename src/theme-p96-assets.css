@@ -3,13 +3,13 @@
 :root[data-edition="core"][data-skin="royal"],
 :root[data-edition="core"] #skin-stage[data-preview-skin="royal"],
 :root[data-edition="core"] #home-hub[data-vault-home-preview="royal"] {
-  --rm-theme-home-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-quick-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-career-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-gameplay-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-victory-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-defeat-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-draw-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-home-bg:url('/assets/themes/royal/home.webp');
+  --rm-theme-quick-bg:url('/assets/themes/royal/quick.webp');
+  --rm-theme-career-bg:url('/assets/themes/royal/career.webp');
+  --rm-theme-gameplay-bg:url('/assets/themes/royal/gameplay.webp');
+  --rm-theme-victory-bg:url('/assets/themes/royal/victory.webp');
+  --rm-theme-defeat-bg:url('/assets/themes/royal/defeat.webp');
+  --rm-theme-draw-bg:url('/assets/themes/royal/draw.webp');
   --rm-theme-profile-bg:url('/assets/premium/master/royal-master-arena.webp');
   --rm-theme-settings-bg:url('/assets/premium/master/royal-master-arena.webp');
   --rm-theme-daily-bg:url('/assets/premium/master/royal-master-arena.webp');
