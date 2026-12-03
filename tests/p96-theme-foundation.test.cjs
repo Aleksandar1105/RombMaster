@@ -40,3 +40,17 @@ test('P9.6A: one candidate geometry stylesheet; frozen Neon and entitlement gate
  assert.doesNotMatch(css,/url\(|background(?:-image)?:|--skin-|localStorage/);
  assert.match(read('src/skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
 });
+
+test('P9.6E.1: Royal Home preview material isolated from live Neon and candidate root materials',()=>{
+ const preview=read('src/theme-p96-royal-preview.css');
+ const main=read('src/main.js');
+ const materials=read('src/core-p95-theme-materials.css');
+ const prefix=":root[data-skin=\"neon\"][data-edition=\"core\"] #view-menu #home-hub[data-home-revision=\"3\"][data-layout=\"premium\"][data-neon-reference=\"1\"][data-vault-home-preview]:not([hidden])[data-vault-home-preview=\"royal\"]";
+ assert.ok(!materials.includes('[data-skin="neon"]'));
+ assert.ok(main.includes("import './core-p95-theme-materials.css';\nimport './theme-p96-royal-preview.css';"));
+ assert.match(preview,/@layer neonControls\s*\{/);
+ const selectors=preview.split('\n').filter(line=>line.includes(':root')).map(line=>line.trim());
+ assert.equal(selectors.length,6);
+ for(const selector of selectors)assert.ok(selector.startsWith(prefix),selector);
+ assert.doesNotMatch(preview,/localStorage|sessionStorage|CORE_READY_SKINS/);
+});

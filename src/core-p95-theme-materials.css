@@ -131,15 +131,3 @@
 :root[data-edition="core"][data-skin="royal"] #menu-page button:is(.selected,[aria-pressed="true"]):not(:disabled):not(.rm-vault-card) {outline:2px solid #ffe1a0;outline-offset:-3px;}
 :root[data-edition="core"][data-skin="royal"] :is(#page-title,#match-mode,#result-title) {background-image:none!important;background-color:transparent!important;clip-path:none!important;text-shadow:0 2px 5px #000!important;}
 :root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {filter:drop-shadow(0 0 16px #e7ad504d);}
-/* Actual read-only Home preview remains on Neon root; override only Royal preview
-   in the same important cascade layer, never the equipped Neon Home. */
-@layer neonControls {
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] {--p95-face:linear-gradient(165deg,#98713d,#4b341b 12%,#21170f 45%,#120e0c 75%,#513619)!important;--p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321)!important;}
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled),
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .home-help-footer #helpBtn:not([hidden]) {
- background:var(--p95-rim)!important;box-shadow:0 3px 8px #0005!important;
- }
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled)::before,
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .home-help-footer #helpBtn:not([hidden])::before {background:var(--p95-face)!important;}
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] #premium-hero-stage .neon-home-brand > img {filter:grayscale(1) sepia(.8) saturate(1.45) brightness(1.1)!important;}
-}

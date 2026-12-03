@@ -1,0 +1,12 @@
+/* Actual read-only Home preview remains on Neon root; override only Royal preview
+   in the same important cascade layer, never the equipped Neon Home. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] {--p95-face:linear-gradient(165deg,#98713d,#4b341b 12%,#21170f 45%,#120e0c 75%,#513619)!important;--p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled),
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .home-help-footer #helpBtn:not([hidden]) {
+ background:var(--p95-rim)!important;box-shadow:0 3px 8px #0005!important;
+ }
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled)::before,
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .home-help-footer #helpBtn:not([hidden])::before {background:var(--p95-face)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] #premium-hero-stage .neon-home-brand > img {filter:grayscale(1) sepia(.8) saturate(1.45) brightness(1.1)!important;}
+}
