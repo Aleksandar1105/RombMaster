@@ -131,3 +131,21 @@
 :root[data-edition="core"][data-skin="royal"] #menu-page button:is(.selected,[aria-pressed="true"]):not(:disabled):not(.rm-vault-card) {outline:2px solid #ffe1a0;outline-offset:-3px;}
 :root[data-edition="core"][data-skin="royal"] :is(#page-title,#match-mode,#result-title) {background-image:none!important;background-color:transparent!important;clip-path:none!important;text-shadow:0 2px 5px #000!important;}
 :root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {filter:drop-shadow(0 0 16px #e7ad504d);}
+
+/* P9.6G.1 — Royal-only secondary surfaces, functional diagram palette and outcome scale.
+   The actual board renderer, other skins and all visibility/state rules are unchanged. */
+:root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-mini-cell {fill:#2b2115!important;stroke:#bfa16a!important;}
+:root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-mini-x {fill:#d5a44a!important;stroke:#fff0bd!important;}
+:root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-mini-o {fill:#c3cbd7!important;stroke:#f3f5fc!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-demo {background:#17130de8!important;border-color:#bfa16a!important;box-shadow:inset 0 0 18px #0005!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-cell {fill:#332719!important;stroke:#a98b54!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-edge {stroke:#e5c478!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-pending {stroke:#d5b478!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-capture {stroke:#ffe2a0!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-dot {fill:#ede2c6!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-cross {fill:#ffdc85!important;}
+:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .tutorial-cell {fill:#705326!important;}
+:root[data-edition="core"][data-skin="royal"] #comfort-settings .speaker-art {filter:grayscale(1) sepia(.78) saturate(1.35)!important;}
+:root[data-edition="core"][data-skin="royal"] :is(#comfort-settings .rm-comfort-icon,#menu-page .section-brand,#view-game .arena-brand) {filter:grayscale(1) sepia(.7) saturate(1.25)!important;}
+:root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {width:clamp(100px,42vw,168px)!important;height:clamp(100px,19dvh,168px)!important;aspect-ratio:1;filter:drop-shadow(0 0 12px #e7ad5055)!important;}
+:root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {width:clamp(110px,48vw,190px)!important;height:clamp(110px,22dvh,190px)!important;}
