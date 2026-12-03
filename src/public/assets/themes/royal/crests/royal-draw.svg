@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Royal Draw">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6d0"/><stop offset=".22" stop-color="#e9c177"/><stop offset=".48" stop-color="#8b5b23"/><stop offset=".7" stop-color="#f8df9d"/><stop offset="1" stop-color="#a26b2d"/></linearGradient>
+ <linearGradient id="dark" x2=".3" y2="1"><stop stop-color="#4a3520"/><stop offset=".46" stop-color="#18130e"/><stop offset="1" stop-color="#080706"/></linearGradient>
+ <linearGradient id="ivory" x2=".75" y2="1"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#dad9d3"/><stop offset="1" stop-color="#8e989f"/></linearGradient>
+ <linearGradient id="bronze" x2=".7" y2="1"><stop stop-color="#e5c19a"/><stop offset=".45" stop-color="#9d7047"/><stop offset="1" stop-color="#5d3f2a"/></linearGradient>
+ </defs>
+<path d="M128 21 230 128 128 235 26 128Z" fill="url(#dark)" stroke="#5a4127" stroke-width="10"/>
+<path d="M128 21 230 128 128 235 26 128Z" stroke="url(#gold)" stroke-width="5"/>
+<path d="M128 39 211 128 128 217 45 128Z" stroke="#b99d6a" stroke-width="2"/>
+<path d="M128 57 194 128 128 199 62 128Z" fill="#211a12" stroke="#655138" stroke-width="2"/>
+<path d="M72 116H184V126H72Z" fill="url(#gold)" stroke="#ffedbc" stroke-width="1.5"/>
+<path d="M72 140H184V150H72Z" fill="url(#ivory)" stroke="#fffdf4" stroke-width="1.5"/>
+<path d="m128 72 9 12-9 12-9-12Z" fill="url(#gold)"/><path d="m128 167 9 12-9 12-9-12Z" fill="url(#ivory)"/>
+<circle cx="128" cy="21" r="4" fill="#fff0bd"/><circle cx="230" cy="128" r="4" fill="#fff0bd"/><circle cx="128" cy="235" r="4" fill="#fff0bd"/><circle cx="26" cy="128" r="4" fill="#fff0bd"/>
+</svg>

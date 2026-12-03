@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Royal Defeat">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6d0"/><stop offset=".22" stop-color="#e9c177"/><stop offset=".48" stop-color="#8b5b23"/><stop offset=".7" stop-color="#f8df9d"/><stop offset="1" stop-color="#a26b2d"/></linearGradient>
+ <linearGradient id="dark" x2=".3" y2="1"><stop stop-color="#4a3520"/><stop offset=".46" stop-color="#18130e"/><stop offset="1" stop-color="#080706"/></linearGradient>
+ <linearGradient id="ivory" x2=".75" y2="1"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#dad9d3"/><stop offset="1" stop-color="#8e989f"/></linearGradient>
+ <linearGradient id="bronze" x2=".7" y2="1"><stop stop-color="#e5c19a"/><stop offset=".45" stop-color="#9d7047"/><stop offset="1" stop-color="#5d3f2a"/></linearGradient>
+ </defs>
+<path d="M128 18 207 48 200 147Q189 195 128 229 67 195 56 147L49 48Z" fill="url(#dark)" stroke="#594022" stroke-width="10"/>
+<path d="M128 18 207 48 200 147Q189 195 128 229 67 195 56 147L49 48Z" stroke="url(#gold)" stroke-width="5"/>
+<path d="M128 33 191 57 185 145Q176 183 128 213 80 183 71 145L65 57Z" stroke="#b28a4f" stroke-width="2"/>
+<path d="M128 41 178 61 173 134Q168 169 128 196 88 169 83 134L78 61Z" fill="#241c14" stroke="#634a2d"/>
+<path d="M81 78 122 61 122 180 92 155Z" fill="url(#bronze)" stroke="#e0b685" stroke-width="2"/>
+<path d="M134 61 175 78 164 155 134 180Z" fill="url(#bronze)" stroke="#e0b685" stroke-width="2"/>
+<path d="m128 61-10 45 18 18-17 22 9 34" stroke="#17130d" stroke-width="9" stroke-linejoin="round"/>
+<path d="m100 102 56 48m0-48-56 48" stroke="#211810" stroke-width="13" stroke-linecap="round"/>
+<path d="m100 102 56 48m0-48-56 48" stroke="url(#ivory)" stroke-width="7" stroke-linecap="round"/>
+<path d="M100 193H156" stroke="#ad8557" stroke-width="3" stroke-linecap="round"/>
+</svg>

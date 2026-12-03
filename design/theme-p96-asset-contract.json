@@ -126,9 +126,9 @@
         }
       },
       "crests": {
-        "victory": "/assets/premium/vault-p68/victory-royal.webp",
-        "defeat": "/assets/premium/outcomes-p95/royal-defeat.svg",
-        "draw": "/assets/premium/outcomes-p95/royal-draw.svg"
+        "victory": "/assets/themes/royal/crests/victory-royal.svg",
+        "defeat": "/assets/themes/royal/crests/royal-defeat.svg",
+        "draw": "/assets/themes/royal/crests/royal-draw.svg"
       }
     },
     "cyber": {

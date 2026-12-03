@@ -149,3 +149,8 @@
 :root[data-edition="core"][data-skin="royal"] :is(#comfort-settings .rm-comfort-icon,#menu-page .section-brand,#view-game .arena-brand) {filter:grayscale(1) sepia(.7) saturate(1.25)!important;}
 :root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {width:clamp(100px,42vw,168px)!important;height:clamp(100px,19dvh,168px)!important;aspect-ratio:1;filter:drop-shadow(0 0 12px #e7ad5055)!important;}
 :root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {width:clamp(110px,48vw,190px)!important;height:clamp(110px,22dvh,190px)!important;}
+
+/* P9.6G.4 — new vector result crests; legacy Vault Effects preview art remains unchanged. */
+:root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {background-image:url('/assets/themes/royal/crests/victory-royal.svg')!important;}
+:root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="defeat"] .rm-result-trophy {background-image:url('/assets/themes/royal/crests/royal-defeat.svg')!important;}
+:root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="draw"] .rm-result-trophy {background-image:url('/assets/themes/royal/crests/royal-draw.svg')!important;}

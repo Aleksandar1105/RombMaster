@@ -165,7 +165,7 @@ try{
    },{id,values:colors[id],scene,outcome});
    const slot=outcome||sceneSlots[scene];
    await verifyRoute(id,slot,selector,selector);
-   const asset=outcome==='victory'?'/assets/premium/vault-p68/victory-'+id+'.webp':outcome?'/assets/premium/outcomes-p95/'+id+'-'+outcome+'.svg':routedAsset(id,slot);
+   const asset=outcome?themeContract.packs[id].crests[outcome]:routedAsset(id,slot);
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
    if(id==='royal'&&(scene==='quick-settings'||outcome)){
@@ -195,6 +195,7 @@ try{
     if(m.overflow.x>2)console.log(JSON.stringify({tag,id,scene,overflow:m.overflow,sceneBounds:m.scene,details:m.overflowDetails}));
    }
    if(outcome)check(!!m.trophy&&m.trophy.includes(outcome==='victory'?'victory-'+id:id+'-'+outcome),tag+' '+id+' '+outcome+' crest CSS');
+   if(id==='royal'&&outcome)check(!!m.trophy&&m.trophy.includes(asset),tag+' royal '+outcome+' exact P9.6 crest route');
    check(await snapshot()===before,tag+' '+id+' '+scene+' fixture did not change persisted data');
    await open(); // discard all DOM mutations, assert real gate still restores Neon
    check(await page.locator('html').getAttribute('data-skin')==='neon',tag+' '+id+' reload restores Neon');

@@ -64,3 +64,21 @@ test('P9.6G: Royal secondary material overrides are isolated from all other skin
  assert.doesNotMatch(material,/localStorage|sessionStorage|CORE_READY_SKINS/);
  for(const token of ['.rm-quick-mini-x','.rm-quick-mini-o','.tutorial-cell','.speaker-art','.rm-result-trophy'])assert.ok(material.includes(token),token);
 });
+
+test('P9.6G.4: distinct local Royal vector crests are routed only on their actual result outcome',()=>{
+ const css=read('src/core-p95-theme-materials.css');
+ const crestPaths=contract.packs.royal.crests;
+ const hashes=new Set();
+ for(const outcome of ['victory','defeat','draw']){
+  const url=crestPaths[outcome];
+  assert.ok(url.startsWith('/assets/themes/royal/crests/'));
+  const svg=read('src/public'+url);
+  assert.match(svg,/^<svg /);
+  assert.ok(svg.includes('viewBox="0 0 256 256"'));
+  assert.doesNotMatch(svg,/<(?:script|image|foreignObject)\b|\b(?:href|onload)\s*=/i);
+  assert.ok(svg.length<32768);
+  hashes.add(require('node:crypto').createHash('sha256').update(svg).digest('hex'));
+  assert.ok(css.includes(':root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="'+outcome+'"] .rm-result-trophy {background-image:url(\''+url+'\')!important;}'));
+ }
+ assert.equal(hashes.size,3);
+});

@@ -124,6 +124,16 @@ try{
    count++;total+=data.length;
   }
  }
+ const crestHashes=new Set();
+ for(const [outcome,url] of Object.entries(contract.packs.royal.crests)){
+  if(!url.startsWith('/assets/themes/royal/crests/')||!url.endsWith('.svg'))throw Error(outcome+': invalid Royal crest path');
+  const relative=url.slice(1),data=readFileSync(join(root,'src/public',relative)),markup=data.toString('utf8'),digest=hash(data);
+  if(data.length>32*KiB||!markup.startsWith('<svg ')||!markup.includes('viewBox="0 0 256 256"')||/<(?:script|image|foreignObject)\b|\b(?:href|onload)\s*=/i.test(markup)||crestHashes.has(digest))throw Error(outcome+': invalid Royal vector crest');
+  crestHashes.add(digest);
+  for(const [label,target] of targets)if(hash(readFileSync(join(target,relative)))!==digest)throw Error(label+': '+outcome+' crest mismatch');
+ }
+ if(crestHashes.size!==3)throw Error('Royal crest pack incomplete');
+ console.log('P96_ROYAL_CRESTS: PASS (3/3)');
  if(total>16*MiB)throw Error('P9.6 preview pack exceeds total budget');
  console.log('P96_THEME_PREVIEW_ASSETS: '+(count?'PASS':'PENDING')+' ('+count+'/65 staged, '+total+' bytes)');
 }catch(error){problems.push('P9.6 theme pack: '+error.message);}

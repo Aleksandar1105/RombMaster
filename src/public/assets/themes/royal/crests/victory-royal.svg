@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Royal Victory">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6d0"/><stop offset=".22" stop-color="#e9c177"/><stop offset=".48" stop-color="#8b5b23"/><stop offset=".7" stop-color="#f8df9d"/><stop offset="1" stop-color="#a26b2d"/></linearGradient>
+ <linearGradient id="dark" x2=".3" y2="1"><stop stop-color="#4a3520"/><stop offset=".46" stop-color="#18130e"/><stop offset="1" stop-color="#080706"/></linearGradient>
+ <linearGradient id="ivory" x2=".75" y2="1"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#dad9d3"/><stop offset="1" stop-color="#8e989f"/></linearGradient>
+ <linearGradient id="bronze" x2=".7" y2="1"><stop stop-color="#e5c19a"/><stop offset=".45" stop-color="#9d7047"/><stop offset="1" stop-color="#5d3f2a"/></linearGradient>
+ </defs>
+<path d="M128 18 207 48 200 147Q189 195 128 229 67 195 56 147L49 48Z" fill="url(#dark)" stroke="#594022" stroke-width="10"/>
+<path d="M128 18 207 48 200 147Q189 195 128 229 67 195 56 147L49 48Z" stroke="url(#gold)" stroke-width="5"/>
+<path d="M128 33 191 57 185 145Q176 183 128 213 80 183 71 145L65 57Z" stroke="#b28a4f" stroke-width="2"/>
+<path d="M128 41 178 61 173 134Q168 169 128 196 88 169 83 134L78 61Z" fill="#241c14" stroke="#634a2d"/>
+<path d="M26 119Q21 183 92 224M230 119Q235 183 164 224" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+<path d="M35 159q-19 -7 -19 -23q18 4 19 23Z" fill="url(#gold)"/><path d="M221 159q19 -7 19 -23q-18 4 -19 23Z" fill="url(#gold)"/>
+<path d="M41 171q-19 -7 -19 -23q18 4 19 23Z" fill="url(#gold)"/><path d="M215 171q19 -7 19 -23q-18 4 -19 23Z" fill="url(#gold)"/>
+<path d="M47 183q-19 -7 -19 -23q18 4 19 23Z" fill="url(#gold)"/><path d="M209 183q19 -7 19 -23q-18 4 -19 23Z" fill="url(#gold)"/>
+<path d="M53 195q-19 -7 -19 -23q18 4 19 23Z" fill="url(#gold)"/><path d="M203 195q19 -7 19 -23q-18 4 -19 23Z" fill="url(#gold)"/>
+<path d="M59 207q-19 -7 -19 -23q18 4 19 23Z" fill="url(#gold)"/><path d="M197 207q19 -7 19 -23q-18 4 -19 23Z" fill="url(#gold)"/>
+<path d="M73 101 95 117 128 76 161 117 183 101 171 157H85Z" fill="url(#gold)" stroke="#fff0bd" stroke-width="2"/>
+<path d="M94 144H162M98 155H158" stroke="#67451f" stroke-width="3"/>
+<path d="M128 111 138 126 128 141 118 126Z" fill="url(#ivory)" stroke="#fff6d0" stroke-width="2"/>
+<circle cx="73" cy="99" r="5" fill="#fff0bd"/><circle cx="128" cy="74" r="6" fill="#fff0bd"/><circle cx="183" cy="99" r="5" fill="#fff0bd"/>
+<path d="m128 181 9 11-9 11-9-11Z" fill="url(#gold)"/>
+</svg>
