@@ -1,0 +1,115 @@
+{
+  "phase": "P9.6G.3",
+  "source": "Generated six-panel portrait collage; crop and Lanczos upscale, not native 2K",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "sourceSha256": "0dfddc565ac6a43545a45916ca40fe5966c69fbbbc4f6b9e660bb2c01f2cd517",
+  "totalBytes": 1317824,
+  "images": {
+    "profile": {
+      "bytes": 235828,
+      "sha256": "ed6f5d5485b8fb4aa5fefd51af1231c443d385d1791afbe4e4cd9c651f0874bf",
+      "width": 1440,
+      "height": 2560,
+      "sourceCrop": [
+        2,
+        47,
+        339,
+        646
+      ],
+      "sourceCropSize": [
+        337,
+        599
+      ],
+      "quality": 90
+    },
+    "settings": {
+      "bytes": 174166,
+      "sha256": "b7916534a3b808b682ebc384cddfc5a282a862cfab0772cf87e0c75b6b125781",
+      "width": 1440,
+      "height": 2560,
+      "sourceCrop": [
+        346,
+        47,
+        679,
+        639
+      ],
+      "sourceCropSize": [
+        333,
+        592
+      ],
+      "quality": 90
+    },
+    "daily": {
+      "bytes": 225916,
+      "sha256": "9ed3c7d08125ff69162e28ecedbe1c487a384c8d08d6056b1815e0730b3d5e53",
+      "width": 1440,
+      "height": 2560,
+      "sourceCrop": [
+        686,
+        47,
+        1022,
+        644
+      ],
+      "sourceCropSize": [
+        336,
+        597
+      ],
+      "quality": 90
+    },
+    "help": {
+      "bytes": 224410,
+      "sha256": "ff08dd40de1c19bdf3227fade779d0874ce5d55e3868bfe98b89f27d54883812",
+      "width": 1440,
+      "height": 2560,
+      "sourceCrop": [
+        2,
+        817,
+        339,
+        1416
+      ],
+      "sourceCropSize": [
+        337,
+        599
+      ],
+      "quality": 90
+    },
+    "arcade": {
+      "bytes": 220828,
+      "sha256": "8a542f5cfa7cac39efcbf320abeece62860ad4b2f82a0692190eb2f027f530a3",
+      "width": 1440,
+      "height": 2560,
+      "sourceCrop": [
+        346,
+        817,
+        679,
+        1409
+      ],
+      "sourceCropSize": [
+        333,
+        592
+      ],
+      "quality": 90
+    },
+    "vault": {
+      "bytes": 236676,
+      "sha256": "9ad5db6a4557f8b278bb80910f899cac2dc48448ac64c13129bc3812e4d0adc7",
+      "width": 1440,
+      "height": 2560,
+      "sourceCrop": [
+        686,
+        817,
+        1022,
+        1414
+      ],
+      "sourceCropSize": [
+        336,
+        597
+      ],
+      "quality": 90
+    }
+  },
+  "approval": null
+}

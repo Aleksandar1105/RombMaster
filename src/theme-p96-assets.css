@@ -10,12 +10,12 @@
   --rm-theme-victory-bg:url('/assets/themes/royal/victory.webp');
   --rm-theme-defeat-bg:url('/assets/themes/royal/defeat.webp');
   --rm-theme-draw-bg:url('/assets/themes/royal/draw.webp');
-  --rm-theme-profile-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-settings-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-daily-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-help-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-arcade-bg:url('/assets/premium/master/royal-master-arena.webp');
-  --rm-theme-vault-bg:url('/assets/premium/master/royal-master-arena.webp');
+  --rm-theme-profile-bg:url('/assets/themes/royal/profile.webp');
+  --rm-theme-settings-bg:url('/assets/themes/royal/settings.webp');
+  --rm-theme-daily-bg:url('/assets/themes/royal/daily.webp');
+  --rm-theme-help-bg:url('/assets/themes/royal/help.webp');
+  --rm-theme-arcade-bg:url('/assets/themes/royal/arcade.webp');
+  --rm-theme-vault-bg:url('/assets/themes/royal/vault.webp');
 }
 
 :root[data-edition="core"][data-skin="cyber"],

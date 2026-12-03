@@ -80,49 +80,49 @@
           "candidate": "/assets/themes/royal/profile.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/profile.webp",
+          "sha256": "ed6f5d5485b8fb4aa5fefd51af1231c443d385d1791afbe4e4cd9c651f0874bf",
+          "bytes": 235828
         },
         "settings": {
           "candidate": "/assets/themes/royal/settings.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/settings.webp",
+          "sha256": "b7916534a3b808b682ebc384cddfc5a282a862cfab0772cf87e0c75b6b125781",
+          "bytes": 174166
         },
         "daily": {
           "candidate": "/assets/themes/royal/daily.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/daily.webp",
+          "sha256": "9ed3c7d08125ff69162e28ecedbe1c487a384c8d08d6056b1815e0730b3d5e53",
+          "bytes": 225916
         },
         "help": {
           "candidate": "/assets/themes/royal/help.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/help.webp",
+          "sha256": "ff08dd40de1c19bdf3227fade779d0874ce5d55e3868bfe98b89f27d54883812",
+          "bytes": 224410
         },
         "arcade": {
           "candidate": "/assets/themes/royal/arcade.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/arcade.webp",
+          "sha256": "8a542f5cfa7cac39efcbf320abeece62860ad4b2f82a0692190eb2f027f530a3",
+          "bytes": 220828
         },
         "vault": {
           "candidate": "/assets/themes/royal/vault.webp",
           "fallback": "/assets/premium/master/royal-master-arena.webp",
           "approved": null,
-          "preview": null,
-          "sha256": null,
-          "bytes": null
+          "preview": "/assets/themes/royal/vault.webp",
+          "sha256": "9ad5db6a4557f8b278bb80910f899cac2dc48448ac64c13129bc3812e4d0adc7",
+          "bytes": 236676
         }
       },
       "crests": {
