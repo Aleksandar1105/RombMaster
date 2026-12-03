@@ -105,6 +105,11 @@ try{
     const exit=await page.locator('#home-preview-close').evaluate(e=>getComputedStyle(e).backgroundImage);
     check(play.includes('rgb(255, 240, 189)')&&play.includes('rgb(173, 135, 56)'),tag+' royal Home primary gold rim');
     check(exit.includes('rgb(255, 240, 189)')&&exit.includes('rgb(173, 135, 56)'),tag+' royal Home exit gold rim');
+    const hud=await page.locator('#premium-home-progress').evaluate(e=>getComputedStyle(e).backgroundImage);
+    check(hud.includes('rgb(29, 21, 14)')&&hud.includes('rgb(50, 37, 24)'),tag+' royal Home HUD gold material');
+    const rival=await page.locator('#home-rival-0 .reference-rival-frame').evaluate(e=>getComputedStyle(e).getPropertyValue('--rival-rim').trim());
+    check(['#c9a764','#ffe1a0','#85745b'].includes(rival),tag+' royal Home rival rim');
+
    }
    check(await page.evaluate(()=>document.querySelector('#home-hub .home-actions').inert),tag+' '+id+' preview inert');
    await click('#home-preview-close');
@@ -166,6 +171,18 @@ try{
    if(id==='royal'&&(scene==='quick-settings'||outcome)){
     const action=await page.locator(outcome?'#againBtn':'#setup-play').evaluate(e=>({enabled:!e.disabled,bg:getComputedStyle(e).backgroundImage,color:getComputedStyle(e).color}));
     check(action.enabled&&action.bg.includes('rgb(255, 241, 195)')&&action.color==='rgb(34, 22, 9)',tag+' royal '+(outcome||scene)+' primary gold action');
+   }
+   if(id==='royal'&&scene==='quick-settings'){
+    const color=await page.locator('#quick-settings .rm-quick-mini-x').first().evaluate(e=>getComputedStyle(e).fill);
+    check(color==='rgb(213, 164, 74)',tag+' royal Quick miniature gold X');
+   }
+   if(id==='royal'&&scene==='help'){
+    const color=await page.locator('#help-modal .tutorial-edge').evaluate(e=>getComputedStyle(e).stroke);
+    check(color==='rgb(229, 196, 120)',tag+' royal Help gold edge');
+   }
+   if(id==='royal'&&outcome){
+    const size=await page.locator('#overlay .rm-result-trophy').evaluate(e=>parseFloat(getComputedStyle(e).width));
+    check(size>=100&&size<=190,tag+' royal '+outcome+' emblem scale');
    }
    // Check the covering surfaces, not merely the background on the root.
    const covers=outcome?['#overlay .glass-panel.center-panel']:sceneSlots[scene]&&selector==='#view-menu'?['#view-menu > .home-shell','#menu-page','#'+scene]:[];
