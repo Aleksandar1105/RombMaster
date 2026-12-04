@@ -25,3 +25,7 @@ Validate exact icon mapping, alpha, isolation, legibility at actual UI size. If 
 
 ## Remaining
 Validate alpha and safe margins, exact logo spelling, crest dimensions and silhouette; optimize and record byte sizes/hashes; integrate local assets through theme contract and scoped Royal CSS without changing geometry or Neon. Browser/regression then isolated Royal Android QA. No source integration or release approval yet. P10A tactical rival duels follows skins.
+
+
+## P9.8A.4 — staging workflow
+Icon sheet generation completed; PNG 2048x2048, 5,181,094 bytes, saved to Drive as royal-gold-icons-4x4.png (durable): https://gcdn.picsart.com/pipeline-output/6329463c-c70d-4b60-b269-f82233e938b5.png. All six source files are generated. Local environment could not resolve Picsart CDN; no local pixel inspection or conversion completed. Staging script 898cd6b and Codemagic workflow 5349e70 prepare candidate WebP files, alpha checks, per-cell crop, SHA256 report and review contact sheet; no runtime assets or automated push. Run RombMaster P9.8 Royal Artwork Review on feat/p96-shared-theme-foundation. Visual icon mapping, logo spelling and real UI readability remain open even if technical checks pass. Do not integrate until review.
