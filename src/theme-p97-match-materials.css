@@ -10,3 +10,6 @@
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .rm-final-star[data-earned="false"] {filter:grayscale(1) brightness(.4);}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex #result-stars:has(.rm-final-star) {background:none!important;}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex #result-title::before,:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex #result-title::after {content:none!important;display:none!important;}
+
+/* P9.7C.2 — device QA follow-up. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay #result-back-btn:not([hidden]) {color:var(--p95-ink)!important;background:var(--p95-face)!important;border:1px solid var(--p95-edge)!important;text-shadow:none!important;}
