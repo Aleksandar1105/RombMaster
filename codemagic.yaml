@@ -556,6 +556,24 @@ workflows:
 
 
 
+  rombmaster-p98-royal-art-review:
+    name: RombMaster P9.8 Royal Artwork Review
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    scripts:
+      - name: Stage and validate Royal artwork
+        script: |
+          set -eu
+          test "$CM_BRANCH" = "feat/p96-shared-theme-foundation"
+          test "$(git rev-parse HEAD)" = "$CM_COMMIT"
+          mkdir -p artifacts/p98-royal-review
+          git rev-parse HEAD > artifacts/p98-royal-review/source-commit.txt
+          python3 -m venv /tmp/rombmaster-p98-venv
+          /tmp/rombmaster-p98-venv/bin/pip install --disable-pip-version-check Pillow==12.0.0
+          /tmp/rombmaster-p98-venv/bin/python scripts/prepare-p98-royal-art.py
+    artifacts:
+      - artifacts/p98-royal-review/*
+
   rombmaster-royal-device-qa:
     name: RombMaster Royal Gold Device QA APK
     instance_type: mac_mini_m2
