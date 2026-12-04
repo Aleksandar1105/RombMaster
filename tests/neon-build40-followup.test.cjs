@@ -25,8 +25,11 @@ test('Neon Home preserves logos and restores true rendered match button content'
  assert.match(css,/#view-game #controls,#overlay\.flex \.result-actions/);
  assert.match(css,/opacity:1 !important;visibility:visible !important/);
  assert.match(css,/inset:3px !important/);
- // Match the actual Core Home 3-column rule, without depending on whitespace.
- const gridRule = css.match(/:root\[data-edition="core"\]\[data-skin="neon"\]\s+#home-hub \.mode-grid\s*\{([^}]*)\}/);
- assert.ok(gridRule,'Core Neon Home must define its own mode grid');
- assert.match(gridRule[1],/\bgrid-template-columns\s*:\s*repeat\s*\(\s*3\s*,\s*minmax\s*\(\s*0\s*,\s*1fr\s*\)\s*\)\s*!important/);
+ // P9.7: preserve the three-column invariant for every Core skin.
+ const rules=[...css.matchAll(/(:root:is\([^{}]+\)\[data-edition="core"\]\s+#home-hub \.mode-grid)\s*\{([^}]*)\}/g)];
+ assert.equal(rules.length,1,'Core Home must define one shared mode grid');
+ const [,selector,body]=rules[0];
+ for(const id of ['neon','royal','cyber','ice','wood','white'])assert.ok(selector.includes('[data-skin="'+id+'"]'),'Missing shared skin '+id);
+ assert.match(body,/\bdisplay\s*:\s*grid\s*!important/);
+ assert.match(body,/\bgrid-template-columns\s*:\s*repeat\s*\(\s*3\s*,\s*minmax\s*\(\s*0\s*,\s*1fr\s*\)\s*\)\s*!important/);
 });
