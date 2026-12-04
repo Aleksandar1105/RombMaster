@@ -147,8 +147,7 @@
 :root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .tutorial-cell {fill:#705326!important;}
 :root[data-edition="core"][data-skin="royal"] #comfort-settings .speaker-art {filter:grayscale(1) sepia(.78) saturate(1.35)!important;}
 :root[data-edition="core"][data-skin="royal"] :is(#comfort-settings .rm-comfort-icon,#menu-page .section-brand,#view-game .arena-brand) {filter:grayscale(1) sepia(.7) saturate(1.25)!important;}
-:root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {width:clamp(100px,42vw,168px)!important;height:clamp(100px,19dvh,168px)!important;aspect-ratio:1;filter:drop-shadow(0 0 12px #e7ad5055)!important;}
-:root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {width:clamp(110px,48vw,190px)!important;height:clamp(110px,22dvh,190px)!important;}
+:root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {filter:drop-shadow(0 0 12px #e7ad5055)!important;}
 
 /* P9.6G.4 — new vector result crests; legacy Vault Effects preview art remains unchanged. */
 :root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {background-image:url('/assets/themes/royal/crests/victory-royal.svg')!important;}
@@ -162,6 +161,4 @@
 :root[data-edition="core"][data-skin="royal"] #comfort-settings .speaker-art {width:clamp(44px,15vw,64px)!important;height:auto!important;max-height:64px!important;object-fit:contain!important;}
 :root[data-edition="core"][data-skin="royal"] #skin-page button svg {color:#f1d69d!important;}
 :root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-board-icon {filter:none!important;color:#e5c478!important;}
-:root[data-edition="core"][data-skin="royal"] #overlay.flex .rm-result-trophy {width:clamp(120px,48vw,180px)!important;height:clamp(120px,21dvh,180px)!important;}
-:root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {width:clamp(130px,52vw,190px)!important;height:clamp(130px,24dvh,190px)!important;}
 :root[data-edition="core"][data-skin="royal"] #overlay.flex:is([data-outcome="defeat"],[data-outcome="draw"]) #result-title::before {content:none!important;display:none!important;}

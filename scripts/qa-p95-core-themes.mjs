@@ -221,6 +221,16 @@ try{
     check(paint.image==='none'&&paint.color==='rgba(0, 0, 0, 0)'&&paint.blur==='none',tag+' '+id+' '+(outcome||scene)+' unobstructed '+cover);
    }
    if(scene==='gameplay'){
+    const back=await page.locator('#game-back-btn').evaluate(e=>{
+     const root=document.documentElement,prop='--rm-ui-back-width',old=root.style.getPropertyValue(prop),priority=root.style.getPropertyPriority(prop);
+     const before=e.getBoundingClientRect().width;
+     let changed;
+     try{root.style.setProperty(prop,'82px');changed=e.getBoundingClientRect().width;}
+     finally{if(old)root.style.setProperty(prop,old,priority);else root.style.removeProperty(prop);}
+     return {before,changed,restored:e.getBoundingClientRect().width};
+    });
+    check(Math.abs(back.before-70)<1,tag+' '+id+' shared Back width');
+    check(Math.abs(back.changed-82)<1&&Math.abs(back.restored-back.before)<1,tag+' '+id+' Back token propagates and restores');
     check(await page.locator('#view-game').evaluate(e=>e.classList.contains('active-view')),tag+' '+id+' gameplay active view');
     if(m.overflow.x>2)console.log(JSON.stringify({tag,id,scene,overflow:m.overflow,sceneBounds:m.scene,details:m.overflowDetails}));
    }

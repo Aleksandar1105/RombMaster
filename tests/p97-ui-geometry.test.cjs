@@ -25,3 +25,16 @@ test('P9.7B.1: Core Home has shared navigation and read-only reference preview',
  assert.ok(geometry.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
  assert.ok(read('src/neon-screens.css').includes(':root:is([data-skin="neon"],[data-skin="royal"]'));
 });
+
+test('P9.7B.2: Core result presentation and match geometry are shared; paint remains separate',()=>{
+ const geom=read('src/ui-p97-geometry.css'),main=read('src/main.js'),mat=read('src/theme-p97-match-materials.css');
+ assert.ok(main.includes('if(coreEdition) renderCoreResult(overlay,Game,document);'));
+ assert.ok(main.includes("import './theme-p97-match-materials.css';"));
+ assert.ok(geom.includes('width:var(--rm-ui-back-width)!important'));
+ assert.ok(geom.includes('width:var(--rm-ui-result-crest-size)!important'));
+ assert.ok(geom.includes('#result-score:has(.rm-final-side)'));
+ assert.ok(read('src/neon-p414-final-ux.css').includes('--p418-cut:var(--rm-ui-compact-cut)'));
+ assert.ok(read('src/neon-p414-final-ux.css').includes('--p418-cut:var(--rm-ui-primary-cut)'));
+ assert.doesNotMatch(mat,/(?:width|height|border-radius|clip-path|grid-template-columns)\s*:/);
+ assert.doesNotMatch(read('src/core-p95-theme-materials.css'),/width:clamp\(120px,48vw,180px\)/);
+});

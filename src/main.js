@@ -76,6 +76,7 @@ import './theme-p96-royal-preview.css';
 import './theme-p96-assets.css';
 import './ui-p97-geometry.css';
 import './theme-p97-home-materials.css';
+import './theme-p97-match-materials.css';
 import './theme-p96-layout.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
@@ -744,7 +745,7 @@ Game.refreshResultPages=()=>{
     if(reward)reward.hidden=!Game.settings.careerLevel||Game.careerOutcome?.status==='ready';
     const analysis=el('match-analysis');
     if(analysis)analysis.hidden=true;
-    if(coreEdition && document.documentElement.dataset.skin==='neon') renderCoreResult(overlay,Game,document);
+    if(coreEdition) renderCoreResult(overlay,Game,document);
 };
 function applySkin(id) {
     renderSkinVariables(setActiveSkin(id));
