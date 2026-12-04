@@ -1,0 +1,18 @@
+/* P9.7A — shared UI geometry. This is not a theme palette.
+   Change values here, not in skin material or asset packages.
+   Compact and primary are component roles, not skin identities. */
+:root[data-edition="core"] {
+ --rm-ui-control-min-height:44px;
+ --rm-ui-primary-min-height:52px;
+ --rm-ui-back-width:70px;
+ --rm-ui-panel-radius:8px;
+ --rm-ui-button-radius:0px;
+ --rm-ui-compact-cut:7px;
+ --rm-ui-primary-cut:12px;
+ --rm-ui-compact-shape:polygon(var(--rm-ui-compact-cut) 0,calc(100% - var(--rm-ui-compact-cut)) 0,100% var(--rm-ui-compact-cut),100% calc(100% - var(--rm-ui-compact-cut)),calc(100% - var(--rm-ui-compact-cut)) 100%,var(--rm-ui-compact-cut) 100%,0 calc(100% - var(--rm-ui-compact-cut)),0 var(--rm-ui-compact-cut));
+ --rm-ui-primary-shape:polygon(var(--rm-ui-primary-cut) 0,calc(100% - var(--rm-ui-primary-cut)) 0,100% var(--rm-ui-primary-cut),100% calc(100% - var(--rm-ui-primary-cut)),calc(100% - var(--rm-ui-primary-cut)) 100%,var(--rm-ui-primary-cut) 100%,0 calc(100% - var(--rm-ui-primary-cut)),0 var(--rm-ui-primary-cut));
+}
+/* Component geometry is shared by all five candidate packs. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice) {border-radius:var(--rm-ui-button-radius)!important;clip-path:var(--rm-ui-compact-shape)!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#home-hub,#menu-page,#overlay,#help-modal,#daily-modal,#confirm-dialog,#career-reset-modal,#rm-player-management,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice):is(#startBtn,#setup-play,#career-start-btn,#career-level-play,#nextCareerBtn,#againBtn) {clip-path:var(--rm-ui-primary-shape)!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#page-back,#game-back-btn,#result-back-btn,#daily-close-btn,#arcade-back,#arcade-progress-back):not([hidden]) {border-radius:var(--rm-ui-button-radius)!important;clip-path:var(--rm-ui-compact-shape)!important;}

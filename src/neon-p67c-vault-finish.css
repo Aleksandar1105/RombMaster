@@ -257,23 +257,23 @@
 @layer neonControls {
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] {
  --p95-surface:#17130d; --p95-edge:#e5c478; --p95-ink:#fff5da;
- --p95-face:linear-gradient(155deg,#52411f,#211b14 48%,#110e0a 75%,#47361c); --p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321); --p95-shape:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+ --p95-face:linear-gradient(155deg,#52411f,#211b14 48%,#110e0a 75%,#47361c); --p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321); --p95-shape:var(--rm-ui-compact-shape);
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="cyber"] {
  --p95-surface:#180b28; --p95-edge:#e85aff; --p95-ink:#f5f0ff;
- --p95-face:repeating-linear-gradient(120deg,#ff38b812 0 1px,transparent 1px 14px),linear-gradient(135deg,#40205b,#150d24 55%,#263627); --p95-rim:linear-gradient(135deg,#ff59db,#6542ac 44%,#b0f83d); --p95-shape:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px);
+ --p95-face:repeating-linear-gradient(120deg,#ff38b812 0 1px,transparent 1px 14px),linear-gradient(135deg,#40205b,#150d24 55%,#263627); --p95-rim:linear-gradient(135deg,#ff59db,#6542ac 44%,#b0f83d); --p95-shape:var(--rm-ui-compact-shape);
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="ice"] {
  --p95-surface:#101d2b; --p95-edge:#a8edff; --p95-ink:#f1fbff;
- --p95-face:linear-gradient(120deg,#70dfff44,transparent 32%,#111d2c 53%,#ff813c38),linear-gradient(165deg,#325269,#172534); --p95-rim:linear-gradient(125deg,#c9f7ff,#69badb 43%,#ff995b 84%); --p95-shape:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);
+ --p95-face:linear-gradient(120deg,#70dfff44,transparent 32%,#111d2c 53%,#ff813c38),linear-gradient(165deg,#325269,#172534); --p95-rim:linear-gradient(125deg,#c9f7ff,#69badb 43%,#ff995b 84%); --p95-shape:var(--rm-ui-compact-shape);
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="wood"] {
  --p95-surface:#39261c; --p95-edge:#dfb480; --p95-ink:#fff3dc;
- --p95-face:repeating-linear-gradient(4deg,#efc79112 0 2px,transparent 2px 7px),linear-gradient(150deg,#755035,#3f281b 62%,#5d3d28); --p95-rim:linear-gradient(140deg,#f1d2a6,#9b6b42,#d0aa78); --p95-shape:inset(0 round 10px);
+ --p95-face:repeating-linear-gradient(4deg,#efc79112 0 2px,transparent 2px 7px),linear-gradient(150deg,#755035,#3f281b 62%,#5d3d28); --p95-rim:linear-gradient(140deg,#f1d2a6,#9b6b42,#d0aa78); --p95-shape:var(--rm-ui-compact-shape);
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="white"] {
  --p95-surface:#f4f5f7; --p95-edge:#65758b; --p95-ink:#182334;
- --p95-face:linear-gradient(150deg,#ffffff,#edf1f5 60%,#dce4ec); --p95-rim:linear-gradient(135deg,#cbd5df,#8b9aac,#e1e7ee); --p95-shape:inset(0 round 8px);
+ --p95-face:linear-gradient(150deg,#ffffff,#edf1f5 60%,#dce4ec); --p95-rim:linear-gradient(135deg,#cbd5df,#8b9aac,#e1e7ee); --p95-shape:var(--rm-ui-compact-shape);
 }
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) {--preview-dark:var(--p95-surface)!important;--preview-light:var(--p95-edge)!important;background-color:var(--p95-surface)!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled),
@@ -287,4 +287,10 @@
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) #premium-home-progress:not([hidden]) .home-status-row :is(.rm-hud-label,.rm-hud-number,#premium-player-coins,#premium-player-gems) {color:var(--p95-ink)!important;text-shadow:none!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="white"] #premium-hero-stage:not([hidden])::after {background:none!important;}
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="white"] #premium-hero-stage:not([hidden]) .neon-home-brand > img {filter:grayscale(1) brightness(.45)!important;}
+}
+
+/* P9.7A — candidate Home preview uses the shared primary component shape. Live Neon is unchanged. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled),
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled)::before {clip-path:var(--rm-ui-primary-shape)!important;}
 }

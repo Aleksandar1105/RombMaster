@@ -167,6 +167,20 @@ try{
    await verifyRoute(id,slot,selector,selector);
    const asset=outcome?themeContract.packs[id].crests[outcome]:routedAsset(id,slot);
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
+   if(scene==='quick-settings'){
+    const geometry=await page.locator('#setup-play').evaluate(e=>{
+     const root=document.documentElement,prop='--rm-ui-primary-cut';
+     const old=root.style.getPropertyValue(prop),priority=root.style.getPropertyPriority(prop);
+     const before=getComputedStyle(e).clipPath;
+     let changed;
+     try{root.style.setProperty(prop,'19px');changed=getComputedStyle(e).clipPath;}
+     finally{if(old)root.style.setProperty(prop,old,priority);else root.style.removeProperty(prop);}
+     return {before,changed,restored:getComputedStyle(e).clipPath};
+    });
+    check(geometry.before.includes('12px'),tag+' '+id+' shared primary shape');
+    check(geometry.changed.includes('19px')&&geometry.changed!==geometry.before,tag+' '+id+' shared shape token propagation');
+    check(geometry.restored===geometry.before,tag+' '+id+' shared shape probe restored');
+   }
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
    if(id==='royal'&&(scene==='quick-settings'||outcome)){
     const action=await page.locator(outcome?'#againBtn':'#setup-play').evaluate(e=>({enabled:!e.disabled,bg:getComputedStyle(e).backgroundImage,color:getComputedStyle(e).color}));

@@ -74,6 +74,7 @@ import './neon-p91-wallet-hud.css';
 import './core-p95-theme-materials.css';
 import './theme-p96-royal-preview.css';
 import './theme-p96-assets.css';
+import './ui-p97-geometry.css';
 import './theme-p96-layout.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
