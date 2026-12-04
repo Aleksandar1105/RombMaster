@@ -77,6 +77,7 @@ import './theme-p96-assets.css';
 import './ui-p97-geometry.css';
 import './theme-p97-home-materials.css';
 import './theme-p97-match-materials.css';
+import './theme-p97-secondary-materials.css';
 import './theme-p96-layout.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';

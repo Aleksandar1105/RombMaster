@@ -38,3 +38,18 @@ test('P9.7B.2: Core result presentation and match geometry are shared; paint rem
  assert.doesNotMatch(mat,/(?:width|height|border-radius|clip-path|grid-template-columns)\s*:/);
  assert.doesNotMatch(read('src/core-p95-theme-materials.css'),/width:clamp\(120px,48vw,180px\)/);
 });
+
+test('P9.7B.3: secondary screens use centralized geometry and shared six-skin roles',()=>{
+ const g=read('src/ui-p97-geometry.css'),mat=read('src/core-p95-theme-materials.css');
+ for(const selector of ['#career-direct-nav','#profile-stat-grid','.skin-store-tabs','#skin-options','.comfort-toggle','.tutorial-actions','.daily-actions'])assert.ok(g.includes(selector),selector);
+ for(const token of ['--rm-ui-stat-min-height','--rm-ui-vault-row','--rm-ui-settings-row','--rm-ui-speaker-size'])assert.ok(g.includes('var('+token+')'),token);
+ assert.doesNotMatch(mat,/speaker-art\s*\{width:/);
+ assert.ok(read('src/main.js').includes("import './theme-p97-secondary-materials.css';"));
+});
+test('P9.7: new material sheets reject component geometry declarations',()=>{
+ for(const name of ['home','match','secondary']){
+  const css=read('src/theme-p97-'+name+'-materials.css').replace(/content:none!important;display:none!important;/g,'');
+  // Only declarations, not selector names or SVG stroke widths.
+  assert.doesNotMatch(css,/(?:\{|;)\s*(?:width|height|min-width|min-height|max-width|max-height|margin(?:-[\w-]+)?|padding(?:-[\w-]+)?|gap|row-gap|column-gap|grid-template-[\w-]+|grid-auto-[\w-]+|grid-column|grid-row|border-radius|clip-path|aspect-ratio|position|inset|display|flex(?:-[\w-]+)?)\s*:/i,name);
+ }
+});

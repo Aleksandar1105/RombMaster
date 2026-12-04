@@ -198,6 +198,25 @@ try{
     check(geometry.restored===geometry.before,tag+' '+id+' shared shape probe restored');
    }
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
+   if(scene==='career-page'){
+    const tabs=await page.locator('#career-direct-nav').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,buttons:e.querySelectorAll('[data-career-tab]').length}));
+    check(tabs.columns===3&&tabs.buttons===3,tag+' '+id+' shared Career tabs');
+   }
+   if(scene==='player-settings'){
+    await page.evaluate(()=>{document.getElementById('profile-section-stats').checked=true;});
+    await capture(id+'-profile-statistics','#view-menu','css-fixture');
+    const stats=await page.locator('#profile-stat-grid').evaluate(e=>({visible:e.getClientRects().length>0,columns:getComputedStyle(e).gridTemplateColumns.split(' ').length}));
+    check(stats.visible&&stats.columns===2,tag+' '+id+' shared Statistics grid');
+    await page.evaluate(()=>{document.getElementById('profile-section-players').checked=true;});
+   }
+   if(scene==='skin-page'){
+    const tabs=await page.locator('.skin-store-tabs').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    check(tabs===2,tag+' '+id+' shared Store tabs');
+   }
+   if(scene==='help'){
+    const equal=await page.locator('.tutorial-actions').evaluate(e=>{const buttons=[...e.querySelectorAll('button:not([hidden])')].filter(x=>x.getClientRects().length);return buttons.length<2||Math.abs(buttons[0].getBoundingClientRect().width-buttons[1].getBoundingClientRect().width)<1;});
+    check(equal,tag+' '+id+' shared Help action widths');
+   }
    if(id==='royal'&&(scene==='quick-settings'||outcome)){
     const action=await page.locator(outcome?'#againBtn':'#setup-play').evaluate(e=>({enabled:!e.disabled,bg:getComputedStyle(e).backgroundImage,color:getComputedStyle(e).color}));
     check(action.enabled&&action.bg.includes('rgb(255, 241, 195)')&&action.color==='rgb(34, 22, 9)',tag+' royal '+(outcome||scene)+' primary gold action');
