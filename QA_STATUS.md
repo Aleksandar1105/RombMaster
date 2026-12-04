@@ -1263,3 +1263,7 @@ Six distinct local WebP backgrounds (profile, settings, daily, help, arcade, vau
 ## P9.6G.4 Royal result crests — candidate (2026-12-04)
 
 P9.6G.3 import f118773 verified: 448/448 regression, production web build and asset verification PASS, 13/13 Royal backgrounds staged; all approvals remain null. P9.6G.4 source 1343cbe0 adds three local 256-viewBox SVG result crests (crown, broken shield, balance), Royal-only result CSS, manifest routing, packaged byte parity and new regression/browser assertions. Legacy Vault Effects art remains unchanged. Next: Core Theme Browser QA, expected 449 regression tests and 2615 browser checks if all fixtures complete. No new QA PASS claimed; active board/Android QA, visual approval and production readiness remain open. No economy, gameplay, entitlement or Neon changes. npm audit findings remain open before release.
+
+## P9.6G.5 / G.6 — 2026-12-04
+
+Browser QA e761e895: 449/449 regression, 2615/2615 visual checks, 158 screenshots, zero browser errors (reported PASS). G.6 candidate: Royal-only profile contrast, speaker size, Vault SVG contrast, Quick icon treatment, Home preview icon palette, result crest sizing and title pseudo-element suppression; Effects artwork now uses Royal result crest. New regression expected 450; browser and Android active-board verification pending. No background, economy, entitlement or production activation changes. Visual effectiveness of duplicate-symbol suppression and actual board colors remains to be verified.

@@ -118,7 +118,7 @@ try{
    await capture(id+'-board-preview','#skin-stage','actual-preview');
    check(await page.locator('#skin-stage').getAttribute('data-preview-skin')===id,tag+' '+id+' real board preview');
    await click('#skin-detail-next');
-   await capture(id+'-effects-preview','[data-skin-detail-screen="effects"]','actual-preview','/assets/premium/vault-p68/victory-'+id+'.webp');
+   await capture(id+'-effects-preview','[data-skin-detail-screen="effects"]','actual-preview',id==='royal'?themeContract.packs.royal.crests.victory:'/assets/premium/vault-p68/victory-'+id+'.webp');
    check(await snapshot()===before,tag+' '+id+' previews preserve persisted data');
    // Back follows the real detail hierarchy: Effects → Board → Overview → catalog.
    await click('#page-back');

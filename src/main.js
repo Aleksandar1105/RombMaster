@@ -872,7 +872,7 @@ function showSkinPreview() {
     if(coreEdition){
         el('rm-vault-effects-canvas').hidden=Boolean(skin.prestige);
         const victoryArt=el('rm-vault-victory-art');
-        victoryArt.src=vaultArtReady ? '/assets/premium/vault-p68/victory-'+skin.id+'.webp' : '/assets/premium/master/'+skin.id+'-master-victory.webp';
+        victoryArt.src=coreEdition&&skin.id==='royal' ? '/assets/themes/royal/crests/victory-royal.svg' : (vaultArtReady ? '/assets/premium/vault-p68/victory-'+skin.id+'.webp' : '/assets/premium/master/'+skin.id+'-master-victory.webp');
         victoryArt.dataset.vaultAlpha=String(vaultArtReady);
         victoryArt.alt=skin.name+' victory artwork';
     }

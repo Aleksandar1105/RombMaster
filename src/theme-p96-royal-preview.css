@@ -31,3 +31,8 @@
  :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] #premium-rivals-section:not([hidden]) .premium-rival-card[data-state="locked"] .reference-rival-frame {--rival-rim:#85745b!important;}
  :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] #premium-hero-stage .neon-logo-rebuilt-board {filter:grayscale(1) sepia(.8) saturate(1.3)!important;}
 }
+
+/* P9.6G.6 — Royal Home preview icon palette. */
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="royal"] .reference-mode-icon {color:#f0d49a!important;filter:none!important;}
+}

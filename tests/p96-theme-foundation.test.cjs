@@ -50,7 +50,7 @@ test('P9.6E.1: Royal Home preview material isolated from live Neon and candidate
  assert.ok(main.includes("import './core-p95-theme-materials.css';\nimport './theme-p96-royal-preview.css';"));
  assert.match(preview,/@layer neonControls\s*\{/);
  const selectors=preview.split('\n').filter(line=>line.includes(':root')).map(line=>line.trim());
- assert.equal(selectors.length,19);
+ assert.equal(selectors.length,20);
  for(const selector of selectors)assert.ok(selector.startsWith(prefix),selector);
  assert.doesNotMatch(preview,/localStorage|sessionStorage|CORE_READY_SKINS/);
 });
@@ -81,4 +81,11 @@ test('P9.6G.4: distinct local Royal vector crests are routed only on their actua
   assert.ok(css.includes(':root[data-edition="core"][data-skin="royal"] #overlay.flex[data-outcome="'+outcome+'"] .rm-result-trophy {background-image:url(\''+url+'\')!important;}'));
  }
  assert.equal(hashes.size,3);
+});
+
+test('P9.6G.6 Royal polish is isolated and Effects uses the result crest',()=>{
+ const css=read('src/core-p95-theme-materials.css').split('/* P9.6G.6 —')[1];
+ assert.ok(css);
+ for(const line of css.split('\n').filter(l=>l.startsWith(':root')))assert.ok(line.startsWith(':root[data-edition="core"][data-skin="royal"]'));
+ assert.ok(read('src/main.js').includes("coreEdition&&skin.id==='royal' ? '/assets/themes/royal/crests/victory-royal.svg'"));
 });
