@@ -229,9 +229,16 @@ try{
     const color=await page.locator('#help-modal .tutorial-edge').evaluate(e=>getComputedStyle(e).stroke);
     check(color==='rgb(229, 196, 120)',tag+' royal Help gold edge');
    }
-   if(id==='royal'&&outcome){
-    const size=await page.locator('#overlay .rm-result-trophy').evaluate(e=>parseFloat(getComputedStyle(e).width));
-    check(size>=100&&size<=190,tag+' royal '+outcome+' emblem scale');
+   if(outcome){
+    // P9.7C.2: shared candidate crest sizing, not the old Royal-only 190px cap.
+    const crest=await page.locator('#overlay .rm-result-trophy').evaluate(e=>{
+     const r=e.getBoundingClientRect();
+     return {width:r.width,height:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,vw:innerWidth,vh:innerHeight};
+    });
+    const victory=outcome==='victory';
+    const expected=Math.max(victory?150:140,Math.min(victory?230:220,crest.vw*(victory?.58:.55),crest.vh*(victory?.27:.25)));
+    check(Math.abs(crest.width-expected)<1.5&&Math.abs(crest.height-expected)<1.5,tag+' '+id+' '+outcome+' shared emblem scale');
+    check(crest.left>=-1&&crest.right<=crest.vw+1&&crest.top>=-1&&crest.bottom<=crest.vh+1,tag+' '+id+' '+outcome+' emblem inside viewport');
    }
    // Check the covering surfaces, not merely the background on the root.
    const covers=outcome?['#overlay .glass-panel.center-panel']:sceneSlots[scene]&&selector==='#view-menu'?['#view-menu > .home-shell','#menu-page','#'+scene]:[];
