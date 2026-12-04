@@ -366,13 +366,13 @@ html[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #continueB
   :root[data-skin="neon"] .home-links:not(:has(button)) { display:none !important; }
   :root[data-skin="neon"] :is(#quick-settings button,.profile-switcher label span,.rm-player-option,.play-row button,.mode-grid button,#helpBtn) { position: relative !important; }
   @media (orientation:portrait) {
-    :root[data-edition="core"][data-skin="neon"] #home-hub[data-neon-reference="1"]:not([hidden]):has(#premium-hero-stage:not([hidden])) {
+    :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #home-hub[data-neon-reference="1"]:not([hidden]):has(#premium-hero-stage:not([hidden])) {
       --action-height: clamp(44px,6dvh,54px);
       --action-gap: clamp(3px,.65dvh,6px);
       grid-template-rows: auto 0 minmax(95px,1fr) var(--action-height) var(--action-height) minmax(82px,auto) 38px !important;
       gap: var(--action-gap) !important;
     }
-    :root[data-edition="core"][data-skin="neon"] #home-hub .play-row {
+    :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #home-hub .play-row {
       display: grid !important;
       grid-template-columns: repeat(3,minmax(0,1fr)) !important;
       grid-template-rows: 1fr !important;
@@ -381,7 +381,7 @@ html[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #continueB
       margin: 0 !important;
       padding: 0 !important;
     }
-    :root[data-edition="core"][data-skin="neon"] #home-hub .mode-grid {
+    :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #home-hub .mode-grid {
       display: grid !important;
       grid-template-columns: repeat(3,minmax(0,1fr)) !important;
       grid-template-rows: 1fr !important;
@@ -390,7 +390,7 @@ html[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #continueB
       margin: 0 !important;
       padding: 0 !important;
     }
-    :root[data-edition="core"][data-skin="neon"] #home-hub :is(.play-row,.mode-grid) button:not([hidden]) {
+    :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #home-hub :is(.play-row,.mode-grid) button:not([hidden]) {
       height: var(--action-height) !important;
       min-height: var(--action-height) !important;
       width:100% !important;
@@ -402,7 +402,7 @@ html[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #continueB
       letter-spacing:.005em !important;
       gap:3px !important;
     }
-    :root[data-edition="core"][data-skin="neon"] .home-help-footer { grid-row:7 !important; margin:0 !important; }
+    :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] .home-help-footer { grid-row:7 !important; margin:0 !important; }
     :root[data-edition="core"][data-skin="neon"] #helpBtn { width:clamp(110px,32vw,150px) !important; height:36px !important; min-height:36px !important; font-size:.76rem !important; }
   }
 }
@@ -462,7 +462,7 @@ html[data-edition="core"] #premium-rivals-section:not([hidden]) {
   display:block !important;
 }
 @media (orientation:portrait) {
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):has(#premium-hero-stage:not([hidden])) {
    display:grid !important;
    grid-template-columns: minmax(0,1fr) !important;
@@ -477,30 +477,30 @@ html[data-edition="core"] #premium-rivals-section:not([hidden]) {
    max-height:100% !important;
    overflow:hidden !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .home-actions {display:contents !important;}
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .home-hero {display:none !important;}
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) {
    grid-column:1 !important;grid-row:1 !important;min-width:0 !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden]) {
    grid-column:1 !important;grid-row:3 !important;
    min-height:0 !important;height:auto !important;max-height:none !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .play-row {
    grid-column:1 !important;grid-row:4 !important;
    width:100% !important;min-width:0 !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .mode-grid {
    grid-column:1 !important;grid-row:5 !important;
    width:100% !important;min-width:0 !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .mode-grid > button {
    grid-column:auto !important;grid-row:auto !important;
    flex:none !important;
@@ -512,26 +512,26 @@ html[data-edition="core"] #premium-rivals-section:not([hidden]) {
    white-space:normal !important;line-height:1.07 !important;
    gap:3px !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .mode-grid button :is(.reference-mode-icon,.hub-glyph) {
    width:clamp(16px,4.5vw,21px) !important;
    height:clamp(16px,4.5vw,21px) !important;
    flex:none !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) #premium-rivals-section:not([hidden]) {
    grid-column:1 !important;grid-row:6 !important;
    width:100% !important;min-width:0 !important;
    margin:0 !important;padding:0 !important;
    min-height:0 !important;align-self:stretch !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) .home-help-footer {
    grid-column:1 !important;grid-row:7 !important;
    margin:0 !important;min-height:0 !important;justify-self:center !important;
    align-self:center !important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-menu
+ :root:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])[data-edition="core"] #view-menu
  #home-hub[data-neon-reference="1"]:not([hidden]) #home-tools[hidden] {
    display:none !important;
  }

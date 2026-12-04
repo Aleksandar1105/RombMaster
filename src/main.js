@@ -75,6 +75,7 @@ import './core-p95-theme-materials.css';
 import './theme-p96-royal-preview.css';
 import './theme-p96-assets.css';
 import './ui-p97-geometry.css';
+import './theme-p97-home-materials.css';
 import './theme-p96-layout.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
@@ -754,7 +755,7 @@ function renderSkinVariables(skin) {
     root.dataset.skin = skin.id;
     const profileAction = document.querySelector('#home-hub button[data-page="player-settings"]');
     if (profileAction) {
-        if (coreEdition && skin.id === 'neon') el('home-skin-store').before(profileAction);
+        if (coreEdition) el('home-skin-store').before(profileAction);
         else el('home-tools').append(profileAction);
     }
     for (const [name,value] of Object.entries({
@@ -1240,7 +1241,9 @@ el('skin-home-preview').onclick = () => {
     const hub = el('home-hub');
     for (const area of hub.querySelectorAll('.home-hero, .home-actions')) area.inert = true;
     if (coreEdition) {
-        // Keep actual Neon layout and active skin; only a scoped preview palette changes.
+        // Read-only preview uses the reference presentation, not the equipped skin.
+        // renderSkinVariables changes DOM paint only; close restores activeSkin().
+        if (activeSkin().id !== 'neon') renderSkinVariables(getSkin('neon'));
         hub.dataset.vaultHomePreview = skin.id;
         ui.viewMenu.classList.add('rm-vault-home-preview');
         for (const [name,value] of Object.entries({

@@ -91,6 +91,22 @@ try{
   };
   await open();
   await capture('neon-home','#home-hub','actual');
+  // Actual Home DOM with candidate presentation attributes only; no equip or storage writes.
+  for(const id of ids.slice(1)){
+   const before=await snapshot();
+   const geometry=await page.evaluate(id=>{
+    const root=document.documentElement,old=root.dataset.skin;
+    try{
+     root.dataset.skin=id;
+     const hub=document.querySelector('#home-hub'),play=hub.querySelector('.play-row'),mode=hub.querySelector('.mode-grid'),help=hub.querySelector('.home-help-footer');
+     const row=e=>getComputedStyle(e).gridRowStart;
+     return {play:row(play),mode:row(mode),help:row(help),profile:!!mode.querySelector('[data-page="player-settings"]'),cols:getComputedStyle(mode).gridTemplateColumns.split(' ').length};
+    }finally{root.dataset.skin=old;}
+   },id);
+   check(geometry.play==='4'&&geometry.mode==='5'&&geometry.help==='7',tag+' '+id+' active Home row order');
+   check(geometry.profile&&geometry.cols===3,tag+' '+id+' shared Home navigation');
+   check(await snapshot()===before,tag+' '+id+' Home geometry probe preserves storage');
+  }
   await click('#home-skin-store');
   for(const id of ids){
    await click('#skin-options [data-skin-id="'+id+'"]');

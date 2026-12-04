@@ -15,3 +15,13 @@ test('P9.7A: shared candidate geometry and preview shapes have a single token so
  assert.doesNotMatch(geom,/url\(|background(?:-image)?:|localStorage|#[0-9a-f]{6}\b/i);
  assert.match(read('src/skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
 });
+
+test('P9.7B.1: Core Home has shared navigation and read-only reference preview',()=>{
+ const main=read('src/main.js');
+ assert.ok(main.includes("if (coreEdition) el('home-skin-store').before(profileAction);"));
+ assert.ok(main.includes("if (activeSkin().id !== 'neon') renderSkinVariables(getSkin('neon'));"));
+ assert.ok(main.includes('renderSkinVariables(activeSkin());'));
+ const geometry=read('src/ui-p97-geometry.css');
+ assert.ok(geometry.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
+ assert.ok(read('src/neon-screens.css').includes(':root:is([data-skin="neon"],[data-skin="royal"]'));
+});
