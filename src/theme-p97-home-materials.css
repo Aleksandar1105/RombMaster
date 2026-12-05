@@ -37,3 +37,17 @@
   box-shadow:inset 0 1px var(--p95-edge),inset 0 -1px var(--p95-edge),inset 0 0 8px color-mix(in srgb,var(--p95-edge) 26%,transparent)!important;
  }
 }
+
+/* P9.9C: visible rim, inset glass, primary action and disabled contrast. */
+@layer neonControls {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button:not([hidden]) {
+  background:var(--p95-rim)!important;color:var(--p95-ink)!important;box-shadow:none!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button:not([hidden])::before {
+  background:linear-gradient(142deg,color-mix(in srgb,var(--p95-edge) 42%,transparent) 0 9%,transparent 9% 79%,color-mix(in srgb,var(--p95-edge) 42%,transparent) 79% 88%,transparent 88%),linear-gradient(180deg,#ffffff26,transparent 35%,#0003 73%,color-mix(in srgb,var(--p95-edge) 28%,transparent)),var(--p95-face)!important;
+  box-shadow:inset 0 1px var(--p95-edge),inset 0 -1px var(--p95-edge),inset 0 0 9px color-mix(in srgb,var(--p95-edge) 40%,transparent)!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #startBtn:not(:disabled)::before {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--p95-selected) 36%,transparent),transparent 72%),var(--p95-face)!important;
+ }
+}

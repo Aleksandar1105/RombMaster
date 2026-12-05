@@ -17,3 +17,33 @@
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #profile-stat-grid > div::before {
  content:"";grid-column:1;grid-row:1;width:22px;height:22px;display:block;background:var(--p95-edge);mask:var(--rm-stat-icon) center/contain no-repeat;-webkit-mask:var(--rm-stat-icon) center/contain no-repeat;
 }
+
+/* P9.9C: skin packs do not substitute serif typography for the shared Core UI. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --p95-font:system-ui,sans-serif;
+ --rm-display-font:Montserrat,"Trebuchet MS",system-ui,sans-serif;
+}
+
+/* Home action silhouette and inset face: the reference is the six-point
+   Neon action shape, not the eight-point compact match control. */
+@layer neonControls {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button:not([hidden]) {
+  position:relative!important;isolation:isolate!important;border:0!important;border-radius:0!important;
+  clip-path:var(--control-shape)!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button:not([hidden])::before {
+  content:""!important;display:block!important;position:absolute!important;inset:2.5px!important;z-index:-1!important;clip-path:inherit!important;pointer-events:none!important;
+ }
+}
+@layer neonControls {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid) button:not([hidden]) {
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid) button:not([hidden]) > small,
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #helpBtn > svg {
+  display:none!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #helpBtn {
+  white-space:nowrap!important;
+ }
+}

@@ -51,12 +51,16 @@
     & #premium-home-progress :is(#premium-player-xp, #premium-player-stars) .rm-hud-label::before {
       content: "";
       display: inline-block;
-      width: 1.25em;
-      height: 1.25em;
+      width: 1em;
+      height: 1em;
       margin-inline-end: 2px;
       vertical-align: middle;
       background: var(--royal-icon) center / auto 142% no-repeat;
     }
+
+  }
+
+  :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"] {
     & .home-help-footer #helpBtn:not([hidden]) {
       display: inline-flex !important;
       flex-flow: row nowrap !important;
@@ -73,47 +77,8 @@
   }
 
   :root[data-edition="core"][data-skin="royal"] {
-    /* Keep text and artwork inside the existing P9.7 button rectangles. */
-    & #view-menu #home-hub:not([data-vault-home-preview]):not([hidden]) :is(.play-row, .mode-grid) > button:not([hidden]) {
-      position: relative !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: center !important;
-      align-items: center !important;
-      padding: 2px 4px 2px 25px !important;
-      gap: 0 !important;
-      font-size: clamp(11px, 3.2vw, 14px) !important;
-      line-height: 1.05 !important;
-      & > svg {
-        display: block !important;
-        position: absolute !important;
-        left: 5px !important;
-        top: 50% !important;
-        transform: translateY(-50%) !important;
-        width: 18px !important;
-        height: 18px !important;
-      }
-      & > small {
-        max-width: 100%;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        font-size: 9px !important;
-        line-height: 1.1 !important;
-      }
-    }
-    & #home-hub:not([data-vault-home-preview]) :is(#daily-diamonds, #home-opening) { display: none !important; }
-
-    & #home-hub #premium-home-progress :is(.home-coin-count, .home-gem-count) .rm-hud-label::before {
-      content: "";
-      display: inline-block;
-      width: 1.25em;
-      height: 1.25em;
-      margin-inline-end: 2px;
-      vertical-align: middle;
-      background: var(--royal-icon) center / auto 142% no-repeat;
-    }
-
+    /* Active Home uses the shared control layout. The SVG slots above
+       replace art in place; no Royal-only text/flow or HUD duplication. */
     & [data-career-tab="levels"] { --royal-icon: url('/assets/themes/royal/p98/icon-levels.webp'); }
     & [data-career-tab="mission"] { --royal-icon: url('/assets/themes/royal/p98/icon-mission.webp'); }
     & [data-career-tab="rivals"] { --royal-icon: url('/assets/themes/royal/p98/icon-rivals.webp'); }

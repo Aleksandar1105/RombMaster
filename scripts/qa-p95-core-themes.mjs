@@ -126,10 +126,9 @@ try{
    const icons=[
     ['#startBtn > svg','quick-play'],['#continueBtn > svg','continue'],['#daily-open-btn > svg','daily'],
     ['.mode-grid [data-page="career-page"] > svg','career'],['.mode-grid [data-page="player-settings"] > svg','profile'],
-    ['.home-settings-trigger > svg','settings'],['#home-skin-store > svg','store'],['#helpBtn > svg','help'],
+    ['.home-settings-trigger > svg','settings'],['#home-skin-store > svg','store'],...(preview?[['#helpBtn > svg','help']]:[]),
     ['#premium-player-xp .rm-hud-label','xp','::before'],['#premium-player-stars .rm-hud-label','stars','::before'],
-    ...(preview ? [['.home-coin-count > svg','coins'],['.home-gem-count > svg','gems']] :
-     [['.home-coin-count .rm-hud-label','coins','::before'],['.home-gem-count .rm-hud-label','gems','::before']])
+    ['.home-coin-count > svg','coins'],['.home-gem-count > svg','gems']
    ];
    await verifyArt(preview?'Royal Home preview':'Royal Home',[
     [brand,royalAsset('rhombus')],[brand,royalAsset('logo'),'::before'],
