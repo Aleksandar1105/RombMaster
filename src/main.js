@@ -80,6 +80,7 @@ import './theme-p97-match-materials.css';
 import './theme-p97-secondary-materials.css';
 import './theme-p96-layout.css';
 import './theme-p98-royal-artwork.css';
+import './ui-p99-profile-parity.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
