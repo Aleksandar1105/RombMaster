@@ -43,3 +43,25 @@
  :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#quick-settings:not([hidden])) #quick-settings:not([hidden]) :is(.btn-group button,#setup-play):disabled {opacity:.5!important;}
  :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#quick-settings:not([hidden])) #quick-settings:not([hidden]) :is(.btn-group button,#setup-play):focus-visible {outline:2px solid #ffe5a2!important;outline-offset:-3px!important;}
 }
+
+
+/* P9.10F — Royal gameplay paint; preserve canvas geometry and input. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"] #view-game .arena-brand {background: url('/assets/themes/royal/p98/logo.webp') center / contain no-repeat!important;filter:none!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game :is(#canvas-wrapper,#canvas) {background:transparent!important;box-shadow:none!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #canvas-wrapper {border-color:transparent!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #scoreboard .player-card {background:linear-gradient(145deg,#38291de0,#21180fdf)!important;color:#fff0d4!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #scoreboard #p1-card.active {border-color:#e5b65d!important;box-shadow:inset 0 0 0 1px #e5b65d,inset 0 0 12px #d7a54a33!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #scoreboard #p2-card.active {border-color:#d4dce5!important;box-shadow:inset 0 0 0 1px #d4dce5,inset 0 0 12px #c3cbd733!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #p1-name {color:#ffe1a0!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #p2-name {color:#e4edf4!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #turn-status[data-player="one"] {border-color:#e5b65d!important;background:linear-gradient(135deg,#594021e8,#2b2016e8)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #turn-status[data-player="two"] {border-color:#d4dce5!important;background:linear-gradient(135deg,#424951e8,#242a30e8)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game :is(#turn-label,#turn-hint,#match-mode,.score-num,#undo-counter) {color:#fff0d4!important;text-shadow:0 1px 3px #160d05!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game :is(#controls button,#game-back-btn):not([hidden]) {background:linear-gradient(180deg,#62482c,#39291b 35%,#211910 72%,#50371e)!important;border:1px solid #c9a364!important;color:#fff1d5!important;box-shadow:inset 0 1px #ffe7b588,inset 0 -1px #d9ad6666,inset 0 0 9px #d7a54a30!important;text-shadow:0 1px 2px #160d05!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #controls button svg {color:#e8c78a!important;stroke:currentColor!important;fill:none!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #controls button svg path {stroke:currentColor!important;fill:none!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game :is(#controls button,#game-back-btn):not(:disabled):not(.disabled):not([aria-disabled="true"]):active {filter:brightness(1.18)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #controls button:is(:disabled,.disabled,[aria-disabled="true"]) {opacity:.5!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game :is(#controls button,#game-back-btn):focus-visible {outline:2px solid #ffe5a2!important;outline-offset:-3px!important;}
+}
