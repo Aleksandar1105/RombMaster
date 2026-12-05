@@ -1,0 +1,28 @@
+{
+  "reviewSource": "09fe363501403a73d55c82983ef481c70434f59d",
+  "status": "candidate-reviewed",
+  "totalBytes": 791682,
+  "sha256": {
+    "logo": "6298498264c2d43ae463d2a0fa971fbac92c3fc570c439af9449ae495cb06d68",
+    "rhombus": "8a7d482cc53ca67ecfd7c98c73be1d5a62ec83cad0d119ff75ede14de7d1333d",
+    "victory": "ef0d19d948d669a4f85f662a4e15f493c4b49effadfd10aa0c3e4d20efa554b5",
+    "defeat": "311931adbb686b05b5aa8b8996b7c830420271d9364cb8b8261f39c01f271be0",
+    "draw": "ba3cdc27575c8b0032a94876ba81fdfe441eaa5ef72c31cb7282079d7e5886df",
+    "icon-quick-play": "f2c92ced2d01a9a91da405a2277380673851e48dce5ec80847fb7aee176ecc9c",
+    "icon-continue": "2ae080758bd1bdb1396975961334f64f748209c28578b5bf8c6e7aba16eb1a52",
+    "icon-daily": "8327d545fa943aa12a3e9a333f5664d42e9ec9a9b13272276d3b114b0e01dfab",
+    "icon-career": "4446d3d35ed719e62dd250b8b7c5dd64d7fab6dec97d62f58f51b6eed957d1d1",
+    "icon-profile": "8b8c8c0d8708ae75108bfa8625f4abf44138be22779c6a09658a15a23186d217",
+    "icon-settings": "ca286925cab6639a3ae3e83435614d6d47a299d2d6b76f15e8ec1beaccbeefe7",
+    "icon-store": "eef33b773e3d16193b5789250b5fee238ad3d3397525449eb1b24430a42c67f8",
+    "icon-infinity": "04bbc7a98658f4a7a61bf352164ab88c961302210f028aa465c1ba8607ad4427",
+    "icon-levels": "df32723db1201cd34e18dbe771499102bb5cd73e65261248e49e144307a5c7ca",
+    "icon-mission": "d834401bf28342014424c4f98d38b742121560ca3b6e4799daf26eb059d33dc7",
+    "icon-rivals": "1ef71ebd4285840eb1c88238cc61daa1328e8c9d83b0502382b83b09a4a7d379",
+    "icon-help": "55286acf5ab2f357abe45e8637e96cdc884c5e1c43e6e713b298fc740bbf6166",
+    "icon-coins": "49595a2ae4032ba0a83e739be2c043a6bd7994fee8c082c7ffce13168d8c2566",
+    "icon-gems": "fce2a53f045b4a07972791092b56695f3cde4e9478a9f183b20eb944f2405a9d",
+    "icon-xp": "d371a5d001ef1113db413479bbc41ca94619c8ea39f2451ac78fc501f12cb5d7",
+    "icon-stars": "f80ab53bcec29c10d8ef9b1ef6b131e6046e49019fba9479378863e22c49edb8"
+  }
+}
