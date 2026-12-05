@@ -149,3 +149,26 @@
  :root[data-edition="core"][data-skin="royal"] #daily-modal:not([hidden]) #daily-next-btn:not([hidden]):not(:disabled) {background:linear-gradient(180deg,#956a32,#65431e 35%,#39250f 72%,#805521)!important;border-color:#ffe1a0!important;box-shadow:inset 0 1px #fff1bd,inset 0 -1px #edbd62,inset 0 0 12px #f4bd5544!important;}
  :root[data-edition="core"][data-skin="royal"] #daily-modal:not([hidden]) :is(#daily-next-btn,#daily-close-btn):not(:disabled):active {filter:brightness(1.18)!important;}
 }
+
+
+/* P9.10I — Settings: Royal audio emblem, switches and navigation paint. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .speaker-art {filter:grayscale(1) sepia(.85) saturate(1.5)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem {filter:grayscale(1) sepia(.9) saturate(1.6)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem #rm-audio-rim stop:nth-child(1) {stop-color:#fff1bd;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem #rm-audio-rim stop:nth-child(2) {stop-color:#e5b65d;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem #rm-audio-rim stop:nth-child(3) {stop-color:#94652d;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem #rm-audio-face stop:first-child {stop-color:#65431e;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-emblem #rm-audio-face stop:last-child {stop-color:#21180f;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-toggle {background:linear-gradient(145deg,#38291de8,#21180fe8)!important;border-color:#a7834c!important;color:#fff0d4!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .comfort-toggle:has(input:checked) {border-color:#e5b65d!important;box-shadow:inset 0 1px #ffe6ad55,0 0 8px #e5b65d33!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-icon {color:#e8c78a!important;filter:drop-shadow(0 0 4px #e5b65d55)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings .rm-comfort-copy {color:#fff0d4!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings :is(.rm-comfort-copy small,.rm-comfort-note,#comfort-status) {color:#f3dfbb!important;text-shadow:0 1px 3px #160d05!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings input[type="checkbox"] {accent-color:#d9ad66!important;background:#302318!important;border-color:#a7834c!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings input[type="checkbox"]::after {background:linear-gradient(135deg,#e2d8c5,#a18e70)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings input[type="checkbox"]:checked {background:linear-gradient(135deg,#946b2d,#65451e)!important;border-color:#ffe1a0!important;box-shadow:0 0 8px #e5b65d55!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings input[type="checkbox"]:checked::after {background:linear-gradient(135deg,#fff1bd,#e5b65d 50%,#a36b22)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) #comfort-settings input[type="checkbox"]:focus-visible {outline:2px solid #ffe5a2!important;outline-offset:2px!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(> #comfort-settings:not([hidden])) > #page-back:not([hidden]) {background:linear-gradient(180deg,#62482c,#39291b 35%,#211910 72%,#50371e)!important;border:1px solid #c9a364!important;color:#fff1d5!important;box-shadow:inset 0 1px #ffe7b588,inset 0 -1px #d9ad6666!important;}
+}
