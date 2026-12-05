@@ -31,3 +31,21 @@
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #menu-page:not([hidden]) > #career-page:not([hidden]) :is(#career-screen-label,#career-chapter-title,#career-chapter-description) {color:var(--p95-ink)!important;}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #comfort-settings .comfort-toggle input {accent-color:var(--p95-selected)!important;}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #comfort-settings .comfort-toggle input:checked {background-color:var(--p95-selected)!important;border-color:var(--p95-edge)!important;}
+
+/* P9.9B: preserve visible section art and use theme ink/glass rather than
+   opaque fallback Neon panels. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-page #career-chapter-hero {
+ background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--p95-edge) 18%,transparent),transparent 64%),linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 44%,transparent),color-mix(in srgb,var(--p95-bg) 72%,transparent))!important;
+ border-color:color-mix(in srgb,var(--p95-edge) 55%,transparent)!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-page #career-chapter-portrait {
+ mask-image:radial-gradient(ellipse at center,#000 35%,#000d 52%,transparent 78%);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--p95-edge) 45%,transparent))!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#help-modal.flex .help-content,#daily-modal:not([hidden]) .daily-content) {
+ background:linear-gradient(180deg,color-mix(in srgb,var(--p95-bg) 18%,transparent),color-mix(in srgb,var(--p95-bg) 45%,transparent))!important;
+ border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#menu-page,#help-modal,#daily-modal,#view-game #controls) button:not([hidden]):not(.rm-vault-card):not(.avatar-choice):not(:is(#setup-play,#career-start-btn,#nextCareerBtn,#againBtn)) {
+ background-image:linear-gradient(142deg,color-mix(in srgb,var(--p95-edge) 24%,transparent) 0 9%,transparent 9% 79%,color-mix(in srgb,var(--p95-edge) 24%,transparent) 79% 88%,transparent 88%),linear-gradient(180deg,#ffffff26,transparent 35%,#0003 73%,color-mix(in srgb,var(--p95-edge) 20%,transparent)),var(--p95-face)!important;
+ box-shadow:inset 0 1px color-mix(in srgb,var(--p95-edge) 78%,transparent),inset 0 -1px var(--p95-edge),inset 0 -3px 8px #0006!important;
+}

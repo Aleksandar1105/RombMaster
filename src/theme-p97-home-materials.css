@@ -16,3 +16,24 @@
 
 /* P9.7C.2 — device QA follow-up. */
 :root[data-edition="core"][data-skin="royal"] #home-hub:not([hidden]):not([data-vault-home-preview]) .neon-home-brand {filter:grayscale(1) sepia(1) saturate(1.6) brightness(1.18)!important;}
+
+/* P9.9B: open HUD and the reference glass surface treatment. The shared
+   geometry compiler owns sizes; these are paint tokens only. */
+@layer neonControls {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) {
+  background:none!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress .home-status-row > :not(#premium-player-avatar):not(.home-settings-trigger) {
+  background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) > button:not([hidden]) {
+  --rim:var(--p95-rim)!important;--face:var(--p95-face)!important;
+  background:linear-gradient(142deg,color-mix(in srgb,var(--p95-edge) 30%,transparent) 0 9%,transparent 9% 79%,color-mix(in srgb,var(--p95-edge) 30%,transparent) 79% 88%,transparent 88%),linear-gradient(180deg,#ffffff38,transparent 35%,#0004 70%,color-mix(in srgb,var(--p95-edge) 24%,transparent)),var(--face)!important;color:var(--p95-ink)!important;
+  box-shadow:inset 0 0 0 1px var(--p95-edge),inset 0 -3px 8px #0007!important;
+  text-shadow:0 1px 2px var(--p95-bg)!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) > button:not([hidden])::before {
+  background:linear-gradient(142deg,color-mix(in srgb,var(--p95-edge) 38%,transparent) 0 9%,transparent 9% 79%,color-mix(in srgb,var(--p95-edge) 38%,transparent) 79% 88%,transparent 88%),linear-gradient(180deg,#ffffff38,transparent 35%,#0004 70%,color-mix(in srgb,var(--p95-edge) 24%,transparent)),var(--face)!important;
+  box-shadow:inset 0 1px var(--p95-edge),inset 0 -1px var(--p95-edge),inset 0 0 8px color-mix(in srgb,var(--p95-edge) 26%,transparent)!important;
+ }
+}

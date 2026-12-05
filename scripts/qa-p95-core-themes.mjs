@@ -38,7 +38,7 @@ try{
   page.on('pageerror',e=>report.browserErrors.push(tag+': '+e.message));
   const click=s=>page.locator(s).click({timeout:10000});
   const snapshot=()=>page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
-  const ready=()=>page.waitForFunction(()=>document.documentElement.dataset.rmReady==='1',{},{timeout:25000});
+  const ready=()=>page.locator('html[data-rm-ready="1"]').waitFor({state:'attached',timeout:25000});
   const open=async()=>{await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await ready();};
   const capture=async(name,selector,kind,expectedAsset=null)=>{
    const m=await page.evaluate(async({selector,expectedAsset})=>{
@@ -311,7 +311,7 @@ try{
     await page.evaluate(()=>{document.getElementById('profile-section-stats').checked=true;});
     await capture(id+'-profile-statistics','#view-menu','css-fixture');
     const stats=await page.locator('#profile-stat-grid').evaluate(e=>({visible:e.getClientRects().length>0,columns:getComputedStyle(e).gridTemplateColumns.split(' ').length}));
-    check(stats.visible&&stats.columns===2,tag+' '+id+' shared Statistics grid');
+    check(stats.visible&&stats.columns===3,tag+' '+id+' shared Statistics grid (Neon three-column hierarchy)');
     await page.evaluate(()=>{document.getElementById('profile-section-players').checked=true;});
    }
    if(scene==='skin-page'){
