@@ -123,3 +123,20 @@
     & #overlay.flex[data-outcome="draw"] .rm-result-trophy { background-image: url('/assets/themes/royal/p98/royal-draw.webp') !important; }
   }
 }
+
+/* P9.11A: Royal startup uses the existing launch timeline and artwork. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #view-menu #home-hub:not([hidden]):not([data-vault-home-preview]) {
+  & #premium-hero-stage:not([hidden]) .neon-home-brand {animation:rm-royal-intro-rhombus 2.6s ease-out both!important;}
+  & #premium-hero-stage:not([hidden]) .neon-home-brand::before {animation:rm-home-logo-wordmark .48s ease-out 2.02s both!important;}
+  & #premium-hero-stage:not([hidden]) .neon-home-brand::after {content:"";position:absolute;inset:35% 12% 0;pointer-events:none;background:radial-gradient(ellipse at center,#ffe7a788,transparent 65%);animation:rm-royal-intro-flash 1.1s ease-out 1.3s both!important;}
+  & :is(#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools) {animation:rm-intro-ui .35s ease-out 2.70s both!important;}
+ }
+ @keyframes rm-royal-intro-rhombus {0%,20% {opacity:0;filter:brightness(.7);}55% {opacity:1;filter:brightness(1.35);}100% {opacity:1;filter:none;}}
+ @keyframes rm-royal-intro-flash {0%,100% {opacity:0;}35% {opacity:1;}}
+ @media (prefers-reduced-motion:reduce) {
+  :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) :is(.neon-home-brand,#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools),
+  :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::before {animation:none!important;opacity:1!important;}
+  :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::after {display:none!important;}
+ }
+}
