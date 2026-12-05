@@ -140,3 +140,44 @@
   :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::after {display:none!important;}
  }
 }
+
+/* P9.11B–F: shared Royal paint roles; no changes to hit targets or rules. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"] {
+  --royal-control-rim:linear-gradient(180deg,#fff0c4,#bd904c 38%,#76502a 72%,#e4bc78);
+  --royal-control-face:linear-gradient(180deg,#735333,#39291b 42%,#20160e 75%,#5b3c20);
+  --royal-primary-rim:linear-gradient(180deg,#fff7d8,#f3c46b 38%,#a36a26 72%,#ffe4a0);
+  --royal-primary-face:linear-gradient(180deg,#b0803c,#765020 42%,#42270e 75%,#94642c);
+  --royal-panel:linear-gradient(145deg,#302216ef,#160f0bed);
+  --royal-ink:#fff3dc;
+ }
+ :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button:not([hidden]),
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#quick-settings:not([hidden])) #quick-settings:not([hidden]) :is(.btn-group button,#setup-play):not([hidden]),
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#career-page:not([hidden])) #career-page:not([hidden]) :is(#career-direct-nav button,#career-screen-prev,#career-screen-next,#career-open-mission,#career-level-play,#career-start-btn) {
+  --rim:var(--royal-control-rim)!important;--face:var(--royal-control-face)!important;
+  color:var(--royal-ink)!important;
+ }
+ :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #startBtn:not(:disabled),
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#quick-settings:not([hidden])) #quick-settings:not([hidden]) :is(.btn-group button:is(.selected,[aria-pressed="true"]),#setup-play:not(:disabled)),
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#career-page:not([hidden])) #career-page:not([hidden]) :is(#career-direct-nav button[aria-pressed="true"],#career-level-play:not(:disabled),#career-start-btn:not(:disabled)) {
+  --rim:var(--royal-primary-rim)!important;--face:var(--royal-primary-face)!important;
+ }
+ :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #premium-home-progress:not([hidden]) {
+  background:linear-gradient(180deg,#21170dcc,#21170d44)!important;color:var(--royal-ink)!important;
+ }
+ :root[data-edition="core"][data-skin="royal"]:not([data-rm-intro="1"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden]) .neon-home-brand {
+  filter:brightness(1.17) drop-shadow(0 0 8px #e8b85c44)!important;
+ }
+ :root[data-edition="core"][data-skin="royal"] #view-game :is(#canvas-wrapper,#canvas) {background:transparent!important;box-shadow:none!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game #scoreboard .player-card {background:var(--royal-panel)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#career-page:not([hidden])) #career-page:not([hidden]) :is(#career-chapter-hero,.mission-detail,.rm-career-progress,.premium-rival-card) {background:var(--royal-panel)!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-menu #menu-page:not([hidden]):has(#career-page:not([hidden])) #career-page:not([hidden]) #chapter-route button[data-level-state="cleared"] {--rim:linear-gradient(145deg,#e6d3a2,#a98142,#cdb17a)!important;--face:linear-gradient(150deg,#51402a,#2b2116)!important;}
+ :root[data-edition="core"][data-skin="royal"] #career-page progress {accent-color:#e6b65d!important;}
+ :root[data-edition="core"][data-skin="royal"] #career-page progress::-webkit-progress-value {background:linear-gradient(90deg,#a97832,#ffe4a0)!important;}
+ :root[data-edition="core"][data-skin="royal"] #career-page progress::-moz-progress-bar {background:linear-gradient(90deg,#a97832,#ffe4a0)!important;}
+ :root[data-edition="core"][data-skin="royal"] #daily-modal:not([hidden]) :is(#daily-instruction,#daily-feedback) {background:var(--royal-panel)!important;color:var(--royal-ink)!important;}
+ :root[data-edition="core"][data-skin="royal"] :is(#daily-modal:not([hidden]) :is(#daily-next-btn,#daily-close-btn),#help-modal.flex .tutorial-actions button,#view-game :is(#controls button,#game-back-btn),#overlay.flex :is(#againBtn,#backMenuBtn,#nextCareerBtn,#result-back-btn,#result-prev,#result-next)):not([hidden]) {
+  background:var(--royal-control-face)!important;border-color:#d5ae6b!important;color:var(--royal-ink)!important;box-shadow:inset 0 1px #ffe7b599,inset 0 -1px #c99b5666,inset 0 0 10px #e8b85c33!important;
+ }
+ :root[data-edition="core"][data-skin="royal"] :is(#daily-modal:not([hidden]) #daily-next-btn,#overlay.flex #nextCareerBtn):not([hidden]):not(:disabled) {background:var(--royal-primary-face)!important;border-color:#ffe4a0!important;}
+}
