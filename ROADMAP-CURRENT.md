@@ -672,3 +672,8 @@ Owner supplied capture_chromium_screenshots_and_run_regression_checks(8).log: re
 ## P9.7C.3 — integrated Browser QA PASS (2026-12-04)
 
 Owner supplied RombMaster_14_artifacts.zip: source-commit 535c04f0a3ce58ae90fb8e0ce07409e57c3ad5c9; browser 2909/2909 PASS, 168 screenshots, zero browser errors; regression 457/457 PASS (7274.625791 ms); status browser=0/regression=0. Responsive crest checks pass. Visual review of Royal and White 412x915 sheets shows improved Royal crest hierarchy and multi-column profile counters, but compressed Profile tabs, cyan Settings switch accents and residual theme inconsistencies remain; fixture gameplay/daily/store do not prove populated runtime screens and Home preview is not active Home. No new runtime changes. Proceed with isolated Royal Android QA #3; verify actual Profile tabs/modal, Career, populated board and reward layout, toggle paint, Home and navigation; no skin activation or release approval until visual acceptance. Remaining four skin packs still require production artwork/polish.
+
+
+## P9.8A.5 — Royal Gold artwork integration (2026-12-05)
+
+Royal Gold Picsart artwork candidate integration complete, local regression and browser checks passed. Next gate: grouped Royal Gold Device QA APK and physical-device visual acceptance. After Royal approval, reuse the theme package for Cyberpunk, Ice & Fire, Classic Wood and Minimal White, then proceed with tactical rival duels in Career.

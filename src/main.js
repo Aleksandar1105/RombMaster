@@ -79,6 +79,7 @@ import './theme-p97-home-materials.css';
 import './theme-p97-match-materials.css';
 import './theme-p97-secondary-materials.css';
 import './theme-p96-layout.css';
+import './theme-p98-royal-artwork.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
@@ -876,7 +877,7 @@ function showSkinPreview() {
     if(coreEdition){
         el('rm-vault-effects-canvas').hidden=Boolean(skin.prestige);
         const victoryArt=el('rm-vault-victory-art');
-        victoryArt.src=coreEdition&&skin.id==='royal' ? '/assets/themes/royal/crests/victory-royal.svg' : (vaultArtReady ? '/assets/premium/vault-p68/victory-'+skin.id+'.webp' : '/assets/premium/master/'+skin.id+'-master-victory.webp');
+        victoryArt.src=coreEdition&&skin.id==='royal' ? '/assets/themes/royal/p98/victory-royal.webp' : (vaultArtReady ? '/assets/premium/vault-p68/victory-'+skin.id+'.webp' : '/assets/premium/master/'+skin.id+'-master-victory.webp');
         victoryArt.dataset.vaultAlpha=String(vaultArtReady);
         victoryArt.alt=skin.name+' victory artwork';
     }

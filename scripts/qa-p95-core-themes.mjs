@@ -4,15 +4,19 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {Board} from '../src/board.js';
 const require=createRequire(process.env.RM_QA_MODULE_ROOT?process.env.RM_QA_MODULE_ROOT+'/package.json':import.meta.url);
 const {chromium}=require('playwright');
-const dir='artifacts/core-theme-qa';
+const royalDevice=process.argv.includes('--royal-device');
+const dir=royalDevice?'artifacts/royal-device-browser':'artifacts/core-theme-qa';
 await mkdir(dir,{recursive:true});
-const report={checks:[],screens:[],failures:[],browserErrors:[],scope:'Real Vault previews; other non-Neon screens are DOM/CSS visual fixtures, not equip or gameplay QA.'};
+const report={checks:[],screens:[],failures:[],browserErrors:[],scope:royalDevice?'Isolated Royal build, real Vault and resumed matches.':'Real Vault previews; other non-Neon screens are DOM/CSS visual fixtures, not equip or gameplay QA.'};
 const check=(ok,label)=>{report.checks.push({label,pass:!!ok});if(!ok)report.failures.push(label);};
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
 const ids=['neon','royal','cyber','ice','wood','white'];
 const themeContract=JSON.parse(await readFile(new URL('../design/theme-p96-asset-contract.json',import.meta.url),'utf8'));
+const royalPack=themeContract.packs.royal.p98Artwork;
+const royalAsset=name=>'/assets/themes/royal/p98/'+name+'.webp';
 const sceneSlots={'quick-settings':'quick','career-page':'career','player-settings':'profile','skin-page':'vault','comfort-settings':'settings','arcade-page':'arcade',gameplay:'gameplay',help:'help',daily:'daily'};
 const routedAsset=(id,slot)=>themeContract.packs[id].slots[slot].preview||themeContract.packs[id].slots[slot].fallback;
 const colors={
@@ -89,7 +93,92 @@ try{
    if(!result.before.includes(expected)||!result.routed?.includes(result.probe))console.log(JSON.stringify({route:label,...result}));
    return result;
   };
+  // Inspect the visible element that paints each image, including generated content.
+  const verifyArt=async(label,entries)=>{
+   const probes=await page.evaluate(async entries=>{
+    return Promise.all(entries.map(async ([selector,file,pseudo])=>{
+     const element=document.querySelector(selector);
+     if(!element)return {selector,file,visible:false};
+     const paint=getComputedStyle(element,pseudo), bounds=element.getBoundingClientRect();
+     const visible=element.checkVisibility({opacityProperty:true,visibilityProperty:true}) && bounds.width>0 && bounds.height>0 &&
+      (!pseudo || (paint.content!=='none' && parseFloat(paint.height)>0 && paint.display!=='none'));
+     const source=element instanceof HTMLImageElement ? new URL(element.currentSrc).pathname :
+      paint.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
+     const matches=!!source && new URL(source,location.href).pathname===file;
+     let decoded=false;
+     if(matches){
+      const image=new Image(); image.src=source;
+      try{await image.decode(); decoded=image.naturalWidth>0;}catch{}
+     }
+     return {selector,file,visible,matches,decoded};
+    }));
+   },entries);
+   for(const probe of probes)check(probe.visible && probe.matches && probe.decoded,tag+' '+label+' paints '+probe.file+' on '+probe.selector);
+  };
+  const verifyHomeArt=async(royal,preview=false)=>{
+   const brand='#premium-hero-stage .neon-home-brand';
+   if(!royal){
+    const painted=await page.locator(brand).evaluate(el=>[getComputedStyle(el).backgroundImage,getComputedStyle(el,'::before').backgroundImage,
+     getComputedStyle(document.querySelector('#startBtn > svg')).backgroundImage].join(' '));
+    check(!painted.includes('/royal/p98/'),tag+' other Home has no Royal art');
+    return;
+   }
+   const icons=[
+    ['#startBtn > svg','quick-play'],['#continueBtn > svg','continue'],['#daily-open-btn > svg','daily'],
+    ['.mode-grid [data-page="career-page"] > svg','career'],['.mode-grid [data-page="player-settings"] > svg','profile'],
+    ['.home-settings-trigger > svg','settings'],['#home-skin-store > svg','store'],['#helpBtn > svg','help'],
+    ['#premium-player-xp .rm-hud-label','xp','::before'],['#premium-player-stars .rm-hud-label','stars','::before'],
+    ...(preview ? [['.home-coin-count > svg','coins'],['.home-gem-count > svg','gems']] :
+     [['.home-coin-count .rm-hud-label','coins','::before'],['.home-gem-count .rm-hud-label','gems','::before']])
+   ];
+   await verifyArt(preview?'Royal Home preview':'Royal Home',[
+    [brand,royalAsset('rhombus')],[brand,royalAsset('logo'),'::before'],
+    ...icons.map(([selector,name,pseudo])=>[selector,royalAsset('icon-'+name),pseudo])
+   ]);
+  };
   await open();
+  if(royalDevice){
+   check(await page.locator('html').getAttribute('data-skin')==='royal',tag+' QA build opens Royal Home');
+   await verifyHomeArt(true);
+   await capture('royal-home','#home-hub','actual');
+   await click('#home-skin-store');
+   await click('#skin-options [data-skin-id="royal"]');
+   const storeState=await snapshot();
+   check(await page.locator('#skin-equip').isDisabled(),tag+' Royal equip remains gated');
+   await click('#skin-home-preview');
+   await verifyHomeArt(true,true);
+   await click('#home-preview-close');
+   check(await page.locator('html').getAttribute('data-skin')==='royal',tag+' Store restores QA theme');
+   await click('#skin-detail-next');await click('#skin-detail-next');
+   await verifyArt('Royal Effects',[['#rm-vault-victory-art',royalPack.crests.victory]]);
+   check(await snapshot()===storeState,tag+' QA previews preserve player data');
+
+   // Resume legal small-board matches one move before the end. The winner of
+   // the first completes the board by touch. In the second the AI moves on resume.
+   const board=new Board(4),edges=board.getFreeMoves();
+   for(const [outcome,offset] of [['victory',0],['defeat',1]]){
+    const order=edges.slice(offset).concat(edges.slice(0,offset)),last=order.pop();
+    await page.evaluate(moves=>localStorage.setItem('rhombus_save',JSON.stringify({
+     version:1,settings:{size:4,mode:'ai',diff:'easy'},moves
+    })),order);
+    await open();
+    await click('#continueBtn');
+    if(outcome==='victory'){
+     const point=await page.locator('#canvas').evaluate((canvas,{last,side})=>{
+      const size=parseFloat(canvas.style.width),cell=(size-14)/side,rect=canvas.getBoundingClientRect();
+      return {x:rect.left+rect.width*(7+(last.c+(last.t==='h'?.5:0))*cell)/size,
+       y:rect.top+rect.height*(7+(last.r+(last.t==='v'?.5:0))*cell)/size};
+     },{last,side:board.S});
+     await page.touchscreen.tap(point.x,point.y);
+    }
+    await page.locator('#overlay.flex[data-outcome="'+outcome+'"]').waitFor({timeout:10000});
+    await verifyArt('Royal match',[['#overlay .rm-result-trophy',royalPack.crests[outcome]]]);
+    await capture('royal-'+outcome,'#overlay','resumed-match',royalPack.crests[outcome]);
+   }
+   await ctx.close();
+   continue;
+  }
+  await verifyHomeArt(false);
   await capture('neon-home','#home-hub','actual');
   // Actual Home DOM with candidate presentation attributes only; no equip or storage writes.
   for(const id of ids.slice(1)){
@@ -107,6 +196,12 @@ try{
    check(geometry.profile&&geometry.cols===3,tag+' '+id+' shared Home navigation');
    check(await snapshot()===before,tag+' '+id+' Home geometry probe preserves storage');
   }
+  const initialSkin=await page.locator('html').getAttribute('data-skin');
+  try{
+   await page.evaluate(()=>{document.documentElement.dataset.skin='royal';});
+   await verifyHomeArt(true);
+   await capture('royal-home','#home-hub','css-fixture');
+  }finally{await page.evaluate(id=>{document.documentElement.dataset.skin=id;},initialSkin);}
   await click('#home-skin-store');
   for(const id of ids){
    await click('#skin-options [data-skin-id="'+id+'"]');
@@ -114,6 +209,7 @@ try{
    check(await page.locator('#skin-equip').isDisabled(),tag+' '+id+' equip remains gated');
    await click('#skin-home-preview');
    if(id!=='neon')await verifyRoute(id,'home','#home-hub','#premium-hero-stage','::before');
+   await verifyHomeArt(id==='royal',true);
    const home=await capture(id+'-home-preview','#home-hub','actual-preview');
    check(home.skin==='neon',tag+' '+id+' preview preserves active skin');
    if(id==='royal'){
@@ -134,7 +230,9 @@ try{
    await capture(id+'-board-preview','#skin-stage','actual-preview');
    check(await page.locator('#skin-stage').getAttribute('data-preview-skin')===id,tag+' '+id+' real board preview');
    await click('#skin-detail-next');
-   await capture(id+'-effects-preview','[data-skin-detail-screen="effects"]','actual-preview',id==='royal'?themeContract.packs.royal.crests.victory:'/assets/premium/vault-p68/victory-'+id+'.webp');
+   const effectsArt=id==='royal'?royalPack.crests.victory:'/assets/premium/vault-p68/victory-'+id+'.webp';
+   await verifyArt(id+' actual Effects',[['#rm-vault-victory-art',effectsArt]]);
+   await capture(id+'-effects-preview','[data-skin-detail-screen="effects"]','actual-preview',effectsArt);
    check(await snapshot()===before,tag+' '+id+' previews preserve persisted data');
    // Back follows the real detail hierarchy: Effects → Board → Overview → catalog.
    await click('#page-back');
@@ -181,7 +279,8 @@ try{
    },{id,values:colors[id],scene,outcome});
    const slot=outcome||sceneSlots[scene];
    await verifyRoute(id,slot,selector,selector);
-   const asset=outcome?themeContract.packs[id].crests[outcome]:routedAsset(id,slot);
+   const crests=id==='royal'?royalPack.crests:themeContract.packs[id].crests;
+   const asset=outcome?crests[outcome]:routedAsset(id,slot);
    const m=await capture(id+'-'+(outcome||scene),selector,'css-fixture',asset);
    if(scene==='quick-settings'){
     const geometry=await page.locator('#setup-play').evaluate(e=>{
@@ -198,6 +297,12 @@ try{
     check(geometry.restored===geometry.before,tag+' '+id+' shared shape probe restored');
    }
    check(m.skin===id,tag+' '+id+' '+scene+' fixture marker');
+   if(id==='royal' && scene==='career-page')
+    await verifyArt('Royal Career',['levels','mission','rivals'].map(name=>['[data-career-tab="'+name+'"] > svg',royalAsset('icon-'+name)]));
+   if(id==='royal' && scene==='arcade-page')
+    await verifyArt('Royal Infinity',[['#arcade-infinity > svg',royalAsset('icon-infinity')]]);
+   if(id==='royal' && scene==='player-settings')
+    await verifyArt('Royal Profile',['coins','gems','xp','stars'].map(name=>['.rm-profile-metrics > div:has(#rm-profile-'+name+') > span',royalAsset('icon-'+name),'::before']));
    if(scene==='career-page'){
     const tabs=await page.locator('#career-direct-nav').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,buttons:e.querySelectorAll('[data-career-tab]').length}));
     check(tabs.columns===3&&tabs.buttons===3,tag+' '+id+' shared Career tabs');
@@ -261,7 +366,7 @@ try{
     if(m.overflow.x>2)console.log(JSON.stringify({tag,id,scene,overflow:m.overflow,sceneBounds:m.scene,details:m.overflowDetails}));
    }
    if(outcome)check(!!m.trophy&&m.trophy.includes(outcome==='victory'?'victory-'+id:id+'-'+outcome),tag+' '+id+' '+outcome+' crest CSS');
-   if(id==='royal'&&outcome)check(!!m.trophy&&m.trophy.includes(asset),tag+' royal '+outcome+' exact P9.6 crest route');
+   if(id==='royal'&&outcome)check(!!m.trophy&&m.trophy.includes(asset),tag+' royal '+outcome+' exact reviewed Picsart crest');
    check(await snapshot()===before,tag+' '+id+' '+scene+' fixture did not change persisted data');
    await open(); // discard all DOM mutations, assert real gate still restores Neon
    check(await page.locator('html').getAttribute('data-skin')==='neon',tag+' '+id+' reload restores Neon');
@@ -278,4 +383,4 @@ try{
 }catch(e){report.failures.push(e.stack||String(e));}
 finally{await browser?.close();server.kill();check(report.browserErrors.length===0,'No uncaught browser errors');await writeFile(dir+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify({checks:report.checks.length,screens:report.screens.length,failures:report.failures,browserErrors:report.browserErrors},null,2));}
 assert.equal(report.failures.length,0,'P9.5C visual QA failed; inspect report and screenshots');
-console.log('P9.5C CORE THEME VISUAL QA: PASS');
+console.log(royalDevice?'ROYAL DEVICE BROWSER QA: PASS':'P9.5C CORE THEME VISUAL QA: PASS');

@@ -129,6 +129,122 @@
         "victory": "/assets/themes/royal/crests/victory-royal.svg",
         "defeat": "/assets/themes/royal/crests/royal-defeat.svg",
         "draw": "/assets/themes/royal/crests/royal-draw.svg"
+      },
+      "p98Artwork": {
+        "status": "candidate-reviewed",
+        "reviewSource": "09fe363501403a73d55c82983ef481c70434f59d",
+        "files": {
+          "logo.webp": {
+            "sourceKey": "logo",
+            "sha256": "6298498264c2d43ae463d2a0fa971fbac92c3fc570c439af9449ae495cb06d68",
+            "bytes": 70378
+          },
+          "rhombus.webp": {
+            "sourceKey": "rhombus",
+            "sha256": "8a7d482cc53ca67ecfd7c98c73be1d5a62ec83cad0d119ff75ede14de7d1333d",
+            "bytes": 145314
+          },
+          "victory-royal.webp": {
+            "sourceKey": "victory",
+            "sha256": "ef0d19d948d669a4f85f662a4e15f493c4b49effadfd10aa0c3e4d20efa554b5",
+            "bytes": 175558
+          },
+          "royal-defeat.webp": {
+            "sourceKey": "defeat",
+            "sha256": "311931adbb686b05b5aa8b8996b7c830420271d9364cb8b8261f39c01f271be0",
+            "bytes": 135856
+          },
+          "royal-draw.webp": {
+            "sourceKey": "draw",
+            "sha256": "ba3cdc27575c8b0032a94876ba81fdfe441eaa5ef72c31cb7282079d7e5886df",
+            "bytes": 142108
+          },
+          "icon-quick-play.webp": {
+            "sourceKey": "icon-quick-play",
+            "sha256": "f2c92ced2d01a9a91da405a2277380673851e48dce5ec80847fb7aee176ecc9c",
+            "bytes": 7512
+          },
+          "icon-continue.webp": {
+            "sourceKey": "icon-continue",
+            "sha256": "2ae080758bd1bdb1396975961334f64f748209c28578b5bf8c6e7aba16eb1a52",
+            "bytes": 7214
+          },
+          "icon-daily.webp": {
+            "sourceKey": "icon-daily",
+            "sha256": "8327d545fa943aa12a3e9a333f5664d42e9ec9a9b13272276d3b114b0e01dfab",
+            "bytes": 8262
+          },
+          "icon-career.webp": {
+            "sourceKey": "icon-career",
+            "sha256": "4446d3d35ed719e62dd250b8b7c5dd64d7fab6dec97d62f58f51b6eed957d1d1",
+            "bytes": 7296
+          },
+          "icon-profile.webp": {
+            "sourceKey": "icon-profile",
+            "sha256": "8b8c8c0d8708ae75108bfa8625f4abf44138be22779c6a09658a15a23186d217",
+            "bytes": 7150
+          },
+          "icon-settings.webp": {
+            "sourceKey": "icon-settings",
+            "sha256": "ca286925cab6639a3ae3e83435614d6d47a299d2d6b76f15e8ec1beaccbeefe7",
+            "bytes": 7600
+          },
+          "icon-store.webp": {
+            "sourceKey": "icon-store",
+            "sha256": "eef33b773e3d16193b5789250b5fee238ad3d3397525449eb1b24430a42c67f8",
+            "bytes": 7804
+          },
+          "icon-infinity.webp": {
+            "sourceKey": "icon-infinity",
+            "sha256": "04bbc7a98658f4a7a61bf352164ab88c961302210f028aa465c1ba8607ad4427",
+            "bytes": 7756
+          },
+          "icon-levels.webp": {
+            "sourceKey": "icon-levels",
+            "sha256": "df32723db1201cd34e18dbe771499102bb5cd73e65261248e49e144307a5c7ca",
+            "bytes": 7638
+          },
+          "icon-mission.webp": {
+            "sourceKey": "icon-mission",
+            "sha256": "d834401bf28342014424c4f98d38b742121560ca3b6e4799daf26eb059d33dc7",
+            "bytes": 7844
+          },
+          "icon-rivals.webp": {
+            "sourceKey": "icon-rivals",
+            "sha256": "1ef71ebd4285840eb1c88238cc61daa1328e8c9d83b0502382b83b09a4a7d379",
+            "bytes": 7826
+          },
+          "icon-help.webp": {
+            "sourceKey": "icon-help",
+            "sha256": "55286acf5ab2f357abe45e8637e96cdc884c5e1c43e6e713b298fc740bbf6166",
+            "bytes": 7502
+          },
+          "icon-coins.webp": {
+            "sourceKey": "icon-coins",
+            "sha256": "49595a2ae4032ba0a83e739be2c043a6bd7994fee8c082c7ffce13168d8c2566",
+            "bytes": 7878
+          },
+          "icon-gems.webp": {
+            "sourceKey": "icon-gems",
+            "sha256": "fce2a53f045b4a07972791092b56695f3cde4e9478a9f183b20eb944f2405a9d",
+            "bytes": 7678
+          },
+          "icon-xp.webp": {
+            "sourceKey": "icon-xp",
+            "sha256": "d371a5d001ef1113db413479bbc41ca94619c8ea39f2451ac78fc501f12cb5d7",
+            "bytes": 8012
+          },
+          "icon-stars.webp": {
+            "sourceKey": "icon-stars",
+            "sha256": "f80ab53bcec29c10d8ef9b1ef6b131e6046e49019fba9479378863e22c49edb8",
+            "bytes": 7496
+          }
+        },
+        "crests": {
+          "victory": "/assets/themes/royal/p98/victory-royal.webp",
+          "defeat": "/assets/themes/royal/p98/royal-defeat.webp",
+          "draw": "/assets/themes/royal/p98/royal-draw.webp"
+        }
       }
     },
     "cyber": {

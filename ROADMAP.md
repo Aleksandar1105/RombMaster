@@ -955,3 +955,8 @@ Owner supplied build 6b12ae842a25a1c71c7dad9b, source 0c3b473, 455/455 regressio
 ## P9.7C.3 — responsive crest QA contract (2026-12-04)
 
 Owner supplied capture_chromium_screenshots_and_run_regression_checks(8).log: regression 457/457 PASS (5116.353333 ms), browser 2849/2855 PASS, 6 failures (Royal victory/defeat/draw at 360x780 and 412x915), 168 screenshots generated, zero browser errors. No screenshots or exact source revision supplied. Source inspection found the old Royal-only 190px cap conflicts with deliberately enlarged P9.7C.2 responsive tokens. Commit 87050ff replaces this check with independent expected clamp dimensions (victory 150–230px; other outcomes 140–220px), both measured dimensions and viewport containment for every candidate skin/outcome. No runtime CSS or art changes; new browser check count and results pending rerun. Do not claim visual approval until screenshots and real Royal device QA are reviewed, including full reward layout. Production and entitlement gates unchanged.
+
+
+## P9.8A.5 — Royal Gold artwork integration (2026-12-05)
+
+P9.8 Royal Gold premium art candidate integration: 21/21 reviewed WebPs imported and wired. Local QA passed: 457 regression tests, 3,024 Core visual checks, 121 isolated Royal browser checks. Android package assets verified; signed physical-device QA remains pending before skin approval. Other skin packs and then tactical Career rival duels remain the next milestones.

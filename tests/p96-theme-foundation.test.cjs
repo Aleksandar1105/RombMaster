@@ -87,5 +87,7 @@ test('P9.6G.6 Royal polish is isolated and Effects uses the result crest',()=>{
  const css=read('src/core-p95-theme-materials.css').split('/* P9.6G.6 —')[1];
  assert.ok(css);
  for(const line of css.split('\n').filter(l=>l.startsWith(':root')))assert.ok(line.startsWith(':root[data-edition="core"][data-skin="royal"]'));
- assert.ok(read('src/main.js').includes("coreEdition&&skin.id==='royal' ? '/assets/themes/royal/crests/victory-royal.svg'"));
+ const victory = contract.packs.royal.p98Artwork.crests.victory;
+ assert.ok(read('src/main.js').includes(`coreEdition&&skin.id==='royal' ? '${victory}'`));
+ assert.ok(read('src/theme-p98-royal-artwork.css').includes(victory));
 });

@@ -1,0 +1,160 @@
+/* Royal Gold uses the existing controls and hit targets. The Store shows its
+   Home preview under the equipped Neon root. */
+@layer neonControls {
+  :is(
+    :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub:not([data-vault-home-preview]),
+    :root[data-edition="core"][data-skin="neon"] #view-menu #home-hub[data-vault-home-preview="royal"]
+  )[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) {
+    & #premium-hero-stage:not([hidden]) .neon-home-brand {
+      width: min(100%, 400px) !important;
+      aspect-ratio: 3 / 2;
+      z-index: 1;
+      background: url('/assets/themes/royal/p98/rhombus.webp') center bottom / auto 67% no-repeat !important;
+      filter: none !important;
+      mix-blend-mode: normal !important;
+    }
+    /* The reviewed wordmark occupies the middle band of its transparent canvas. */
+    & #premium-hero-stage:not([hidden]) .neon-home-brand::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 34%;
+      background: url('/assets/themes/royal/p98/logo.webp') center / 100% auto no-repeat;
+      pointer-events: none;
+    }
+    & #premium-hero-stage:not([hidden]) .neon-home-brand > img {
+      opacity: 0 !important;
+    }
+    & #premium-hero-stage .neon-home-brand > :is(.neon-logo-rebuilt-board, .rm-home-ambient) {
+      visibility: hidden !important;
+    }
+
+    & #startBtn { --royal-icon: url('/assets/themes/royal/p98/icon-quick-play.webp'); }
+    & #continueBtn { --royal-icon: url('/assets/themes/royal/p98/icon-continue.webp'); }
+    & #daily-open-btn { --royal-icon: url('/assets/themes/royal/p98/icon-daily.webp'); }
+    & [data-page="career-page"] { --royal-icon: url('/assets/themes/royal/p98/icon-career.webp'); }
+    & [data-page="player-settings"] { --royal-icon: url('/assets/themes/royal/p98/icon-profile.webp'); }
+    & .home-settings-trigger { --royal-icon: url('/assets/themes/royal/p98/icon-settings.webp'); }
+    & #home-skin-store { --royal-icon: url('/assets/themes/royal/p98/icon-store.webp'); }
+    & #home-arcade { --royal-icon: url('/assets/themes/royal/p98/icon-infinity.webp'); }
+    & #helpBtn { --royal-icon: url('/assets/themes/royal/p98/icon-help.webp'); }
+    & .home-coin-count { --royal-icon: url('/assets/themes/royal/p98/icon-coins.webp'); }
+    & .home-gem-count { --royal-icon: url('/assets/themes/royal/p98/icon-gems.webp'); }
+
+    & :is(.play-row button, .mode-grid button, .home-settings-trigger, #home-arcade, #helpBtn, .home-coin-count, .home-gem-count) > svg {
+      background: var(--royal-icon) center / auto 142% no-repeat !important;
+      filter: none !important;
+      & > * { opacity: 0 !important; }
+    }
+    & #premium-player-xp { --royal-icon: url('/assets/themes/royal/p98/icon-xp.webp'); }
+    & #premium-player-stars { --royal-icon: url('/assets/themes/royal/p98/icon-stars.webp'); }
+    & #premium-home-progress :is(#premium-player-xp, #premium-player-stars) .rm-hud-label::before {
+      content: "";
+      display: inline-block;
+      width: 1.25em;
+      height: 1.25em;
+      margin-inline-end: 2px;
+      vertical-align: middle;
+      background: var(--royal-icon) center / auto 142% no-repeat;
+    }
+    & .home-help-footer #helpBtn:not([hidden]) {
+      display: inline-flex !important;
+      flex-flow: row nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      & > svg {
+        display: block !important;
+        flex: none !important;
+        width: 18px !important;
+        height: 18px !important;
+      }
+    }
+  }
+
+  :root[data-edition="core"][data-skin="royal"] {
+    /* Keep text and artwork inside the existing P9.7 button rectangles. */
+    & #view-menu #home-hub:not([data-vault-home-preview]):not([hidden]) :is(.play-row, .mode-grid) > button:not([hidden]) {
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      padding: 2px 4px 2px 25px !important;
+      gap: 0 !important;
+      font-size: clamp(11px, 3.2vw, 14px) !important;
+      line-height: 1.05 !important;
+      & > svg {
+        display: block !important;
+        position: absolute !important;
+        left: 5px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 18px !important;
+        height: 18px !important;
+      }
+      & > small {
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 9px !important;
+        line-height: 1.1 !important;
+      }
+    }
+    & #home-hub:not([data-vault-home-preview]) :is(#daily-diamonds, #home-opening) { display: none !important; }
+
+    & #home-hub #premium-home-progress :is(.home-coin-count, .home-gem-count) .rm-hud-label::before {
+      content: "";
+      display: inline-block;
+      width: 1.25em;
+      height: 1.25em;
+      margin-inline-end: 2px;
+      vertical-align: middle;
+      background: var(--royal-icon) center / auto 142% no-repeat;
+    }
+
+    & [data-career-tab="levels"] { --royal-icon: url('/assets/themes/royal/p98/icon-levels.webp'); }
+    & [data-career-tab="mission"] { --royal-icon: url('/assets/themes/royal/p98/icon-mission.webp'); }
+    & [data-career-tab="rivals"] { --royal-icon: url('/assets/themes/royal/p98/icon-rivals.webp'); }
+    & #arcade-infinity { --royal-icon: url('/assets/themes/royal/p98/icon-infinity.webp'); }
+    & .rm-vault-balance, & .rm-profile-metrics > div:has(#rm-profile-coins) { --royal-icon: url('/assets/themes/royal/p98/icon-coins.webp'); }
+    & .rm-vault-gems, & .rm-profile-metrics > div:has(#rm-profile-gems) { --royal-icon: url('/assets/themes/royal/p98/icon-gems.webp'); }
+    & .rm-profile-metrics > div:has(#rm-profile-xp) { --royal-icon: url('/assets/themes/royal/p98/icon-xp.webp'); }
+    & .rm-profile-metrics > div:has(#rm-profile-stars) { --royal-icon: url('/assets/themes/royal/p98/icon-stars.webp'); }
+
+    & #menu-page:not([hidden]) :is(#career-direct-nav button[data-career-tab], #rm-vault-hud .rm-vault-balance, #arcade-infinity) > svg {
+      background: var(--royal-icon) center / auto 142% no-repeat !important;
+      filter: none !important;
+      & > * { opacity: 0 !important; }
+    }
+    & #menu-page #arcade-page #arcade-infinity > svg {
+      display: block !important;
+      position: absolute;
+      left: 50%;
+      top: 30%;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+    }
+    & #player-settings:not([hidden]) .rm-profile-metrics > div:has(:is(#rm-profile-coins, #rm-profile-gems, #rm-profile-xp, #rm-profile-stars)) > span::before {
+      content: "";
+      display: inline-block;
+      width: 1.3em;
+      height: 1.3em;
+      margin-inline-end: 2px;
+      vertical-align: middle;
+      background: var(--royal-icon) center / auto 142% no-repeat;
+    }
+    & #skin-detail-panel [data-skin-detail-screen="effects"]:not([hidden]) #rm-vault-victory-art[src="/assets/themes/royal/p98/victory-royal.webp"] {
+      display: block !important;
+      width: min(100%, 220px);
+      height: clamp(100px, 20dvh, 180px);
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    & #overlay.flex[data-outcome="victory"] .rm-result-trophy { background-image: url('/assets/themes/royal/p98/victory-royal.webp') !important; }
+    & #overlay.flex[data-outcome="defeat"] .rm-result-trophy { background-image: url('/assets/themes/royal/p98/royal-defeat.webp') !important; }
+    & #overlay.flex[data-outcome="draw"] .rm-result-trophy { background-image: url('/assets/themes/royal/p98/royal-draw.webp') !important; }
+  }
+}

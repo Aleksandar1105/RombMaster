@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -137,6 +137,35 @@ try{
  if(total>16*MiB)throw Error('P9.6 preview pack exceeds total budget');
  console.log('P96_THEME_PREVIEW_ASSETS: '+(count?'PASS':'PENDING')+' ('+count+'/65 staged, '+total+' bytes)');
 }catch(error){problems.push('P9.6 theme pack: '+error.message);}
+// Verify the reviewed Picsart files in every requested package, including stale extras.
+try {
+ const pack = JSON.parse(readFileSync(join(root, 'design/theme-p96-asset-contract.json'))).packs.royal.p98Artwork;
+ const review = JSON.parse(readFileSync(join(root, 'design/p98-royal-reviewed-hashes.json')));
+ const prefix = 'assets/themes/royal/p98';
+ const outcomes = {victory:'victory-royal', defeat:'royal-defeat', draw:'royal-draw'};
+ const files = Object.entries(review.sha256).map(([sourceKey, sha256]) => ({
+  sourceKey, sha256, name:(outcomes[sourceKey] ?? sourceKey) + '.webp'
+ }));
+ if (files.length !== 21 || pack.status !== review.status || pack.reviewSource !== review.reviewSource)
+  throw Error('Unexpected review identity or asset count');
+ const names = files.map(file => file.name).sort().join(',');
+ if (Object.keys(pack.files).sort().join(',') !== names) throw Error('Manifest filenames differ from review');
+ for (const [outcome, stem] of Object.entries(outcomes))
+  if (pack.crests[outcome] !== '/' + prefix + '/' + stem + '.webp') throw Error('Incorrect crest route: ' + outcome);
+ for (const [label, parent] of [['source',join(root,'src/public')], ...targets]) {
+  const folder = join(parent, prefix);
+  if (readdirSync(folder).sort().join(',') !== names) throw Error(label + ': unexpected file set');
+  let total = 0;
+  for (const {sourceKey, sha256, name} of files) {
+   const data = readFileSync(join(folder, name)), entry = pack.files[name];
+   if (entry.sourceKey !== sourceKey || entry.sha256 !== sha256 || entry.bytes !== data.length || hash(data) !== sha256)
+    throw Error(label + ': reviewed bytes differ for ' + name);
+   total += data.length;
+  }
+  if (total !== review.totalBytes) throw Error(label + ': unexpected total size');
+ }
+ console.log('P98_ROYAL_ARTWORK: PASS (' + files.length + '/21, ' + review.totalBytes + ' bytes)');
+} catch (error) { problems.push('P9.8 Royal pack: ' + error.message); }
 for(const [group,total] of Object.entries(bytes))if(total>limits[group][1])problems.push(group+' exceeds '+limits[group][1]+' byte budget: '+total);
 const masterBytes=Object.entries(bytes).filter(([k])=>k!=='reference'&&k!=='legacy').reduce((sum,[,n])=>sum+n,0);
 if(masterBytes>24*MiB)problems.push('Master assets exceed 24 MiB overall budget');

@@ -4,7 +4,7 @@ Owner approved phase and Royal Gold outcome crests. Preserve frozen Neon and P9.
 
 ## P9.8A — Royal Gold
 Picsart Drive folder: 43baa901-9107-4a7d-a12c-25ba0e673edc (RombMaster/P9.8 Premium Skin Artwork/Royal Gold).
-Source model: gpt-image-2.6-sunburst. Source PNG, alpha requested; actual alpha and content must be checked before conversion. Existing approved background art remains unchanged.
+Source model: gpt-image-2.6-sunburst. Source PNG, alpha requested; the review archive records alpha, dimensions and source hashes. Existing approved background art remains unchanged.
 
 | Asset | Status | Picsart source |
 |---|---|---|
@@ -21,11 +21,14 @@ Generation submitted: d072c69b-1b03-4b7e-a19a-73d8c6dba69b. 2048 square, 4x4 cel
 - Levels, Mission, Rivals, Help
 - Coins, Gems, XP, Stars
 
-Validate exact icon mapping, alpha, isolation, legibility at actual UI size. If sheet fails, retain existing icon fallback and regenerate only affected icons. Crop individual transparent icons; optimize WebP. Existing SVG/accessibility labels and handlers preserved. Do not ship an unvalidated sheet or hotlink runtime art.
+The approved reading order is preserved in the 16 individual WebPs. The icon sheet source is available in Picsart. [Royal Gold 4×4 sheet](https://gcdn.picsart.com/pipeline-output/6329463c-c70d-4b60-b269-f82233e938b5.png)
 
-## Remaining
-Validate alpha and safe margins, exact logo spelling, crest dimensions and silhouette; optimize and record byte sizes/hashes; integrate local assets through theme contract and scoped Royal CSS without changing geometry or Neon. Browser/regression then isolated Royal Android QA. No source integration or release approval yet. P10A tactical rival duels follows skins.
+## Reviewed Royal Gold candidate
 
+The review archive from `09fe363501403a73d55c82983ef481c70434f59d` contains the wordmark, central rhombus, three result crests and 16 icons. The 21 transparent WebPs total 791,682 bytes. The source names and SHA-256 digests are in `design/p98-royal-reviewed-hashes.json`. The runtime names, byte counts and outcome routes are under `packs.royal.p98Artwork` in `design/theme-p96-asset-contract.json`.
 
-## P9.8A.4 — staging workflow
-Icon sheet generation completed; PNG 2048x2048, 5,181,094 bytes, saved to Drive as royal-gold-icons-4x4.png (durable): https://gcdn.picsart.com/pipeline-output/6329463c-c70d-4b60-b269-f82233e938b5.png. All six source files are generated. Local environment could not resolve Picsart CDN; no local pixel inspection or conversion completed. Staging script 898cd6b and Codemagic workflow 5349e70 prepare candidate WebP files, alpha checks, per-cell crop, SHA256 report and review contact sheet; no runtime assets or automated push. Run RombMaster P9.8 Royal Artwork Review on feat/p96-shared-theme-foundation. Visual icon mapping, logo spelling and real UI readability remain open even if technical checks pass. Do not integrate until review.
+The game loads the reviewed bytes locally. The Skin Store shows the artwork in the Royal Home and Effects previews. The isolated Royal QA app also uses it on Home, Career, Profile, Infinity and the result screen. Core equip access stays gated by `CORE_READY_SKINS`. Physical-device acceptance is pending.
+
+To replay the import with Pillow installed, run `python3 scripts/activate-p98-royal-art.py /path/to/RombMaster_1_artifacts.zip`. The importer also accepts an unpacked review folder.
+
+For a device build, run `rombmaster-royal-device-qa` on `feat/p96-shared-theme-foundation`. The existing workflow runs regression tests, rebuilds an isolated Royal presentation and checks all 21 reviewed WebPs in the synced Android assets before creating the signed QA APK. Core and Royal browser checks already passed locally, including the draw layout fixture and real resumed-match wins and losses.
