@@ -1,3 +1,4 @@
+import './ui-p915-navigation.css';
 import './style.css';
 import './skin-store-compact.css';
 import './neon-screens.css';
@@ -81,6 +82,7 @@ import './theme-p97-secondary-materials.css';
 import './theme-p96-layout.css';
 import './theme-p98-royal-artwork.css';
 import './ui-p99-profile-parity.css';
+import './theme-p915-navigation.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';

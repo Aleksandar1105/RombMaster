@@ -72,7 +72,7 @@
         <div id="view-menu" class="view active-view">
             <div class="glass-panel home-shell">
                 <div id="home-hub" data-layout="premium" data-home-revision="3" data-neon-reference="1">
-                <div id="home-preview-bar" hidden><strong id="home-preview-label">Home preview</strong><button id="home-preview-close" type="button">Exit preview</button></div>
+                <div id="home-preview-bar" hidden><strong id="home-preview-label">Home preview</strong><button id="home-preview-close" type="button" class="rm-nav-button">Exit preview</button></div>
                 <header class="home-hero">
                     <img src="./brand-neon.webp" class="home-mark" alt="">
                     <div><h1 class="home-title">ROMB<span>MASTER</span></h1><small id="premium-skin-name">Neon Arena</small></div>
@@ -131,7 +131,7 @@
                 </div>
                 </div>
                 <div id="menu-page" hidden>
-                    <button type="button" id="page-back" class="btn-secondary">Back</button>
+                    <button type="button" id="page-back" class="rm-nav-button btn-secondary">Back</button>
                     <div id="rm-vault-hud" aria-label="Player balances">
                         <span class="rm-vault-balance" aria-label="Coins"><svg class="wallet-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="#a86614"/><circle cx="12" cy="12" r="7"/><path d="m12 7 1.5 3 3.4.5-2.5 2.4.6 3.5-3-1.6-3 1.6.6-3.5-2.5-2.4 3.4-.5Z"/></svg><strong id="rm-vault-coins">—</strong><span class="rm-vault-caption">Coins</span></span>
                         <span class="rm-vault-balance rm-vault-gems" aria-label="Gems"><svg class="wallet-symbol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9 7 3h10l5 6-10 12Z" fill="#573997"/><path d="M2 9h20M8 9l4 12 4-12-4-6Z"/></svg><strong id="rm-vault-gems">—</strong><span class="rm-vault-caption">Gems</span></span>
@@ -260,7 +260,7 @@
  <button id="arcade-progress-open" type="button">Progress &amp; Rewards</button>
  </div>
  <div id="arcade-play" class="arena-view" hidden>
- <button id="arcade-back" type="button" aria-label="Back to Arena">Back</button>
+ <button id="arcade-back" type="button" aria-label="Back to Arena" class="rm-nav-button">Back</button>
  <h3 id="arcade-title">Choose a challenge</h3><p id="arcade-instruction"></p>
  <div class="arena-match-hud"><p id="arcade-score"></p><p id="arcade-clock" aria-live="off"></p></div>
  <canvas id="arcade-canvas" hidden aria-label="Challenge board. Tap between dots to draw a line."></canvas>
@@ -268,7 +268,7 @@
  <button id="arcade-next" type="button" class="btn-primary" hidden>Play again</button>
  </div>
  <div id="arcade-progress" class="arena-view" hidden>
- <button id="arcade-progress-back" type="button" aria-label="Back to Arena">Back</button>
+ <button id="arcade-progress-back" type="button" aria-label="Back to Arena" class="rm-nav-button">Back</button>
  <nav class="rm-page-nav" aria-label="Progress categories"><button id="arena-category-prev" type="button">‹</button><strong id="arena-category-label">Statistics</strong><button id="arena-category-next" type="button">›</button></nav>
  <section class="arcade-performance" data-progress-pane="stats"><h3>Brain Performance</h3><button id="arcade-period" type="button">Last 30 days</button><div id="arcade-summary" class="arena-stat-grid"></div><small>Local practice statistics, not a measurement of intelligence.</small></section>
  <section id="arcade-rewards" class="arcade-rewards" aria-label="Arena rewards">
@@ -431,7 +431,7 @@
 
         <!-- GAME VIEW -->
         <div id="view-game" class="view hidden">
-            <button id="game-back-btn" type="button" hidden aria-label="Back to match setup" title="Back">Back</button>
+            <button id="game-back-btn" type="button" hidden aria-label="Back to match setup" title="Back" class="rm-nav-button">Back</button>
             <div class="arena-brand" aria-label="RombMaster"></div>
             <div id="match-mode"></div>
             <div id="scoreboard">
@@ -477,7 +477,7 @@
 
     <!-- MODALS -->
     <div id="overlay">
-        <button id="result-back-btn" type="button" hidden aria-label="Back to match setup" title="Back">Back</button>
+        <button id="result-back-btn" type="button" hidden aria-label="Back to match setup" title="Back" class="rm-nav-button">Back</button>
         <div class="glass-panel center-panel">
             <div class="arena-brand" aria-label="RombMaster"></div>
             <span id="result-stars" aria-hidden="true" hidden></span>
@@ -526,7 +526,7 @@
             <button id="tutorial-play" class="btn-secondary" type="button" hidden>Draw the fourth side</button>
             <p id="tutorial-step-text" aria-live="polite">Four starter squares are already owned.</p>
             <div class="tutorial-actions">
-                <button id="tutorial-back" type="button" class="btn-secondary" hidden aria-label="Back to previous tutorial step">Back</button>
+                <button id="tutorial-back" type="button" class="rm-nav-button btn-secondary" hidden aria-label="Back to previous tutorial step">Back</button>
                 <button id="tutorial-next" type="button" class="btn-primary">Next</button>
             </div>
             <button id="closeHelpBtn" class="text-btn full-width" type="button" aria-label="Back to Home">Close tutorial</button>
@@ -588,7 +588,7 @@
             <p class="rm-daily-reward">Complete all three · +30 Brain Points</p>
             <div class="daily-actions">
                 <button id="daily-next-btn" type="button" class="btn-primary" hidden>Next Challenge</button>
-                <button id="daily-close-btn" type="button" class="btn-secondary" aria-label="Back to menu">Back</button>
+                <button id="daily-close-btn" type="button" class="rm-nav-button btn-secondary" aria-label="Back to menu">Back</button>
             </div>
         </div>
     </div>

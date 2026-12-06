@@ -1,0 +1,20 @@
+/* Theme paint only. Neon is the reference material. */
+:root[data-edition="core"] {
+ --rm-nav-rim:radial-gradient(ellipse 75% 55% at 50% 0%,#e3ffff 0%,#71e8ff 24%,transparent 82%),linear-gradient(175deg,#8af0ff,#20d9fa 26%,#196c91 62%,#41e7ff);
+ --rm-nav-face:linear-gradient(180deg,#244965 0%,#10283e 28%,#081426 72%,#12314a);
+ --rm-nav-facet:#bffaff38;--rm-nav-edge:#d4faffb0;--rm-nav-light:#43dfff;
+ --rm-nav-ink:#f3faff;--rm-nav-text-shadow:0 1px 2px #020a1a;--rm-nav-focus:#fff0b0;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-nav-rim:var(--p95-rim);--rm-nav-face:var(--p95-face);--rm-nav-ink:var(--p95-ink);
+ --rm-nav-edge:var(--p95-edge);--rm-nav-light:var(--p95-edge);
+ --rm-nav-facet:color-mix(in srgb,var(--p95-edge) 30%,transparent);
+ --rm-nav-focus:var(--p95-edge);--rm-nav-text-shadow:none;
+}
+:root[data-edition="core"][data-skin="royal"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="royal"] {
+ --rm-nav-rim:linear-gradient(180deg,#fff0c4,#bd904c 38%,#76502a 72%,#e4bc78);
+ --rm-nav-face:linear-gradient(180deg,#735333,#39291b 42%,#20160e 75%,#5b3c20);
+ --rm-nav-ink:#fff3dc;--rm-nav-edge:#ffe7b599;--rm-nav-light:#d5ae6b;
+ --rm-nav-facet:#ffe7b533;--rm-nav-focus:#ffe5a2;--rm-nav-text-shadow:0 1px 2px #160d05;
+}
