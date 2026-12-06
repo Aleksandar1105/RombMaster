@@ -179,3 +179,16 @@
  box-sizing:border-box!important; min-height:var(--rm-ui-control-min-height)!important; height:var(--rm-ui-control-min-height)!important; width:auto!important; min-width:var(--rm-ui-back-width)!important; max-width:100%!important; padding:4px 12px!important; display:grid!important; place-items:center!important; flex:none!important; white-space:nowrap!important; border-radius:var(--rm-ui-button-radius)!important; clip-path:var(--rm-ui-compact-shape)!important;
  }
 }
+
+/* P9.15D: the demonstration is the SVG, not an opaque panel. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo {
+  background:none!important;border:0!important;box-shadow:none!important;
+ }
+ :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo .rm-tutorial-legacy {display:none!important;}
+ :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo .rm-tutorial-board {
+  display:block!important;width:min(84vw,340px)!important;height:100%!important;max-height:340px!important;max-width:100%!important;
+ }
+ :root[data-edition="core"][data-skin] #help-modal.flex .rm-demo-captured {display:none;}
+ :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .rm-demo-captured {display:block;}
+}

@@ -137,7 +137,7 @@
 :root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-mini-cell {fill:#2b2115!important;stroke:#bfa16a!important;}
 :root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-mini-x {fill:#d5a44a!important;stroke:#fff0bd!important;}
 :root[data-edition="core"][data-skin="royal"] #quick-settings .rm-quick-mini-o {fill:#c3cbd7!important;stroke:#f3f5fc!important;}
-:root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-demo {background:#17130de8!important;border-color:#bfa16a!important;box-shadow:inset 0 0 18px #0005!important;}
+
 :root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-cell {fill:#332719!important;stroke:#a98b54!important;}
 :root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-edge {stroke:#e5c478!important;}
 :root[data-edition="core"][data-skin="royal"] #help-modal .tutorial-pending {stroke:#d5b478!important;}
