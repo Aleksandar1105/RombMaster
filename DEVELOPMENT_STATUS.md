@@ -1326,3 +1326,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16A (2026-12-06)
 - Source checkpoint: f53a5e4. Shared optical recipe for Back, Neon Quick Play and Career plus candidate premium controls; Royal brass/ivory paint and semantic selected, pressed, focus, disabled and danger states. Shared 230 ms Home press animation (all six Core skins); package-colored candidate titles, HUD and Android scene inset. Existing Neon values retained for migrated roles; no HTML, game rules, economy, ownership or readiness changes. Regression 465/465, Vite build, theme assets and fonts PASS. Browser/device acceptance pending. Next: P9.16B Profile geometry and stable galleries.
+
+
+### P9.16B.1 (2026-12-06)
+- Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
