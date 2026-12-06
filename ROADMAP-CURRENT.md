@@ -745,3 +745,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 - E `da830cc`: Royal ghost-grid contrast.
 - F `f93dd03`: Profile statistics, portrait background and management materials; existing shared alpha assets retained.
 - All six source phases committed. Regression and browser/device QA pending, including cold startup, all 25 characters, layout stability, Defeat/Draw and reduced motion. No gameplay/economy changes or release approval.
+
+### P9.15A — Shared Characters (2026-12-06)
+- b0720b19: shared portrait assets; c8a65f57: shared candidate character geometry.
+- Visual and regression QA pending. Next: shared Back and Exit preview buttons, startup, tutorial and rivals.
