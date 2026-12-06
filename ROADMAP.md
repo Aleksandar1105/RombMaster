@@ -996,3 +996,7 @@ J gate: source change scope PASS; current regression, browser geometry/overflow,
 ### P9.12C — documentation checkpoint (2026-12-06)
 - P9.12A `94dcd368`: shared 4×4 SVG; P9.12B `92a6bc1d`, `41301c56`: Royal trace/reveal and moving lights. Source inspection 8/8 PASS; runtime regression, Chromium and Android QA #6 pending.
 - Mandatory workflow (owner directive): after every implementation, correction or completed check, update each of ROADMAP.md, ROADMAP-CURRENT.md, DEVELOPMENT_STATUS.md, QA_STATUS.md, design/P97-UNIFIED-UI-THEME-PACKAGES.md and design/P98-PREMIUM-SKIN-ARTWORK.md individually, in that order, with separate confirmed commits. Record relevant phase, date, source commits, verification, blockers and next steps. Retry failed writes before proceeding; no phase completion until all six are synchronized.
+
+## P9.12D — Royal Home and Store preview (2026-12-06)
+
+Commit `4d8c1c4f` lets the Royal package supply the board gradients in Store preview. Chromium at 360×780 and 412×915 confirmed a visible SVG, matching sampled cell gradient (#62502c) and zero document overflow on settled Home and preview. Equipped Royal ran both trace animations at 0.5 seconds and settled by 4 seconds. The browser used the disposable Codemagic Royal override. Full regression passed 458/458. Next is the owner's Royal Gold Device QA APK #6 on Android.
