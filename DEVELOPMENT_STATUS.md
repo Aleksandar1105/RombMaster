@@ -1283,3 +1283,10 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 - Source commits: `894ce2d` (opaque active cells and shared match motion), `9d459b9` (25 shared transparent portraits), `9eb39d8` (board miniatures), `cfca79d` (outcome crest motion).
 - Home header approved; preserve Neon and game/economy rules.
 - Pending: startup trace dots, Back parity, How to play background, additional visual parity, browser/device QA and regression on current source. No new APK approval; previous 458/458 is not evidence for this revision.
+
+
+### P9.13 — remaining reported fixes recorded (2026-12-06)
+- `52be8cc`: remove Royal tutorial panel dark overlay.
+- `9588331`: unify Royal Back control material.
+- `5662a90`: explicit Royal startup trace visibility and gold SVG paint, retaining shared SMIL trajectories and timing.
+- All original user-reported items now have candidate fixes or prior approval. Additional visual parity review, current-source regression, browser QA and Android acceptance remain pending. Do not treat source changes as QA PASS or release approval.
