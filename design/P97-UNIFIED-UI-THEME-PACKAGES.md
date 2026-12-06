@@ -114,3 +114,6 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.15D (2026-12-06)
 - Source checkpoint: 733d1a0e. Removed inherited opaque Royal demonstration panel, shared transparent wrapper and unchanged SVG geometry/capture visibility across Core skins. Focused source check 1/1 PASS; computed visual QA pending.
+
+### P9.15E (2026-12-06)
+- Source checkpoint: be60724b. Removed legacy blue available-state shadow; all five candidate palettes now use semantic available/current/locked/defeated portrait treatment while Neon stays the reference. Source check 1/1 PASS. Visual QA pending.
