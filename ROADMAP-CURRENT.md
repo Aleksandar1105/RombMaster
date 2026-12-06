@@ -719,3 +719,9 @@ Chromium with the isolated Royal presentation override passed the intro, settled
 ## P9.12F — Royal portrait Home header
 
 Build 8 identifies source `8674c14`. In the supplied Android recording the settled 4×4 emblem is visible. Home shows a gap above the player header and a second floor image below Help. The updated Home paints the Royal header across the top edge, keeps the controls below the cutout and removes the extra floor layer. The built Royal QA web app in Chromium at 360×780 and 412×915 with a simulated 32 px top inset placed the header at (0, 0), used the full viewport width and kept 7 px gutters on the action rows. No horizontal overflow. Web build and 458/458 regression tests passed. S24 Ultra verification of this change awaits a new Royal QA APK.
+
+
+### P9.13 — Royal Gold parity checkpoint (2026-12-06)
+- Source commits: `894ce2d` (opaque active cells and shared match motion), `9d459b9` (25 shared transparent portraits), `9eb39d8` (board miniatures), `cfca79d` (outcome crest motion).
+- Home header approved; preserve Neon and game/economy rules.
+- Pending: startup trace dots, Back parity, How to play background, additional visual parity, browser/device QA and regression on current source. No new APK approval; previous 458/458 is not evidence for this revision.
