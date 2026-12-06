@@ -80,3 +80,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 ### P9.14 — Royal Gold Final Polish (2026-12-06)
 - A `05c119c`: startup palette; B `2d3db44`: Home contrast; C/D `e09f9b8`: Career lighting and tutorial transparency; E `da830cc`: grid contrast; F `f93dd03`: Profile materials.
 - Shared geometry and existing alpha assets retained. Regression and device/browser QA pending, including all 25 portraits, cold startup, layout stability, Defeat/Draw and reduced motion. No release approval.
+
+### P9.15A — Shared Characters (2026-12-06)
+- b0720b19: shared portrait assets; c8a65f57: shared candidate character geometry.
+- Visual and regression QA pending. Next: shared Back and Exit preview buttons, startup, tutorial and rivals.
