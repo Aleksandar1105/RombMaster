@@ -285,3 +285,15 @@
  background:var(--royal-control-face)!important;border:1px solid #d5ae6b!important;color:var(--royal-ink)!important;box-shadow:inset 0 1px #ffe7b599,inset 0 -1px #c99b5666!important;
  }
 }
+
+/* P9.13 — preserve shared SMIL trajectories and explicitly paint Royal trace. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-line {stroke:#ffe6a1!important;}
+ :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-line:nth-of-type(2) {stroke:#dc9852!important;}
+ :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-dot {fill:#fff4d2!important;stroke:#ffe6a1!important;filter:drop-shadow(0 0 12px #ffe6a1)!important;}
+ :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-dot:last-child {stroke:#dc9852!important;filter:drop-shadow(0 0 12px #dc9852)!important;}
+ @media(prefers-reduced-motion:no-preference) {
+  :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden]) .rm-logo-trace {display:block!important;visibility:visible!important;animation:rm-trace-out .28s ease-out 1.36s both!important;}
+  :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) .rm-logo-trace .rm-trace-dot {display:inline!important;visibility:visible!important;opacity:1!important;}
+ }
+}
