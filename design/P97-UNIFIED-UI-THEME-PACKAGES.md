@@ -108,3 +108,6 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.15B.2 (2026-12-06)
 - Source checkpoint: 6447420b. Shared navigation role for eight controls; one geometry and paint contract with Royal preview material, no arrow pseudo-elements. Focused source test 1/1 PASS; computed browser and Android QA pending. Navigation handlers, game rules and economy unchanged.
+
+### P9.15C (2026-12-06)
+- Source checkpoint: 54155007. Shared SVG geometry (16 cells), two SMIL trajectories and one reveal timeline. Skin-selected preload, visibility-before-SMIL and theme trace colours; no readiness or entitlement changes. Focused startup source checks passed; real animation and Android acceptance pending.
