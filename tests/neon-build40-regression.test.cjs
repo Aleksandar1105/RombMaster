@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 
-test('Build 40: Neon paints opaque playable cells in the common renderer', () => {
+test('Build 40: Neon and Royal paint opaque playable cells in the common renderer', () => {
   const source=read('src/renderer.js');
-  assert.match(source, /if \(skin\.id === 'neon'\) \{[\s\S]*?fillStyle = '#071b30';[\s\S]*?if \(board\.active\(r, c\)\)/);
+  assert.match(source, /if \(skin\.id === 'neon' \|\| skin\.id === 'royal'\) \{[\s\S]*?fillStyle = skin\.id === 'royal' \? '#302416' : '#071b30';[\s\S]*?if \(board\.active\(r, c\)\)/);
   assert.match(source, /this\.ctx\.clearRect\(0, 0, this\.canvas\.width, this\.canvas\.height\)/);
   assert.match(source, /this\.ctx\.lineWidth = 1;[\s\S]*?createLinearGradient/);
 });
