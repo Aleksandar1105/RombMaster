@@ -1028,3 +1028,8 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 - `9588331`: unify Royal Back control material.
 - `5662a90`: explicit Royal startup trace visibility and gold SVG paint, retaining shared SMIL trajectories and timing.
 - All original user-reported items now have candidate fixes or prior approval. Additional visual parity review, current-source regression, browser QA and Android acceptance remain pending. Do not treat source changes as QA PASS or release approval.
+
+### P9.13R — Regression contract alignment (2026-12-06)
+- Previous Codemagic regression: 455/458; failures #219, #338, #437.
+- Updated all three test contracts for opaque Neon/Royal cells, scoped finite outcome motion, and premium effects with reduced-motion and alternate-skin guards. Latest test commit `615334ad`.
+- No gameplay or economy changes. Fresh regression, browser and Android visual QA remain pending; no release approval.
