@@ -51,3 +51,16 @@ test('P9.16A skin packages contain paint only and Royal distinctly paints select
  assert.match(shared,/var\(--rm-premium-light\) 25%/);
  assert.match(shared,/env\(safe-area-inset-top\)/);
 });
+
+test('P9.16B shared Profile stability uses one Core geometry scope for every skin',()=>{
+ const fs=require('node:fs');
+ const stats=fs.readFileSync('src/neon-p513-stats-stability.css','utf8');
+ const characters=fs.readFileSync('src/neon-p511-profile-polish.css','utf8');
+ assert.ok(!stats.includes('[data-skin="neon"]'));
+ assert.ok(stats.includes(':root[data-skin][data-edition="core"]'));
+ assert.ok(stats.includes('overflow-anchor:none'));
+ assert.ok(stats.includes('grid-template-rows:var(--rm-medal-size) auto auto auto!important'));
+ assert.ok(stats.includes('#achievement-list > li[hidden] {display:none!important;}'));
+ assert.ok(characters.includes('grid-template-rows:var(--rm-portrait-size) 2.4em 2.6em!important'));
+ assert.ok(characters.includes('[data-page-size="8"] {min-height:calc(2 * var(--rm-card-h) + 5px)!important;}'));
+});
