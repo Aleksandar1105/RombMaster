@@ -84,3 +84,6 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 ### P9.15A — Shared Characters (2026-12-06)
 - b0720b19: shared portrait assets; c8a65f57: shared candidate character geometry.
 - Visual and regression QA pending. Next: shared Back and Exit preview buttons, startup, tutorial and rivals.
+
+### P9.15B.2 (2026-12-06)
+- Source checkpoint: 6447420b. Shared navigation role for eight controls; one geometry and paint contract with Royal preview material, no arrow pseudo-elements. Focused source test 1/1 PASS; computed browser and Android QA pending. Navigation handlers, game rules and economy unchanged.
