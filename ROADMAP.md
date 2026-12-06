@@ -991,3 +991,8 @@ J gate: source change scope PASS; current regression, browser geometry/overflow,
 - P9.12A `94dcd368`: Royal active Home and Store preview reuse the existing Neon SVG with 16 equal 80×80 cells, six X, six O and four empty cells; Royal-only paint overrides. Generated Picsart 3×3 candidate rejected, not imported. Neon markup unchanged.
 - Pending: verify SVG visibility, sizing and CSS cascade in both contexts; extend exact Neon trace/cell/symbol startup choreography to Royal; regression, browser and Android QA. No acceptance or release promotion yet. Next grouped build only after animation and static checks.
 - Roadmap after skin packages: tactical rival duels and Career variety, then release/monetization.
+
+
+### P9.12C — documentation checkpoint (2026-12-06)
+- P9.12A `94dcd368`: shared 4×4 SVG; P9.12B `92a6bc1d`, `41301c56`: Royal trace/reveal and moving lights. Source inspection 8/8 PASS; runtime regression, Chromium and Android QA #6 pending.
+- Mandatory workflow (owner directive): after every implementation, correction or completed check, update each of ROADMAP.md, ROADMAP-CURRENT.md, DEVELOPMENT_STATUS.md, QA_STATUS.md, design/P97-UNIFIED-UI-THEME-PACKAGES.md and design/P98-PREMIUM-SKIN-ARTWORK.md individually, in that order, with separate confirmed commits. Record relevant phase, date, source commits, verification, blockers and next steps. Retry failed writes before proceeding; no phase completion until all six are synchronized.
