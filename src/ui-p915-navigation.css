@@ -1,3 +1,4 @@
+@layer rmSharedNavigation, rmSharedStartup;
 /* One navigation role, deliberately first in the important cascade.
    Only these controls are migrated; existing screen placement is unchanged. */
 @layer rmSharedNavigation {

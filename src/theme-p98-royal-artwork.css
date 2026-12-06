@@ -127,21 +127,6 @@
   }
 }
 
-/* P9.11A: Royal startup uses the existing launch timeline and artwork. */
-@layer neonControls {
- :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #view-menu #home-hub:not([hidden]):not([data-vault-home-preview]) {
-  & #premium-hero-stage:not([hidden]) .neon-home-brand::before {animation:rm-home-logo-wordmark .48s ease-out 2.02s both!important;}
-  & :is(#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools) {animation:rm-intro-ui .35s ease-out 2.70s both!important;}
- }
- @keyframes rm-royal-intro-rhombus {0%,20% {opacity:0;filter:brightness(.7);}55% {opacity:1;filter:brightness(1.35);}100% {opacity:1;filter:none;}}
- @keyframes rm-royal-intro-flash {0%,100% {opacity:0;}35% {opacity:1;}}
- @media (prefers-reduced-motion:reduce) {
-  :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) :is(.neon-home-brand,#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools),
-  :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::before {animation:none!important;opacity:1!important;}
-  :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::after {display:none!important;}
- }
-}
-
 /* P9.11B–F: shared Royal paint roles; no changes to hit targets or rules. */
 @layer neonControls {
  :root[data-edition="core"][data-skin="royal"] {
@@ -207,94 +192,10 @@
  }
 }
 
-/* P9.12B — same trace and reveal timeline as Neon. */
-@layer neonControls {
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) :is(#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools) {
-  animation:rm-intro-ui .35s ease-out 2.70s both!important;
-  pointer-events:none!important;
-}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) :is(#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools) * {pointer-events:none!important;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.rm-logo-trace {display:block;animation:rm-trace-out .28s ease-out 1.36s both;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.rm-trace-line {stroke-dasharray:1;stroke-dashoffset:1;animation:rm-trace-draw 1.12s linear .23s both;filter:drop-shadow(0 0 7px currentColor);}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.rm-trace-dot {filter:drop-shadow(0 0 12px #ffe6a1);}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
- .rm-trace-dot:last-child {filter:drop-shadow(0 0 12px #dc9852);}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > rect:first-child {
-  animation:rm-home-logo-rim .20s ease-out 1.29s both;
-}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > rect[fill^="url"] {animation:rm-home-logo-cells .35s ease-out 1.42s both;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > rect[fill^="url"]:nth-of-type(even) {animation-delay:1.55s;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > rect[fill="none"],
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > path {animation:rm-home-logo-cells .30s ease-out 1.48s both;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > g[transform^="rotate(-45"] {
-  animation:rm-home-logo-symbols .32s ease-out 1.76s both;
-}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[transform^="translate"] > g[transform^="rotate(-45"]:nth-of-type(even) {animation-delay:1.90s;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > g[fill="none"],
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-logo-rebuilt-board > path {animation:rm-home-logo-cells .4s ease-out 2.05s both;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.rm-logo-pedestal {animation:rm-home-logo-cells .4s ease-out 2.12s both;}
-:root[data-skin="royal"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden])
-.neon-home-brand::before {
-  animation:rm-home-logo-wordmark .48s ease-out 2.02s both;
-}
-
- :root[data-skin="royal"] #home-hub:not([data-vault-home-preview]) .rm-logo-trace {
- & [stroke="#37ebff"] {stroke:#ffe6a1;}
- & [stroke="#f15be5"] {stroke:#dc9852;}
- & [fill="#ddffff"], & [fill="#fff0ff"] {fill:#fff4d2;}
- }
- @media(prefers-reduced-motion:reduce) {
- :root[data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) #premium-hero-stage * {animation:none!important;}
- :root[data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .rm-logo-trace {display:none!important;}
- }
-}
-
 /* P9.13 — consistent Royal navigation material, shared Back geometry. */
 @layer neonControls {
  :root[data-edition="core"][data-skin="royal"] :is(#view-menu #menu-page > #page-back,#view-game.active-view #game-back-btn,#overlay.flex #result-back-btn,#daily-modal #daily-close-btn,#arcade-back,#arcade-progress-back):not([hidden]) {
  background:var(--royal-control-face)!important;border:1px solid #d5ae6b!important;color:var(--royal-ink)!important;box-shadow:inset 0 1px #ffe7b599,inset 0 -1px #c99b5666!important;
- }
-}
-
-/* P9.13 — preserve shared SMIL trajectories and explicitly paint Royal trace. */
-@layer neonControls {
- :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-line {stroke:#ffe6a1!important;}
- :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-line:nth-of-type(2) {stroke:#dc9852!important;}
- :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-dot {fill:#fff4d2!important;stroke:#ffe6a1!important;filter:drop-shadow(0 0 12px #ffe6a1)!important;}
- :root[data-edition="core"][data-skin="royal"] .rm-logo-trace .rm-trace-dot:last-child {stroke:#dc9852!important;filter:drop-shadow(0 0 12px #dc9852)!important;}
- @media(prefers-reduced-motion:no-preference) {
-  :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden]) .rm-logo-trace {display:block!important;visibility:visible!important;animation:rm-trace-out .28s ease-out 1.36s both!important;}
-  :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) .rm-logo-trace .rm-trace-dot {display:inline!important;visibility:visible!important;opacity:1!important;}
  }
 }
 

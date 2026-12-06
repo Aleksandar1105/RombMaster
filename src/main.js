@@ -83,6 +83,8 @@ import './theme-p96-layout.css';
 import './theme-p98-royal-artwork.css';
 import './ui-p99-profile-parity.css';
 import './theme-p915-navigation.css';
+import './ui-p915-startup.css';
+import './theme-p915-startup.css';
 import { vaultArtReady } from './vault-p68-assets.js';
 import { renderCoreResult } from './neon-result.js';
 import { mountArcade } from './arcade-ui.js';
@@ -2447,7 +2449,7 @@ if (coreEdition) {
             allowIntro=typeof window.matchMedia==='function' &&
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches===false;
         } catch { /* Unknown motion preference: skip the optional intro. */ }
-        if((root.dataset.skin==='neon' || root.dataset.skin==='royal') && allowIntro) {
+        if(root.dataset.skin && allowIntro) {
             root.dataset.rmIntro='1';
             let introTimer;
             const finishIntro=()=>{
@@ -2459,6 +2461,8 @@ if (coreEdition) {
             };
             // An early navigation click ends the effect without consuming the click.
             document.addEventListener('click',finishIntro,true);
+            root.dataset.rmReady='1';
+            document.querySelector?.('.rm-logo-trace')?.getBoundingClientRect?.();
             // SVG paths and their two moving light sources share a timeline.
             for(const motion of (document.querySelectorAll?.('.rm-logo-trace animateMotion') || [])) {
                 try { motion.beginElement?.(); } catch { /* CSS still reveals the logo. */ }
@@ -2471,10 +2475,10 @@ if (coreEdition) {
     const fallback=setTimeout(reveal,2000);
     const background=document.createElement('img');
     background.decoding='async';
-    background.src='/assets/premium/master/neon-home-h6.webp';
+    background.src=root.dataset.skin==='royal'?'/assets/themes/royal/home.webp':root.dataset.skin==='neon'?'/assets/premium/master/neon-home-h6.webp':`/assets/premium/master/${root.dataset.skin}-master-arena.webp`;
     const arena=document.createElement('img');
     arena.decoding='async';
-    arena.src='/assets/premium/master/neon-arena-v2.webp';
+    arena.src=root.dataset.skin==='royal'?'/assets/themes/royal/p98/logo.webp':root.dataset.skin==='neon'?'/assets/premium/master/neon-arena-v2.webp':background.src;
     const wordmark=document.querySelector('#premium-hero-stage .neon-home-brand > img');
     const decoded=[background,arena,wordmark].filter(Boolean).map(img=>{
         if (typeof img.decode !== 'function') return Promise.resolve();

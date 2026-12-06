@@ -21,8 +21,8 @@ test('Main only releases Core WebView once the local Home assets are ready',()=>
  const js=read('src/main.js');
  assert.match(js,/if \(coreEdition\) \{\s*const root=document\.documentElement;\s*let revealed=false;/);
  assert.match(js,/root\.dataset\.rmReady='1'/);
- assert.match(js,/background\.src='\/assets\/premium\/master\/neon-home-h6\.webp'/);
- assert.match(js,/arena\.src='\/assets\/premium\/master\/neon-arena-v2\.webp'/);
+ assert.match(js,/background\.src=root\.dataset\.skin==='royal'\?'\/assets\/themes\/royal\/home\.webp'/);
+ assert.match(js,/arena\.src=root\.dataset\.skin==='royal'\?'\/assets\/themes\/royal\/p98\/logo\.webp'/);
  assert.match(js,/const decoded=\[background,arena,wordmark\]/);
  assert.match(js,/document\.querySelector\('#premium-hero-stage \.neon-home-brand > img'\)/);
  assert.match(js,/Promise\.all\(decoded\)\.then\(reveal,reveal\)/);

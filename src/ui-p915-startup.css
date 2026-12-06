@@ -1,0 +1,26 @@
+/* Shared startup artwork geometry. The normal Home art of candidate packs
+   is not changed after the one-time intro. */
+@layer rmSharedStartup {
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden]) .neon-home-brand {
+  position:relative!important;aspect-ratio:3 / 2!important;
+ }
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) .neon-logo-rebuilt-board {
+  display:block!important;visibility:visible!important;position:absolute!important;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+ }
+ :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::before {
+  animation:rm-home-logo-wordmark .48s ease-out 2.02s both!important;
+ }
+ :root[data-edition="core"][data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand > img {visibility:hidden!important;}
+ :root[data-edition="core"][data-skin]:not([data-skin="neon"]):not([data-skin="royal"])[data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand > img {
+  mask-image:linear-gradient(to bottom,#000 0%,#000 32%,transparent 45%);
+  filter:grayscale(1)!important;
+ }
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] .rm-logo-trace .rm-trace-line {stroke:var(--rm-intro-light-a,#37ebff)!important;}
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] .rm-logo-trace .rm-trace-line:nth-of-type(2) {stroke:var(--rm-intro-light-b,#f15be5)!important;}
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] .rm-logo-trace .rm-trace-dot {fill:var(--rm-intro-dot-a,#ddffff)!important;stroke:var(--rm-intro-light-a,#37ebff)!important;}
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] .rm-logo-trace .rm-trace-dot:last-child {fill:var(--rm-intro-dot-b,#fff0ff)!important;stroke:var(--rm-intro-light-b,#f15be5)!important;}
+ @media(prefers-reduced-motion:reduce) {
+  :root[data-edition="core"][data-rm-intro="1"] #home-hub:not([hidden]) .rm-logo-trace {display:none!important;}
+  :root[data-edition="core"][data-rm-intro="1"] #home-hub:not([hidden]) .neon-home-brand::before {animation:none!important;opacity:1!important;}
+ }
+}

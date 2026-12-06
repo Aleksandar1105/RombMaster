@@ -1,0 +1,31 @@
+/* Paint tokens for the shared SVG/SMIL timeline; no duplicate animation. */
+:root[data-edition="core"][data-skin] {
+ --rm-intro-bg:var(--p95-bg,#071423);
+ --rm-intro-light-a:var(--skin-o,#37ebff);
+ --rm-intro-light-b:var(--skin-x,#f15be5);
+ --rm-intro-dot-a:color-mix(in srgb,var(--rm-intro-light-a) 24%,white);
+ --rm-intro-dot-b:color-mix(in srgb,var(--rm-intro-light-b) 24%,white);
+}
+:root[data-edition="core"][data-skin="neon"] {
+ --rm-intro-light-a:#37ebff;--rm-intro-light-b:#f15be5;
+ --rm-intro-dot-a:#ddffff;--rm-intro-dot-b:#fff0ff;
+}
+:root[data-edition="core"][data-skin="royal"] {
+ --rm-intro-bg:#20160e;--rm-intro-light-a:#ffe6a1;--rm-intro-light-b:#dc9852;
+ --rm-intro-dot-a:#fff4d2;--rm-intro-dot-b:#fff4d2;
+}
+/* Candidate palettes reuse the same 16 SVG cells; preserve Royal's approved paint. */
+:root[data-edition="core"][data-skin]:not([data-skin="neon"]):not([data-skin="royal"])[data-rm-intro="1"] .neon-logo-rebuilt-board {
+ & #rm-logo-blue-fill stop {stop-color:color-mix(in srgb,var(--skin-o) 30%,var(--skin-bg));}
+ & #rm-logo-red-fill stop {stop-color:color-mix(in srgb,var(--skin-x) 30%,var(--skin-bg));}
+ & #rm-logo-empty-fill stop {stop-color:var(--skin-bg);}
+ & :is(#rm-logo-diamond-rim,#rm-logo-orbit) stop:first-child {stop-color:var(--skin-o);}
+ & :is(#rm-logo-diamond-rim,#rm-logo-orbit) stop:nth-child(2) {stop-color:var(--skin-accent);}
+ & :is(#rm-logo-diamond-rim,#rm-logo-orbit) stop:last-child {stop-color:var(--skin-x);}
+ & [fill="#07172b"],& [fill="#12384f"],& [fill="#102b43"] {fill:var(--skin-bg);}
+ & [stroke="#76b6cc"],& [stroke="#415e78"] {stroke:var(--p95-edge);}
+ & [stroke="#21e9f9"],& [stroke="#26d9f1"] {stroke:var(--skin-o);}
+ & [stroke="#ff7289"] {stroke:var(--skin-x);}
+ & :is([fill="#57e6fb"],[fill="#4ce5f8"],[fill="#5af4ff"],[fill="#22d6ee"],[fill="#e6ffff"]) {fill:var(--skin-o);}
+ & [stroke="#a4fdff"],& [stroke="#b1fcff"] {stroke:var(--p95-edge);}
+}
