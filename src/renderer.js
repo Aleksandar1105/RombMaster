@@ -170,7 +170,7 @@ export class Renderer {
         this.ctx.moveTo(x1, y1); this.ctx.lineTo(x2, y2);
 
         if (isGhost) {
-            this.ctx.strokeStyle = colors.lineActive;
+            this.ctx.strokeStyle = skin.id === 'royal' ? '#c5ab80' : colors.lineActive;
             this.ctx.lineWidth = 1;
             this.ctx.setLineDash([1.5, Math.min(5, this.CELL / 5)]);
             this.ctx.stroke();
