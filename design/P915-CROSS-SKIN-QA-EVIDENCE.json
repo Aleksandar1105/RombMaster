@@ -197,5 +197,31 @@
     "passed": 461,
     "failed": 0
   },
-  "asset_check": "25/25 alpha portraits; 21/21 Royal artwork; all asset contract checks passed"
+  "asset_check": "25/25 alpha portraits; 21/21 Royal artwork; all asset contract checks passed",
+  "built_visual_suite": {
+    "viewports": [
+      "360x780",
+      "412x915"
+    ],
+    "checks": 3005,
+    "passed": 3003,
+    "failed": 2,
+    "screenshots": 170,
+    "browser_errors": 0,
+    "failed_checks": [
+      "Royal Home CSS-only root-marker fixture: gradient still sampled as Neon at 360x780 and 412x915"
+    ],
+    "note": "Real Royal Home preview passed. Isolated actual Royal build startup was independently checked below; fixture failures remain recorded, not converted to PASS."
+  },
+  "actual_royal_built_startup": {
+    "method": "Same disposable source forcing as the Codemagic Royal device QA workflow; no persistent source or readiness change",
+    "viewports": [
+      "360x780",
+      "412x915"
+    ],
+    "passed": 2,
+    "first_visible_trace": "rgb(255, 230, 161)",
+    "first_visible_gradient": "rgb(255, 241, 189)",
+    "settled_gradient": "rgb(255, 241, 189)"
+  }
 }
