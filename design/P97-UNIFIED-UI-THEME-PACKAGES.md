@@ -69,3 +69,9 @@ Next sequence: (1) confirm APK revision and S24 Ultra Royal visual/navigation QA
 ## P9.12D — Royal Home and Store preview (2026-12-06)
 
 Commit `4d8c1c4f` lets the Royal package supply the board gradients in Store preview. Chromium at 360×780 and 412×915 confirmed a visible SVG, matching sampled cell gradient (#62502c) and zero document overflow on settled Home and preview. Equipped Royal ran both trace animations at 0.5 seconds and settled by 4 seconds. The browser used the disposable Codemagic Royal override. Full regression passed 458/458. Next is the owner's Royal Gold Device QA APK #6 on Android.
+
+## P9.12E — Royal Home emblem bounds and startup (2026-12-06)
+
+The Android recording `35792.mp4` shows a dark rectangle at startup and a wordmark without the board after settling. The recording's source revision and its Store preview remain unverified. The candidate positions the shared 4×4 SVG within the Royal Home hero, removes the opaque intro backdrop and avoids adding a wrapper filter as the intro ends. The existing trace and staged reveal remain active.
+
+Chromium with the isolated Royal presentation override passed the intro, settled Home and Store Home Preview checks at 360×780 and 412×915. The board fits the hero and uses the Royal gradients. All 458 regression tests passed, and the web build succeeded. The Android gate remains open until the isolated Royal QA APK is matched to its `source-commit.txt` and cold launch, settled Home and Store Home Preview are checked on the S24 Ultra.
