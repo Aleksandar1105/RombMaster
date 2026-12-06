@@ -1410,3 +1410,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16A (2026-12-06)
 - Source checkpoint: f53a5e4. Regression 465/465 (four new P9.16 checks), Vite build PASS; theme asset SHA256 and packaged fonts PASS. Added scripts/qa-p916-premium.py for Neon/Royal Home, Quick Play, selected marker, Back and titles at 360x780 and 412x915. Script syntax checked; actual browser run blocked by unavailable Chromium executable/download. No visual or native Android PASS claimed. Verify selected/inactive contrast, control text/icon clipping, focus/press and safe-area on Samsung before approving Royal. Prior readiness gate remains.
+
+
+### P9.16B.1 (2026-12-06)
+- Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
