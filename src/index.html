@@ -6,12 +6,12 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>RombMaster — Strategic Board Game</title>
-    <!-- Startup guard: keep the initial WebView frame navy until the bundled
-         Neon styles and Home imagery are ready, not an unfinished Home DOM. -->
+    <!-- Startup guard: keep the initial WebView frame neutral until the bundled
+         active skin styles and Home imagery are ready, not an unfinished Home DOM. -->
     <style id="rm-core-startup-guard">
       html[data-edition="core"]:not([data-rm-ready="1"]),
       html[data-edition="core"]:not([data-rm-ready="1"]) body {
-        background:#071423 !important;
+        background:#151515 !important;
       }
       html[data-edition="core"]:not([data-rm-ready="1"]) #app,
       html[data-edition="core"]:not([data-rm-ready="1"]) .bg-layer {
@@ -22,12 +22,17 @@
       #rm-launch-cover {display:none;}
       html[data-edition="core"]:not([data-rm-ready="1"]) #rm-launch-cover {
         display:flex;position:fixed;inset:0;z-index:2147483647;
-        background:#071423;align-items:center;justify-content:center;
+        background:#151515;align-items:center;justify-content:center;
         flex-direction:column;gap:20px;color:#d3faff;font:600 14px system-ui,sans-serif;
       }
       #rm-launch-mark {position:absolute;top:40%;display:flex;justify-content:space-between;width:min(45vw,240px);}
-      #rm-launch-mark > span {width:10px;height:10px;border-radius:50%;background:#d5ffff;box-shadow:0 0 8px 4px #2de6f4,0 0 26px #2de6f4;}
-      #rm-launch-mark > span + span {background:#fff0ff;box-shadow:0 0 8px 4px #f15be5,0 0 26px #f15be5;}
+      #rm-launch-mark > span {width:10px;height:10px;border-radius:50%;background:var(--rm-launch-dot-a,#d8d8d8);box-shadow:0 0 8px 4px var(--rm-launch-glow-a,#888),0 0 26px var(--rm-launch-glow-a,#888);}
+      #rm-launch-mark > span + span {background:var(--rm-launch-dot-b,#d8d8d8);box-shadow:0 0 8px 4px var(--rm-launch-glow-b,#888),0 0 26px var(--rm-launch-glow-b,#888);}
+      html[data-skin="neon"] {--rm-launch-dot-a:#d5ffff;--rm-launch-glow-a:#2de6f4;--rm-launch-dot-b:#fff0ff;--rm-launch-glow-b:#f15be5;}
+      html[data-skin="royal"] {--rm-launch-dot-a:#fff4d2;--rm-launch-glow-a:#ffe6a1;--rm-launch-dot-b:#fff4d2;--rm-launch-glow-b:#dc9852;}
+      html[data-edition="core"]:not([data-rm-ready="1"]):not([data-skin]) #rm-launch-mark {visibility:hidden;}
+      html[data-edition="core"][data-skin="neon"]:not([data-rm-ready="1"]),html[data-edition="core"][data-skin="neon"]:not([data-rm-ready="1"]) body,html[data-edition="core"][data-skin="neon"]:not([data-rm-ready="1"]) #rm-launch-cover {background:#071423!important;}
+      html[data-edition="core"][data-skin="royal"]:not([data-rm-ready="1"]),html[data-edition="core"][data-skin="royal"]:not([data-rm-ready="1"]) body,html[data-edition="core"][data-skin="royal"]:not([data-rm-ready="1"]) #rm-launch-cover {background:#20160e!important;}
       #rm-launch-message:empty {display:none;}
       #rm-launch-retry[hidden] {display:none!important;}
       #rm-launch-retry {font:inherit;color:#d3faff;background:#123149;border:1px solid #4ce5f8;padding:10px 16px;border-radius:8px;}
