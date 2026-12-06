@@ -123,8 +123,10 @@ try{
     check(!painted.includes('/royal/p98/'),tag+' other Home has no Royal art');
     return;
    }
+   // SVG gradient presentation attributes can remain stale until the next paint after changing the skin marker.
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const vector=await page.locator(brand+' .neon-logo-rebuilt-board').evaluate(e=>({visible:getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none',cells:e.querySelectorAll('g[transform^=translate] > rect[fill^=url]').length,stroke:getComputedStyle(e.querySelector('#rm-logo-diamond-rim stop')).stopColor}));
-   check(vector.visible&&vector.cells===16&&vector.stroke==='rgb(255, 241, 189)',tag+' Royal Home shared gold vector 4x4');
+   check(vector.visible&&vector.cells===16&&vector.stroke==='rgb(255, 241, 189)',tag+' Royal '+(preview?'preview':'Home')+' shared gold vector 4x4 '+JSON.stringify(vector));
    const icons=[
     ['#startBtn > svg','quick-play'],['#continueBtn > svg','continue'],['#daily-open-btn > svg','daily'],
     ['.mode-grid [data-page="career-page"] > svg','career'],['.mode-grid [data-page="player-settings"] > svg','profile'],
@@ -138,6 +140,7 @@ try{
    ]);
   };
   await open();
+  await page.waitForFunction(()=>document.documentElement.dataset.rmIntro!=='1',{},{timeout:10000});
   if(royalDevice){
    check(await page.locator('html').getAttribute('data-skin')==='royal',tag+' QA build opens Royal Home');
    await verifyHomeArt(true);

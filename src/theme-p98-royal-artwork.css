@@ -165,32 +165,28 @@
  :root[data-edition="core"][data-skin="royal"] :is(#daily-modal:not([hidden]) #daily-next-btn,#overlay.flex #nextCareerBtn):not([hidden]):not(:disabled) {background:var(--royal-primary-face)!important;border-color:#ffe4a0!important;}
 }
 
-/* P9.12A — reuse the exact Neon SVG topology; Royal paint only. */
-@layer neonControls {
- :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board {
-  & #rm-logo-blue-fill stop:nth-child(1) {stop-color:#62502c;}
-  & #rm-logo-blue-fill stop:nth-child(2) {stop-color:#302519;}
-  & #rm-logo-blue-fill stop:nth-child(3) {stop-color:#17120d;}
-  & #rm-logo-red-fill stop:nth-child(1) {stop-color:#704125;}
-  & #rm-logo-red-fill stop:nth-child(2) {stop-color:#382116;}
-  & #rm-logo-red-fill stop:nth-child(3) {stop-color:#1c130e;}
-  & #rm-logo-empty-fill stop:first-child {stop-color:#33281b;}
-  & #rm-logo-empty-fill stop:last-child {stop-color:#15110d;}
-  & #rm-logo-diamond-rim stop:nth-child(1), & #rm-logo-orbit stop:nth-child(1) {stop-color:#fff1bd;}
-  & #rm-logo-diamond-rim stop:nth-child(2), & #rm-logo-orbit stop:nth-child(2) {stop-color:#b98339;}
-  & #rm-logo-diamond-rim stop:nth-child(3), & #rm-logo-orbit stop:nth-child(3) {stop-color:#e9b967;}
-  & [fill="#07172b"] {fill:#1b130d;}
-  & [stroke="#76b6cc"] {stroke:#d8b574;}
-  & [stroke="#415e78"] {stroke:#84653e;}
-  & [stroke="#21e9f9"] {stroke:#ffe6a1;}
-  & [stroke="#ff7289"] {stroke:#dc9852;}
-  & [fill="#12384f"], & [fill="#102b43"] {fill:#342315;}
-  & [stroke="#26d9f1"] {stroke:#e4b65d;}
-  & [fill="#57e6fb"], & [fill="#4ce5f8"], & [fill="#5af4ff"], & [fill="#22d6ee"] {fill:#eac475;}
-  & [fill="#e6ffff"] {fill:#fff3cf;}
-  & [stroke="#a4fdff"], & [stroke="#b1fcff"] {stroke:#fff0bf;}
- }
-}
+/* P9.12A — shared logo topology, explicit theme paint selectors for the built CSS. */
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-blue-fill stop:nth-child(1) {stop-color:#62502c!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-blue-fill stop:nth-child(2) {stop-color:#302519!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-blue-fill stop:nth-child(3) {stop-color:#17120d!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-red-fill stop:nth-child(1) {stop-color:#704125!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-red-fill stop:nth-child(2) {stop-color:#382116!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-red-fill stop:nth-child(3) {stop-color:#1c130e!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-empty-fill stop:first-child {stop-color:#33281b!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-empty-fill stop:last-child {stop-color:#15110d!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-diamond-rim stop:nth-child(1), :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-orbit stop:nth-child(1) {stop-color:#fff1bd!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-diamond-rim stop:nth-child(2), :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-orbit stop:nth-child(2) {stop-color:#b98339!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-diamond-rim stop:nth-child(3), :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board #rm-logo-orbit stop:nth-child(3) {stop-color:#e9b967!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#07172b"] {fill:#1b130d!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#76b6cc"] {stroke:#d8b574!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#415e78"] {stroke:#84653e!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#21e9f9"] {stroke:#ffe6a1!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#ff7289"] {stroke:#dc9852!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#12384f"], :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#102b43"] {fill:#342315!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#26d9f1"] {stroke:#e4b65d!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#57e6fb"], :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#4ce5f8"], :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#5af4ff"], :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#22d6ee"] {fill:#eac475!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [fill="#e6ffff"] {fill:#fff3cf!important;}
+:is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#a4fdff"], :is(:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]), :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]) .neon-logo-rebuilt-board [stroke="#b1fcff"] {stroke:#fff0bf!important;}
 
 /* P9.13 — consistent Royal navigation material, shared Back geometry. */
 @layer neonControls {
