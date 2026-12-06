@@ -164,7 +164,7 @@
   --rim:var(--royal-primary-rim)!important;--face:var(--royal-primary-face)!important;
  }
  :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #premium-home-progress:not([hidden]) {
-  background:linear-gradient(180deg,#21170dcc,#21170d44)!important;color:var(--royal-ink)!important;
+  background:linear-gradient(180deg,#291d12f7,#21170def)!important;color:var(--royal-ink)!important;
  }
  :root[data-edition="core"][data-skin="royal"] #view-game :is(#canvas-wrapper,#canvas) {background:transparent!important;box-shadow:none!important;}
  :root[data-edition="core"][data-skin="royal"] #view-game #scoreboard .player-card {background:var(--royal-panel)!important;}
