@@ -1341,3 +1341,9 @@ Next sequence: (1) confirm APK revision and S24 Ultra Royal visual/navigation QA
 - `94dcd368`, `92a6bc1d`, `41301c56`: shared Neon SVG and Royal trace/reveal sequence.
 - Remote source inspection PASS: 16 equal 80×80 cells, six O, six X, four empty; shared motion enabled; Royal timeline, trace and reduced-motion rules present; old raster background removed (8 checks).
 - Full regression, Chromium computed style/geometry, Android QA #6 and actual animation remain pending. No release acceptance.
+
+## P9.12C — shared startup board and documentation checkpoint (2026-12-06)
+- Shared 4×4 startup SVG (`94dcd368`): 16 equal 80×80 cells, six X, six O and four empty; P9.12B CSS `92a6bc1d30a34e14997056d78c0355fe297ca41a` and JS `41301c56121a5927edf51a556e8e63c16d0f3c5b` restore moving-light startup presentation.
+- 8/8 static checks passed (cells, X, O, shared motion, timeline, trace, old raster removed, reduced motion). Runtime/browser/device validation is not yet passed or claimed.
+- Next: verify CSS cascade and SVG visibility for equipped Royal and Neon Store preview, run full regression, then owner runs Royal Gold Device QA APK #6 in Codemagic. Neon approved baseline stays untouched; no readiness/entitlement promotion.
+- Mandatory owner rule: after every implementation, correction or completed check, update each development document individually in this order: `ROADMAP.md`, `ROADMAP-CURRENT.md`, `DEVELOPMENT_STATUS.md`, `QA_STATUS.md`, `design/P97-UNIFIED-UI-THEME-PACKAGES.md`, `design/P98-PREMIUM-SKIN-ARTWORK.md`. Each receives a separate confirmed commit; retry failures and do not close a phase until all six are synchronized.
