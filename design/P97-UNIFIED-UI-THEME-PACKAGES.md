@@ -124,3 +124,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16A (2026-12-06)
 - Source checkpoint: f53a5e4. ui-p916-premium.css supplies one optical face/shadow recipe consumed by shared Back and migrated Neon Quick Play/Career and candidate controls. ui-p97-geometry.css shares Home cut/shape; theme-p916-premium.css holds package paint variables only. Existing Neon optical values and 230 ms press timing retained; candidate selected/danger/disabled/focus states and noninteractive pseudo-elements. Vault preview excluded from Home override. 465/465 regression; web/assets/fonts PASS. Browser/native QA pending; other Neon component layout remains reference, not yet fully migrated.
+
+
+### P9.16B.1 (2026-12-06)
+- Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
