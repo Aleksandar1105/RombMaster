@@ -1062,3 +1062,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.15F (2026-12-06)
 - Source checkpoint: 0e7bbaf2. Shared gallery fixes verified: all 25 portraits x 6 Core skins = 150/150 visible and decoded; 36 rival images and 42 navigation/tutorial/rival groups passed at 360x780 with a disposable presentation-only override. Startup 6/6 and outcome CSS motion fixtures 18/18 passed. Final regression 461/461; asset contract and web build PASS. Broad compiled visual suite 3003/3005, 170 captures, zero browser errors: two Royal Home root-marker-only synthetic fixtures sampled stale Neon gradient; real forced Royal startup independently passed 2/2 at 360x780 and 412x915 (gold trace and gradient initially and gold gradient after settle), real Royal preview passed. Evidence: design/P915-CROSS-SKIN-QA-EVIDENCE.json. Codemagic rombmaster-royal-device-qa prepared for one grouped signed QA APK; no native build or Samsung device validation claimed. Royal readiness stays gated; no game logic, economy or release gate change. Remaining: resolve synthetic fixture discrepancy and native Android QA before Royal approval and further skins/P10.
+
+
+### P9.16A (2026-12-06)
+- Source checkpoint: f53a5e4. P9.16A shared premium control material and Royal state fidelity implemented. Regression 465/465; web/assets/fonts PASS; computed browser and device QA pending. P9.16B–G remain open; retain Neon reference, shared HTML/game behavior and package-only paint; no player-facing Royal readiness change.
