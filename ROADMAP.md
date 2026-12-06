@@ -1047,3 +1047,6 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 - `c8a65f57`: six candidate character geometry rules shared; Neon reference unchanged.
 - Browser/device visibility and regression checks pending; missing portraits not yet confirmed fixed.
 - Next: shared buttons including Back and Exit preview, then startup, tutorial and rivals.
+
+### P9.15B.2 (2026-12-06)
+- Source checkpoint: 6447420b. Shared navigation role for eight controls; one geometry and paint contract with Royal preview material, no arrow pseudo-elements. Focused source test 1/1 PASS; computed browser and Android QA pending. Navigation handlers, game rules and economy unchanged.
