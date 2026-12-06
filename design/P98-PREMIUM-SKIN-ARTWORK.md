@@ -103,3 +103,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16A (2026-12-06)
 - Source checkpoint: f53a5e4. Royal brass/ivory selected and neutral face/rim, warm facets, HUD accents, title line and Home light sweep use the shared material recipe; no new raster asset generation. Other candidates inherit P95 palettes. 465/465 regression; built artwork and font verification PASS. Actual comparison at 360x780 and 412x915 and Samsung device confirmation remain pending; no readiness release.
+
+
+### P9.16B.1 (2026-12-06)
+- Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
