@@ -1810,7 +1810,7 @@ button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
 .premium-rivals-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;}
 .premium-rival-card {min-width:0;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;}
 .premium-rival-card img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #7796b8;border-radius:10px;}
-.premium-rival-card[data-state=available] img {border-color:#22d3ee;box-shadow:0 0 9px #22d3ee66;}
+.premium-rival-card[data-state=available] img {border-color:var(--rm-rival-available,#22d3ee);box-shadow:0 0 9px color-mix(in srgb,var(--rm-rival-available,#22d3ee) 40%,transparent);}
 .premium-rival-card[data-state=locked] img {filter:brightness(.67) saturate(.72);}
 .premium-rival-card[data-state=defeated] img {border-color:#f6c86a;}
 .premium-rival-card strong {font-size:clamp(.57rem,2.3vw,.8rem);line-height:1.15;overflow-wrap:anywhere;color:var(--skin-ink,#f8fafc);}

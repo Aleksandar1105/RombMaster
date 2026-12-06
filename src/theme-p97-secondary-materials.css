@@ -198,3 +198,24 @@
 :root[data-edition="core"][data-skin="royal"] #rm-player-management #rm-player-management-panel {
  background:linear-gradient(145deg,#44301e,#24180f)!important;border-color:#bd985c!important;color:#fff3dc!important;
 }
+
+/* P9.15E: states share the same portrait presentation; themes supply the rim. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-rival-available:var(--p95-edge);
+ --rm-rival-current:var(--p95-selected);
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-rivals-pane:not([hidden]) .premium-rival-card img {
+ border-color:transparent!important;box-shadow:none!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-rivals-pane:not([hidden]) .premium-rival-card[data-state="available"] img {
+ filter:drop-shadow(0 0 4px color-mix(in srgb,var(--rm-rival-available) 40%,transparent))!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-rivals-pane:not([hidden]) .premium-rival-card[data-current="true"][data-state="available"] img {
+ filter:drop-shadow(0 0 8px color-mix(in srgb,var(--rm-rival-current) 65%,transparent))!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-rivals-pane:not([hidden]) .premium-rival-card[data-state="locked"] img {
+ filter:saturate(.48) brightness(.72)!important;
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-rivals-pane:not([hidden]) .premium-rival-card[data-state="defeated"] img {
+ filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rm-rival-available) 47%,transparent))!important;
+}
