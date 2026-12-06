@@ -76,3 +76,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 - Previous Codemagic regression: 455/458; failures #219, #338, #437.
 - Updated all three test contracts for opaque Neon/Royal cells, scoped finite outcome motion, and premium effects with reduced-motion and alternate-skin guards. Latest test commit `615334ad`.
 - No gameplay or economy changes. Fresh regression, browser and Android visual QA remain pending; no release approval.
+
+### P9.14 — Royal Gold Final Polish (2026-12-06)
+- A `05c119c`: startup palette; B `2d3db44`: Home contrast; C/D `e09f9b8`: Career lighting and tutorial transparency; E `da830cc`: grid contrast; F `f93dd03`: Profile materials.
+- Shared geometry and existing alpha assets retained. Regression and device/browser QA pending, including all 25 portraits, cold startup, layout stability, Defeat/Draw and reduced motion. No release approval.
