@@ -297,3 +297,14 @@
   :root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) .rm-logo-trace .rm-trace-dot {display:inline!important;visibility:visible!important;opacity:1!important;}
  }
 }
+
+/* P9.14B — Home text contrast; preserve geometry and header. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button:not([hidden]) {
+ color:#fff9eb!important;text-shadow:0 1px 2px #100904,0 0 4px #100904!important;
+ --face:linear-gradient(180deg,#62452a,#39291b 42%,#20160e 75%,#50371e)!important;
+ }
+ :root[data-edition="core"][data-skin="royal"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview]) #startBtn:not(:disabled) {
+ --face:linear-gradient(180deg,#805825,#65431e 42%,#39250f 75%,#805521)!important;
+ }
+}
