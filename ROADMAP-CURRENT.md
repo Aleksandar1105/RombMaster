@@ -700,3 +700,7 @@ Next sequence: (1) confirm APK revision and S24 Ultra Royal visual/navigation QA
 - Shared SVG `94dcd368`; Royal startup `92a6bc1d`, `41301c56`; source inspection 8/8 PASS, QA record `1f148ea3`. Runtime regression, Chromium and Android QA #6 pending.
 - Mandatory owner rule: update all six development documents individually with separate confirmed commits after each implementation, correction or completed check, in ROADMAP order (`ad87e94d`). Retry failed writes before proceeding; no phase completion until synchronized.
 - Next: finish documentation, verify CSS cascade and SVG visibility, run grouped QA. No release acceptance.
+
+## P9.12D — Royal Home and Store preview (2026-12-06)
+
+Commit `4d8c1c4f` lets the Royal package supply the board gradients in Store preview. Chromium at 360×780 and 412×915 confirmed a visible SVG, matching sampled cell gradient (#62502c) and zero document overflow on settled Home and preview. Equipped Royal ran both trace animations at 0.5 seconds and settled by 4 seconds. The browser used the disposable Codemagic Royal override. Full regression passed 458/458. Next is the owner's Royal Gold Device QA APK #6 on Android.
