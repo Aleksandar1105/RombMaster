@@ -768,3 +768,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16A (2026-12-06)
 - Source checkpoint: f53a5e4. P9.16A implemented (shared premium control material, interaction states, candidate titles/ink/safe-area); 465/465 regression and web/assets/fonts PASS. Browser/native parity pending. Continue in order: B Profile geometry; C Career; D Gameplay; E motion/results; F secondary screens; G grouped device QA. No new skin release approval.
+
+
+### P9.16B.1 (2026-12-06)
+- Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
