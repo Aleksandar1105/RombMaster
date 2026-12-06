@@ -1,0 +1,53 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const postcss=require('postcss');
+const read=p=>fs.readFileSync(path.join(__dirname,'..','src',p),'utf8');
+const shared=read('ui-p916-premium.css');
+const paint=read('theme-p916-premium.css');
+
+test('P9.16A shared optical recipe is declared once; navigation, Quick Play and Career consume it',()=>{
+ const ast=postcss.parse(shared);
+ for(const prop of ['--rm-glass-paint','--rm-glass-shadow']){
+  let count=0;ast.walkDecls(prop,()=>count++);
+  assert.equal(count,1,prop);
+ }
+ for(const file of ['ui-p915-navigation.css','neon-p23-quick-glass.css','neon-p310-career-final.css']){
+  const css=read(file);
+  assert.match(css,/background:\s*var\(--rm-glass-paint\)/,file);
+  assert.match(css,/box-shadow:\s*var\(--rm-glass-shadow\)/,file);
+  for(const token of ['base','facet','edge','light','highlight','highlight-soft','shade'])
+   assert.ok(css.includes('--rm-glass-'+token+':'),file+':'+token);
+ }
+ const main=read('main.js');
+ assert.ok(main.indexOf("import './ui-p916-premium.css'")<main.indexOf("import './neon-p23-quick-glass.css'"));
+ assert.match(main,/import '\.\/theme-p916-premium\.css'/);
+});
+
+test('P9.16A paint roles use semantic states without overriding button hit targets or display',()=>{
+ const ast=postcss.parse(shared);
+ const role=ast.nodes.find(n=>n.type==='atrule'&&n.name==='layer'&&n.params==='rmSharedPremium').nodes[0];
+ for(const skin of ['royal','cyber','ice','wood','white']) assert.ok(role.selector.includes('[data-skin="'+skin+'"]'));
+ for(const scope of ['#home-hub','#quick-settings','#career-page','#player-settings','#skin-page','#view-game','#overlay','#help-modal','#daily-modal'])
+  assert.ok(role.selector.includes(scope));
+ for(const prop of ['width','height','min-width','min-height','display','padding','grid-template-columns','pointer-events'])
+  assert.ok(!role.nodes.some(n=>n.type==='decl'&&n.prop===prop),prop);
+ assert.match(role.selector,/:not\(\.rm-nav-button\):not\(\[hidden\]\)/);
+ for(const selector of ['aria-pressed="true"', 'input:checked', 'focus-visible', 'input:disabled', ':active', '#delete-player-btn'])
+  assert.ok(role.toString().includes(selector),selector);
+ assert.match(role.toString(),/pointer-events:none!important/);
+});
+
+test('P9.16A skin packages contain paint only and Royal distinctly paints selected and ordinary controls',()=>{
+ const ast=postcss.parse(paint);
+ ast.walkDecls(d=>assert.ok(d.prop.startsWith('--rm-'),d.prop));
+ const royal=ast.nodes.find(n=>n.type==='rule'&&n.selector.endsWith('[data-skin="royal"]'));
+ const vars=Object.fromEntries(royal.nodes.filter(n=>n.type==='decl').map(d=>[d.prop,d.value]));
+ for(const key of ['rim','face','light','edge','facet'])
+  assert.notEqual(vars['--rm-premium-'+key],vars['--rm-premium-selected-'+key],key);
+ assert.match(shared,/var\(--rm-premium-selected-face\)/);
+ assert.match(shared,/var\(--rm-premium-danger-face\)/);
+ assert.match(shared,/var\(--rm-premium-light\) 25%/);
+ assert.match(shared,/env\(safe-area-inset-top\)/);
+});

@@ -16,9 +16,11 @@ test('P3.10: header and faceted glass reuse approved Quick Play materials',()=>{
  const material=read('src/neon-p23-quick-glass.css');
  const finish=read('src/neon-p26-quick-polish.css');
  const line='linear-gradient(90deg,transparent,#49dcff 27%,#d27aff 62%,#ff5c78 82%,transparent)';
- const facet='linear-gradient(142deg,var(--qp-glass-facet) 0 9%,transparent 9% 79%,var(--qp-glass-facet) 79% 88%,transparent 88%)';
+ const shared=read('src/ui-p916-premium.css');
+ const facet='linear-gradient(142deg,var(--rm-glass-facet) 0 9%,transparent 9% 79%,var(--rm-glass-facet) 79% 88%,transparent 88%)';
  assert.ok(css.includes(line)&&quick.includes(line));
- assert.ok(css.includes(facet)&&material.includes(facet));
+ assert.ok(shared.includes(facet));
+ for(const sheet of [css,material]) {assert.ok(sheet.includes('background:var(--rm-glass-paint)'));assert.ok(sheet.includes('--rm-glass-facet:var(--qp-glass-facet)'));}
  assert.ok(css.includes('#ffd5cc,#ff4966 30%,#b61938 65%,#ff5d70')&&finish.includes('#ffd5cc,#ff4966 30%,#b61938 65%,#ff5d70'));
  assert.ok(css.includes('inset:0 0 6px!important'));
  assert.ok(css.includes(':focus-visible')&&css.includes(':disabled'));

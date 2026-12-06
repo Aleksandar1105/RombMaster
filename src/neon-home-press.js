@@ -14,8 +14,9 @@ export function clearNeonHomePress(doc) {
 export function mountNeonHomePress(doc) {
   const qualifies = event => {
     const root = doc.documentElement?.dataset;
-    if (root?.edition !== 'core' || root?.skin !== 'neon') return null;
-    if (doc.getElementById('home-hub')?.hidden) return null;
+    if (root?.edition !== 'core' || !['neon','royal','cyber','ice','wood','white'].includes(root?.skin)) return null;
+    const home = doc.getElementById('home-hub');
+    if (!home || home.hidden || home.hasAttribute?.('data-vault-home-preview')) return null;
     const button = event.target?.closest?.(HOME_BUTTON);
     if (!button || button.disabled || button.hidden ||
         button.getAttribute?.('aria-disabled') === 'true') return null;

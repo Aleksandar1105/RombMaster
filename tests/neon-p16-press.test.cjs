@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const js=read('src/neon-home-press.js');
 const css=read('src/neon-p1-press.css');
 
-async function harness({edition='core',skin='neon',reduced=false}={}) {
+async function harness({edition='core',skin='neon',reduced=false,preview=false}={}) {
  const events=new Map(),present=new Set(),button={
    hidden:false, disabled:false, offsetWidth:114,
    classList:{add(x){present.add(x);},remove(x){present.delete(x);},contains(x){return present.has(x);}},
@@ -15,7 +15,7 @@ async function harness({edition='core',skin='neon',reduced=false}={}) {
  };
  const doc={
    documentElement:{dataset:{edition,skin}}, defaultView:{matchMedia:()=>({matches:reduced})},
-   getElementById:()=>({hidden:false}),
+   getElementById:()=>({hidden:false,hasAttribute:name=>preview&&name==='data-vault-home-preview'}),
    querySelectorAll:()=>present.has('rm-home-press')?[button]:[],
    addEventListener(name,handler){events.set(name,handler);}
  };
@@ -39,7 +39,7 @@ test('P1.6 pointerdown begins the sweep before click; animationend clears it',as
  assert.equal(h.present.has('rm-home-press'),false);
 });
 
-test('P1.6 skips disabled, non-primary, right taps and other skins',async()=>{
+test('P1.6 skips disabled, non-primary, right taps and non-core edition',async()=>{
  const h=await harness();
  h.button.disabled=true;
  h.events.get('pointerdown')({target:h.target,isPrimary:true,button:0});
@@ -80,4 +80,19 @@ test('P1.6 CSS is nonblocking, motion-safe and keeps existing sound/haptics',()=
  assert.doesNotMatch(css,/grid-template|grid-column|grid-row|position:fixed|(?:^|\s)(?:width|height|font-size)\s*:\s*\d/);
  assert.doesNotMatch(js,/Native\.vibrate|playButtonSound|setTimeout/);
  assert.match(main,/Native\.vibrate\('light'\);\s*Game\.playButtonSound\(\)/);
+});
+
+test('P9.16A all Core packages share press timing, without animating Vault previews',async()=>{
+ for(const skin of ['neon','royal','cyber','ice','wood','white']){
+  const h=await harness({skin});
+  h.events.get('pointerdown')({target:h.target,isPrimary:true,button:0});
+  assert.equal(h.present.has('rm-home-press'),true,skin);
+  h.events.get('animationend')({animationName:'rm-home-press-depth',target:h.button});
+  assert.equal(h.present.size,0,skin);
+ }
+ for(const capture of [{skin:'royal',preview:true},{skin:'royal',reduced:true},{skin:'unknown'}]){
+  const h=await harness(capture);
+  h.events.get('pointerdown')({target:h.target,isPrimary:true,button:0});
+  assert.equal(h.present.size,0,JSON.stringify(capture));
+ }
 });

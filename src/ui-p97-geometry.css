@@ -21,6 +21,8 @@
  --rm-ui-match-brand-height:clamp(30px,6dvh,50px);
  --rm-ui-button-radius:0px;
  --rm-ui-compact-cut:7px;
+ --rm-ui-home-cut:clamp(9px,2.8vw,16px);
+  --rm-ui-home-shape:polygon(var(--rm-ui-home-cut) 0,calc(100% - var(--rm-ui-home-cut)) 0,100% 50%,calc(100% - var(--rm-ui-home-cut)) 100%,var(--rm-ui-home-cut) 100%,0 50%);
  --rm-ui-primary-cut:12px;
  --rm-ui-compact-shape:polygon(var(--rm-ui-compact-cut) 0,calc(100% - var(--rm-ui-compact-cut)) 0,100% var(--rm-ui-compact-cut),100% calc(100% - var(--rm-ui-compact-cut)),calc(100% - var(--rm-ui-compact-cut)) 100%,var(--rm-ui-compact-cut) 100%,0 calc(100% - var(--rm-ui-compact-cut)),0 var(--rm-ui-compact-cut));
  --rm-ui-primary-shape:polygon(var(--rm-ui-primary-cut) 0,calc(100% - var(--rm-ui-primary-cut)) 0,100% var(--rm-ui-primary-cut),100% calc(100% - var(--rm-ui-primary-cut)),calc(100% - var(--rm-ui-primary-cut)) 100%,var(--rm-ui-primary-cut) 100%,0 calc(100% - var(--rm-ui-primary-cut)),0 var(--rm-ui-primary-cut));

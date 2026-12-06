@@ -1,0 +1,52 @@
+/* P9.16A — package paint only. Other candidate packages inherit their
+   existing P95 palette; Royal receives the reviewed brass/ivory treatment. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+  --rm-premium-rim:var(--p95-rim);
+  --rm-premium-face:var(--p95-face);
+  --rm-premium-ink:var(--p95-ink);
+  --rm-premium-light:var(--p95-edge);
+  --rm-premium-edge:color-mix(in srgb,var(--p95-edge) 80%,transparent);
+  --rm-premium-facet:color-mix(in srgb,var(--p95-edge) 40%,transparent);
+  --rm-premium-icon:var(--p95-ink);
+  --rm-premium-focus:var(--p95-selected);
+  --rm-premium-selected-rim:linear-gradient(165deg,var(--p95-ink),var(--p95-selected) 35%,var(--p95-edge) 80%,var(--p95-ink));
+  --rm-premium-selected-face:linear-gradient(150deg,color-mix(in srgb,var(--p95-bg) 65%,var(--p95-selected)),var(--p95-bg) 65%,color-mix(in srgb,var(--p95-bg) 70%,var(--p95-selected)));
+  --rm-premium-selected-light:var(--p95-selected);
+  --rm-premium-selected-edge:var(--p95-ink);
+  --rm-premium-selected-facet:color-mix(in srgb,var(--p95-selected) 45%,transparent);
+  --rm-premium-danger-rim:linear-gradient(165deg,#e4a895,#984845,#d9a685);
+  --rm-premium-danger-face:linear-gradient(150deg,#64312c,#271615 65%,#633a31);
+  --rm-premium-danger-light:#c67065;
+  --rm-premium-text-shadow:0 1px 2px #0009;
+  --rm-wallet-coins:#ffe4a0;--rm-wallet-gems:#dbb9ff;--rm-wallet-xp:#bce9f5;
+  --rm-wallet-stars:#ffe6a9;--rm-wallet-brain:#f0c8fc;
+  --rm-home-sweep:color-mix(in srgb,var(--p95-edge) 68%,white);
+  --rm-home-sweep-edge:color-mix(in srgb,var(--rm-home-sweep) 7%,transparent);
+  --rm-home-sweep-hot:color-mix(in srgb,var(--rm-home-sweep) 67%,transparent);
+  --rm-home-sweep-center:color-mix(in srgb,var(--rm-home-sweep) 30%,transparent);
+}
+:root[data-edition="core"][data-skin="royal"] {
+  --rm-premium-rim:linear-gradient(165deg,#fff0c4,#b68b4d 28%,#74502c 67%,#dfbd81);
+  --rm-premium-face:linear-gradient(150deg,#5a402c,#382818 28%,#211910 56%,#18120d 77%,#51391f);
+  --rm-premium-ink:#fff8e9;
+  --rm-premium-light:#cfab70;
+  --rm-premium-edge:#ffe9beaa;
+  --rm-premium-facet:#ffe3b14d;
+  --rm-premium-icon:#ffe7ad;
+  --rm-premium-focus:#fff2c6;
+  --rm-premium-selected-rim:linear-gradient(165deg,#fff8dd,#f6d17c 31%,#aa7333 65%,#ffe2a0);
+  --rm-premium-selected-face:linear-gradient(150deg,#a17636,#775020 28%,#493016 58%,#38250f 77%,#93652b);
+  --rm-premium-selected-light:#f5cb79;
+  --rm-premium-selected-edge:#fff2c8;
+  --rm-premium-selected-facet:#fff2c877;
+  --rm-wallet-coins:#ffe19a;--rm-wallet-gems:#e6cbff;--rm-wallet-xp:#d5e5ef;
+  --rm-wallet-stars:#fce8ac;--rm-wallet-brain:#f6d2a6;
+  --rm-home-sweep:#ffe7af;
+}
+:root[data-edition="core"][data-skin="white"] {
+  --rm-premium-text-shadow:none;
+  --rm-wallet-coins:#81541b;--rm-wallet-gems:#714998;--rm-wallet-xp:#17679a;
+  --rm-wallet-stars:#81541b;--rm-wallet-brain:#79466e;
+  --rm-premium-selected-edge:#345575;
+  --rm-premium-danger-face:linear-gradient(150deg,#f9ded9,#eab9b4 65%,#f1ccc6);
+}

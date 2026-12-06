@@ -1,0 +1,133 @@
+/* P9.16A — one optical recipe for all Core controls. Colors live in the
+   theme package. Preserve the approved Neon component layout and existing
+   interaction/visibility logic; migrate material without duplicating HTML. */
+@layer rmSharedNavigation, rmSharedStartup, rmSharedPremium;
+
+/* The same glass face is consumed by Back, Neon Quick Play, and the
+   candidate controls below. Component-local variables resolve here, not
+   on :root, so a selected role or Vault preview can supply its own paint. */
+:root[data-edition="core"] :is(button,label > span) {
+  --rm-glass-paint:linear-gradient(142deg,var(--rm-glass-facet) 0 9%,transparent 9% 79%,var(--rm-glass-facet) 79% 88%,transparent 88%),
+    linear-gradient(180deg,var(--rm-glass-highlight) 0%,var(--rm-glass-highlight-soft) 15%,transparent 39%,var(--rm-glass-shade) 68%,color-mix(in srgb,var(--rm-glass-light) 20%,transparent) 100%),
+    radial-gradient(ellipse 84% 95% at 50% -18%,color-mix(in srgb,var(--rm-glass-light) 35%,transparent) 0%,transparent 67%),var(--rm-glass-base);
+  --rm-glass-shadow:inset 0 1px 0 var(--rm-glass-edge),inset 0 -1px 0 var(--rm-glass-edge),inset 0 0 8px color-mix(in srgb,var(--rm-glass-light) 30%,transparent),inset 0 -3px 8px #01071388;
+}
+
+/* Shared-material role migration, not a separate layout for Royal. The
+   approved Neon styles stay authoritative until each role is migrated. */
+@layer rmSharedPremium {
+  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])
+  :is(
+    #home-hub:not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button,
+    #quick-settings :is(.btn-group button,#setup-play),
+    #career-page :is(#career-direct-nav button,#career-screen-prev,#career-screen-next,#previous-chapter,#next-chapter,#career-open-mission,#career-level-play,#career-start-btn),
+    #player-settings :is(#rm-player-chooser > .rm-player-option,#rm-profile-tab-grid label > span,.rm-character-categories label > span,#profile-create-toggle,#profile-manage-toggle,#profile-stats-toggle,#profile-avatar-prev,#profile-avatar-next,#profile-achievements-prev,#profile-achievements-next,#new-local-player-avatar-prev,#new-local-player-avatar-next,#create-local-player-btn),
+    #rm-player-management-panel :is(#save-profile-btn,#reset-career-btn,#delete-player-btn,#rm-management-close),
+    #skin-page .skin-store-tabs button,
+    #view-game #controls button,
+    #overlay :is(#againBtn,#backMenuBtn,#nextCareerBtn,#result-prev,#result-next),
+    #help-modal #tutorial-next,
+    #daily-modal #daily-next-btn,
+    #confirm-dialog button,
+    #career-reset-modal button
+  ):not(.rm-nav-button):not([hidden]) {
+    --rm-control-rim:var(--rm-premium-rim);
+    --rm-glass-base:var(--rm-premium-face);
+    --rm-glass-facet:var(--rm-premium-facet);
+    --rm-glass-edge:var(--rm-premium-edge);
+    --rm-glass-light:var(--rm-premium-light);
+    --rm-glass-highlight:#ffffff40;
+    --rm-glass-highlight-soft:#ffffff12;
+    --rm-glass-shade:#00000044;
+    --rm-control-inset:2px;
+    /* Do not replace dimensions, hit targets, native checked state or display. */
+    position:relative!important;isolation:isolate!important;
+    background:var(--rm-control-rim)!important;
+    border-color:transparent!important;
+    color:var(--rm-premium-ink)!important;
+    -webkit-text-fill-color:var(--rm-premium-ink)!important;
+    text-shadow:var(--rm-premium-text-shadow)!important;
+    box-shadow:none!important;
+    clip-path:var(--rm-ui-compact-shape)!important;
+    filter:drop-shadow(0 2px 2px #0008) drop-shadow(0 0 3px var(--rm-glass-light))!important;
+    &::before {
+      content:""!important;display:block!important;position:absolute!important;
+      inset:var(--rm-control-inset)!important;width:auto!important;height:auto!important;
+      margin:0!important;z-index:-1!important;clip-path:inherit!important;
+      border:0!important;border-radius:0!important;pointer-events:none!important;
+      opacity:1!important;transform:none!important;translate:none!important;
+      background:var(--rm-glass-paint)!important;
+      box-shadow:var(--rm-glass-shadow)!important;
+    }
+    /* One static facet; do not leave a stale Neon selection overlay. */
+    &:not(#home-hub :is(.play-row,.mode-grid) > button)::after {content:none!important;display:none!important;}
+    & :is(svg,.rm-quick-board-icon) {color:var(--rm-premium-icon)!important;}
+    &:is([aria-pressed="true"],.selected,label:has(input:checked) > span):not(#game-sound-btn),
+    &:is(#startBtn,#setup-play,#career-level-play,#career-start-btn,#nextCareerBtn,#againBtn,#tutorial-next,#daily-next-btn,#confirm-dialog-accept,#profile-stats-toggle):not(:disabled) {
+      --rm-control-rim:var(--rm-premium-selected-rim);
+      --rm-glass-base:var(--rm-premium-selected-face);
+      --rm-glass-light:var(--rm-premium-selected-light);
+      --rm-glass-edge:var(--rm-premium-selected-edge);
+      --rm-glass-facet:var(--rm-premium-selected-facet);
+      --rm-control-inset:3px;
+    }
+    &:is(#startBtn,#setup-play,#career-level-play,#career-start-btn,#nextCareerBtn,#againBtn,#tutorial-next,#daily-next-btn) {clip-path:var(--rm-ui-primary-shape)!important;}
+    &:is(#home-hub :is(.play-row,.mode-grid) > button) {clip-path:var(--rm-ui-home-shape)!important;}
+    &:is(#reset-career-btn,#delete-player-btn) {
+      --rm-control-rim:var(--rm-premium-danger-rim);
+      --rm-glass-base:var(--rm-premium-danger-face);
+      --rm-glass-light:var(--rm-premium-danger-light);
+    }
+    &:is(#quick-settings .btn-group button[aria-pressed="true"])::after {
+      content:""!important;display:block!important;position:absolute!important;
+      inset:7px 12px auto auto!important;width:8px!important;height:4px!important;
+      border:solid var(--rm-premium-selected-edge)!important;border-width:0 0 2px 2px!important;
+      background:none!important;clip-path:none!important;transform:rotate(-45deg)!important;
+      z-index:2!important;pointer-events:none!important;
+    }
+    &:is(#rm-player-chooser > .rm-player-option[aria-pressed="true"])::after {
+      content:"✓"!important;display:block!important;position:absolute!important;inset:50% 12px auto auto!important;
+      width:auto!important;height:auto!important;transform:translateY(-50%)!important;
+      color:var(--rm-premium-ink)!important;background:none!important;pointer-events:none!important;z-index:1!important;
+    }
+    &:not(:disabled):not(.disabled):is(:active,label:active > span):not(label:has(input:disabled) > span) {filter:brightness(1.17) drop-shadow(0 0 7px var(--rm-glass-light))!important;}
+    &:focus-visible, &:is(label:has(input:focus-visible) > span) {outline:2px solid var(--rm-premium-focus)!important;outline-offset:-4px!important;}
+    &:is(:disabled,.disabled,label:has(input:disabled) > span) {opacity:.5!important;filter:none!important;}
+  }
+  /* Retain the real text for candidate titles, not Neon wordmark artwork.
+     Shared sizing, centered alignment and a package-colored underline. */
+  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"])
+  :is(#menu-page > #page-title,#help-modal #tutorial-title,#daily-modal #daily-title) {
+    font-family:"RM Exo 2",system-ui,sans-serif!important;
+    font-weight:900!important;font-size:clamp(1.08rem,4.8vw,1.6rem)!important;
+    letter-spacing:.075em!important;line-height:1.15!important;text-transform:uppercase!important;
+    color:var(--rm-premium-ink)!important;-webkit-text-fill-color:var(--rm-premium-ink)!important;
+    text-shadow:0 0 6px var(--rm-premium-light),0 2px 5px #0009!important;
+    text-align:center!important;
+    &::before {content:none!important;display:none!important;}
+    &::after {content:""!important;display:block!important;position:static!important;inset:auto!important;width:90%!important;height:2px!important;margin:5px auto 0!important;background:linear-gradient(90deg,transparent,var(--rm-premium-light) 25%,var(--rm-premium-edge) 50%,var(--rm-premium-light) 75%,transparent)!important;pointer-events:none!important;}
+  }
+}
+
+/* Mirror the established Neon Android scene clearance; the scene paints the
+   cutout and its content owns the inset. Never remove the inset on controls. */
+@media (orientation:portrait) {
+  :root.android-edge-layout[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) body {
+    padding-top:0;
+    background-color:var(--p95-bg);
+  }
+  :root.android-edge-layout[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) :is(#view-menu:has(#menu-page:not([hidden])),#view-game) {
+    padding-top:max(4px,env(safe-area-inset-top))!important;
+  }
+}
+
+@layer rmSharedPremium {
+  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #home-hub:not([data-vault-home-preview]) #premium-home-progress {
+    & #premium-player-coins {color:var(--rm-wallet-coins)!important;}
+    & #premium-player-gems {color:var(--rm-wallet-gems)!important;}
+    & #premium-player-xp .rm-hud-number {color:var(--rm-wallet-xp)!important;}
+    & #premium-player-stars .rm-hud-number {color:var(--rm-wallet-stars)!important;}
+    & #premium-brain-points .rm-hud-number {color:var(--rm-wallet-brain)!important;}
+    & #premium-world-level {color:var(--rm-premium-ink)!important;}
+  }
+}
