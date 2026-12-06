@@ -176,3 +176,11 @@
 @layer neonControls {
  :root[data-edition="core"][data-skin="royal"] #help-modal.flex .help-content {background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;}
 }
+
+/* P9.14C/D — Royal portrait lighting and tutorial material. */
+:root[data-edition="core"][data-skin="royal"] #career-page :is(#career-chapter-portrait,#career-mission-portrait) {
+ filter:sepia(.48) saturate(.82) drop-shadow(0 0 7px #d6a34c88)!important;
+}
+:root[data-edition="core"][data-skin="royal"] #help-modal.flex .help-content {
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
