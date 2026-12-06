@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-06",
+  "scope": "Chromium 360x780; actual dev navigation with disposable response-only candidate selection; result CSS fixtures are not live matches; native Android is pending.",
+  "skins": [
+    {
+      "skin": "neon",
+      "portrait_count": 25,
+      "portrait_failures": [],
+      "navigation": {
+        "characters": true,
+        "tutorial": true,
+        "rivals": true,
+        "quick": true,
+        "settings": true,
+        "store": true,
+        "daily": true
+      },
+      "rivals": 6,
+      "startup": {
+        "cells": 16,
+        "trace_moved": true,
+        "stroke": "rgb(55, 235, 255)",
+        "physical_trace_bounds": [
+          159.5372314453125,
+          153.130126953125
+        ]
+      },
+      "outcome_css_fixtures": {
+        "victory": true,
+        "defeat": true,
+        "draw": true
+      },
+      "browser_errors": []
+    },
+    {
+      "skin": "royal",
+      "portrait_count": 25,
+      "portrait_failures": [],
+      "navigation": {
+        "characters": true,
+        "tutorial": true,
+        "rivals": true,
+        "quick": true,
+        "settings": true,
+        "store": true,
+        "daily": true
+      },
+      "rivals": 6,
+      "startup": {
+        "cells": 16,
+        "trace_moved": true,
+        "stroke": "rgb(255, 230, 161)",
+        "physical_trace_bounds": [
+          166,
+          159.33334350585938
+        ]
+      },
+      "outcome_css_fixtures": {
+        "victory": true,
+        "defeat": true,
+        "draw": true
+      },
+      "browser_errors": []
+    },
+    {
+      "skin": "cyber",
+      "portrait_count": 25,
+      "portrait_failures": [],
+      "navigation": {
+        "characters": true,
+        "tutorial": true,
+        "rivals": true,
+        "quick": true,
+        "settings": true,
+        "store": true,
+        "daily": true
+      },
+      "rivals": 6,
+      "startup": {
+        "cells": 16,
+        "trace_moved": true,
+        "stroke": "rgb(176, 248, 61)",
+        "physical_trace_bounds": [
+          159.5372314453125,
+          153.13011169433594
+        ]
+      },
+      "outcome_css_fixtures": {
+        "victory": true,
+        "defeat": true,
+        "draw": true
+      },
+      "browser_errors": []
+    },
+    {
+      "skin": "ice",
+      "portrait_count": 25,
+      "portrait_failures": [],
+      "navigation": {
+        "characters": true,
+        "tutorial": true,
+        "rivals": true,
+        "quick": true,
+        "settings": true,
+        "store": true,
+        "daily": true
+      },
+      "rivals": 6,
+      "startup": {
+        "cells": 16,
+        "trace_moved": true,
+        "stroke": "rgb(120, 223, 255)",
+        "physical_trace_bounds": [
+          159.5372314453125,
+          153.130126953125
+        ]
+      },
+      "outcome_css_fixtures": {
+        "victory": true,
+        "defeat": true,
+        "draw": true
+      },
+      "browser_errors": []
+    },
+    {
+      "skin": "wood",
+      "portrait_count": 25,
+      "portrait_failures": [],
+      "navigation": {
+        "characters": true,
+        "tutorial": true,
+        "rivals": true,
+        "quick": true,
+        "settings": true,
+        "store": true,
+        "daily": true
+      },
+      "rivals": 6,
+      "startup": {
+        "cells": 16,
+        "trace_moved": true,
+        "stroke": "rgb(138, 219, 198)",
+        "physical_trace_bounds": [
+          159.5372314453125,
+          153.130126953125
+        ]
+      },
+      "outcome_css_fixtures": {
+        "victory": true,
+        "defeat": true,
+        "draw": true
+      },
+      "browser_errors": []
+    },
+    {
+      "skin": "white",
+      "portrait_count": 25,
+      "portrait_failures": [],
+      "navigation": {
+        "characters": true,
+        "tutorial": true,
+        "rivals": true,
+        "quick": true,
+        "settings": true,
+        "store": true,
+        "daily": true
+      },
+      "rivals": 6,
+      "startup": {
+        "cells": 16,
+        "trace_moved": true,
+        "stroke": "rgb(23, 103, 154)",
+        "physical_trace_bounds": [
+          159.5372314453125,
+          153.130126953125
+        ]
+      },
+      "outcome_css_fixtures": {
+        "victory": true,
+        "defeat": true,
+        "draw": true
+      },
+      "browser_errors": []
+    }
+  ],
+  "royal_rookie": {
+    "name": "Rookie",
+    "state": "available",
+    "shadow": "none",
+    "filter": "drop-shadow(color(srgb 0.780392 0.647059 0.364706 / 0.65) 0px 0px 8px)",
+    "w": 70.1875,
+    "h": 70.1875,
+    "loaded": true
+  },
+  "regressions": {
+    "tests": 461,
+    "passed": 461,
+    "failed": 0
+  },
+  "asset_check": "25/25 alpha portraits; 21/21 Royal artwork; all asset contract checks passed"
+}
