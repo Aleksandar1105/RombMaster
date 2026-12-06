@@ -2458,7 +2458,7 @@ if (coreEdition) {
             // An early navigation click ends the effect without consuming the click.
             document.addEventListener('click',finishIntro,true);
             // SVG paths and their two moving light sources share a timeline.
-            for(const motion of (root.dataset.skin==='neon' ? document.querySelectorAll?.('.rm-logo-trace animateMotion') || [] : [])) {
+            for(const motion of (document.querySelectorAll?.('.rm-logo-trace animateMotion') || [])) {
                 try { motion.beginElement?.(); } catch { /* CSS still reveals the logo. */ }
             }
             introTimer=setTimeout(finishIntro,3250);
