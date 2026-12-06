@@ -78,3 +78,10 @@
  65% {transform:translateY(-1px);}
  100% {transform:none;}
 }
+
+/* P9.13: animate Royal artwork with the existing outcome keyframes. */
+@media (prefers-reduced-motion:no-preference) {
+ :root[data-skin="royal"][data-edition="core"] #overlay.flex[data-outcome="victory"] .rm-result-trophy {animation:rm-p410e-victory 920ms cubic-bezier(.16,.78,.24,1) both!important;}
+ :root[data-skin="royal"][data-edition="core"] #overlay.flex[data-outcome="defeat"] .rm-result-trophy {animation:rm-p410e-defeat 760ms ease-out both!important;}
+ :root[data-skin="royal"][data-edition="core"] #overlay.flex:is([data-outcome="draw"],[data-outcome="neutral"]) .rm-result-trophy {animation:rm-p410e-draw 820ms ease-out both!important;}
+}
