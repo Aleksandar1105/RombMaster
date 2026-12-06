@@ -184,3 +184,17 @@
 :root[data-edition="core"][data-skin="royal"] #help-modal.flex .help-content {
  background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
 }
+
+/* P9.14F — Royal Profile material polish; shared layout and alpha assets unchanged. */
+:root[data-edition="core"][data-skin="royal"] #player-settings :is(#profile-stat-grid > div,.rm-profile-metrics > div:not([hidden])) {
+ background:linear-gradient(145deg,#44301e,#24180f)!important;border-color:#bd985c!important;color:#fff3dc!important;box-shadow:inset 0 1px #e9c98a44!important;
+}
+:root[data-edition="core"][data-skin="royal"] #player-settings :is(#profile-stat-grid > div > span,#profile-stat-grid > div > strong,.rm-profile-metrics strong,.rm-profile-metrics span,#achievement-list li strong,#achievement-list li small) {
+ color:#fff3dc!important;text-shadow:0 1px 2px #160d05!important;
+}
+:root[data-edition="core"][data-skin="royal"] #player-settings :is(#identity-art,#profile-avatar-preview,#new-local-player-avatar-art) {
+ background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+:root[data-edition="core"][data-skin="royal"] #rm-player-management #rm-player-management-panel {
+ background:linear-gradient(145deg,#44301e,#24180f)!important;border-color:#bd985c!important;color:#fff3dc!important;
+}
