@@ -172,3 +172,10 @@
     }
   }
 }
+
+/* P9.15B — shared navigation geometry, including temporary skin previews. */
+@layer neonControls {
+ :root[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #home-preview-bar:not([hidden]) #home-preview-close {
+ box-sizing:border-box!important; min-height:var(--rm-ui-control-min-height)!important; height:var(--rm-ui-control-min-height)!important; width:auto!important; min-width:var(--rm-ui-back-width)!important; max-width:100%!important; padding:4px 12px!important; display:grid!important; place-items:center!important; flex:none!important; white-space:nowrap!important; border-radius:var(--rm-ui-button-radius)!important; clip-path:var(--rm-ui-compact-shape)!important;
+ }
+}
