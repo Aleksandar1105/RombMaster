@@ -1263,3 +1263,7 @@ Next sequence: (1) confirm APK revision and S24 Ultra Royal visual/navigation QA
 - 8/8 static checks passed (cells, X, O, shared motion, timeline, trace, old raster removed, reduced motion). Runtime/browser/device validation is not yet passed or claimed.
 - Next: verify CSS cascade and SVG visibility for equipped Royal and Neon Store preview, run full regression, then owner runs Royal Gold Device QA APK #6 in Codemagic. Neon approved baseline stays untouched; no readiness/entitlement promotion.
 - Mandatory owner rule: after every implementation, correction or completed check, update each development document individually in this order: `ROADMAP.md`, `ROADMAP-CURRENT.md`, `DEVELOPMENT_STATUS.md`, `QA_STATUS.md`, `design/P97-UNIFIED-UI-THEME-PACKAGES.md`, `design/P98-PREMIUM-SKIN-ARTWORK.md`. Each receives a separate confirmed commit; retry failures and do not close a phase until all six are synchronized.
+
+## P9.12D — Royal Home and Store preview (2026-12-06)
+
+Commit `4d8c1c4f` lets the Royal package supply the board gradients in Store preview. Chromium at 360×780 and 412×915 confirmed a visible SVG, matching sampled cell gradient (#62502c) and zero document overflow on settled Home and preview. Equipped Royal ran both trace animations at 0.5 seconds and settled by 4 seconds. The browser used the disposable Codemagic Royal override. Full regression passed 458/458. Next is the owner's Royal Gold Device QA APK #6 on Android.
