@@ -1005,3 +1005,9 @@ Commit `4d8c1c4f` lets the Royal package supply the board gradients in Store pre
 ## Royal Android video review — 35792.mp4 (2026-12-06)
 
 The capture shows a dark rectangle over the Home hero on launch and a wordmark with no visible diamond board after settling. Mark Royal Home hero visibility as failing in the recorded build. The recording shows Quick Play, Gameplay, Career, Profile, Daily, Help and Defeat. Store Home Preview and APK source revision remain unverified. Next, confirm the tested revision and inspect the Royal Home SVG and compositing layers in Android WebView.
+
+## P9.12E — Royal Home emblem bounds and startup (2026-12-06)
+
+The Android recording `35792.mp4` shows a dark rectangle at startup and a wordmark without the board after settling. The recording's source revision and its Store preview remain unverified. The candidate positions the shared 4×4 SVG within the Royal Home hero, removes the opaque intro backdrop and avoids adding a wrapper filter as the intro ends. The existing trace and staged reveal remain active.
+
+Chromium with the isolated Royal presentation override passed the intro, settled Home and Store Home Preview checks at 360×780 and 412×915. The board fits the hero and uses the Royal gradients. All 458 regression tests passed, and the web build succeeded. The Android gate remains open until the isolated Royal QA APK is matched to its `source-commit.txt` and cold launch, settled Home and Store Home Preview are checked on the S24 Ultra.
