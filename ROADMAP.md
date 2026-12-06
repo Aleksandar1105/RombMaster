@@ -1000,3 +1000,8 @@ J gate: source change scope PASS; current regression, browser geometry/overflow,
 ## P9.12D — Royal Home and Store preview (2026-12-06)
 
 Commit `4d8c1c4f` lets the Royal package supply the board gradients in Store preview. Chromium at 360×780 and 412×915 confirmed a visible SVG, matching sampled cell gradient (#62502c) and zero document overflow on settled Home and preview. Equipped Royal ran both trace animations at 0.5 seconds and settled by 4 seconds. The browser used the disposable Codemagic Royal override. Full regression passed 458/458. Next is the owner's Royal Gold Device QA APK #6 on Android.
+
+
+## Royal Android video review — 35792.mp4 (2026-12-06)
+
+The capture shows a dark rectangle over the Home hero on launch and a wordmark with no visible diamond board after settling. Mark Royal Home hero visibility as failing in the recorded build. The recording shows Quick Play, Gameplay, Career, Profile, Daily, Help and Defeat. Store Home Preview and APK source revision remain unverified. Next, confirm the tested revision and inspect the Royal Home SVG and compositing layers in Android WebView.
