@@ -111,3 +111,6 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.15C (2026-12-06)
 - Source checkpoint: 54155007. Shared SVG geometry (16 cells), two SMIL trajectories and one reveal timeline. Skin-selected preload, visibility-before-SMIL and theme trace colours; no readiness or entitlement changes. Focused startup source checks passed; real animation and Android acceptance pending.
+
+### P9.15D (2026-12-06)
+- Source checkpoint: 733d1a0e. Removed inherited opaque Royal demonstration panel, shared transparent wrapper and unchanged SVG geometry/capture visibility across Core skins. Focused source check 1/1 PASS; computed visual QA pending.
