@@ -18,3 +18,15 @@
  --rm-nav-ink:#fff3dc;--rm-nav-edge:#ffe7b599;--rm-nav-light:#d5ae6b;
  --rm-nav-facet:#ffe7b533;--rm-nav-focus:#ffe5a2;--rm-nav-text-shadow:0 1px 2px #160d05;
 }
+
+/* The Vault keeps the equipped root unchanged; use the preview's own palette. */
+:root[data-edition="core"] #home-hub[data-vault-home-preview]:not([data-vault-home-preview="neon"],[data-vault-home-preview="royal"]) #home-preview-close {
+ --rm-nav-rim:linear-gradient(160deg,var(--vault-preview-o),var(--vault-preview-accent),var(--vault-preview-x));
+ --rm-nav-face:linear-gradient(150deg,color-mix(in srgb,var(--vault-preview-accent) 35%,var(--vault-preview-bg)),var(--vault-preview-bg));
+ --rm-nav-edge:var(--vault-preview-accent);--rm-nav-light:var(--vault-preview-o);
+ --rm-nav-facet:color-mix(in srgb,var(--vault-preview-accent) 30%,transparent);
+ --rm-nav-ink:#fff;--rm-nav-focus:var(--vault-preview-o);
+}
+:root[data-edition="core"] #home-hub[data-vault-home-preview="white"] #home-preview-close {
+ --rm-nav-ink:#182334;--rm-nav-text-shadow:none;
+}

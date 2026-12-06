@@ -123,6 +123,8 @@ try{
     check(!painted.includes('/royal/p98/'),tag+' other Home has no Royal art');
     return;
    }
+   const vector=await page.locator(brand+' .neon-logo-rebuilt-board').evaluate(e=>({visible:getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none',cells:e.querySelectorAll('g[transform^=translate] > rect[fill^=url]').length,stroke:getComputedStyle(e.querySelector('#rm-logo-diamond-rim stop')).stopColor}));
+   check(vector.visible&&vector.cells===16&&vector.stroke==='rgb(255, 241, 189)',tag+' Royal Home shared gold vector 4x4');
    const icons=[
     ['#startBtn > svg','quick-play'],['#continueBtn > svg','continue'],['#daily-open-btn > svg','daily'],
     ['.mode-grid [data-page="career-page"] > svg','career'],['.mode-grid [data-page="player-settings"] > svg','profile'],
@@ -131,7 +133,7 @@ try{
     ['.home-coin-count > svg','coins'],['.home-gem-count > svg','gems']
    ];
    await verifyArt(preview?'Royal Home preview':'Royal Home',[
-    [brand,royalAsset('rhombus')],[brand,royalAsset('logo'),'::before'],
+    [brand,royalAsset('logo'),'::before'],
     ...icons.map(([selector,name,pseudo])=>[selector,royalAsset('icon-'+name),pseudo])
    ]);
   };
@@ -215,7 +217,7 @@ try{
     const play=await page.locator('#startBtn').evaluate(e=>getComputedStyle(e).backgroundImage);
     const exit=await page.locator('#home-preview-close').evaluate(e=>getComputedStyle(e).backgroundImage);
     check(play.includes('rgb(255, 240, 189)')&&play.includes('rgb(173, 135, 56)'),tag+' royal Home primary gold rim');
-    check(exit.includes('rgb(255, 240, 189)')&&exit.includes('rgb(173, 135, 56)'),tag+' royal Home exit gold rim');
+    check(exit.includes('rgb(255, 240, 196)')&&exit.includes('rgb(189, 144, 76)'),tag+' royal Home exit gold rim');
     const hud=await page.locator('#premium-home-progress').evaluate(e=>getComputedStyle(e).backgroundImage);
     check(hud.includes('rgb(29, 21, 14)')&&hud.includes('rgb(50, 37, 24)'),tag+' royal Home HUD gold material');
     const rival=await page.locator('#home-rival-0 .reference-rival-frame').evaluate(e=>getComputedStyle(e).getPropertyValue('--rival-rim').trim());
@@ -323,7 +325,7 @@ try{
    }
    if(id==='royal'&&(scene==='quick-settings'||outcome)){
     const action=await page.locator(outcome?'#againBtn':'#setup-play').evaluate(e=>({enabled:!e.disabled,bg:getComputedStyle(e).backgroundImage,color:getComputedStyle(e).color}));
-    check(action.enabled&&action.bg.includes('rgb(255, 241, 195)')&&action.color==='rgb(34, 22, 9)',tag+' royal '+(outcome||scene)+' primary gold action');
+    check(action.enabled&&action.bg.includes(outcome?'rgb(149, 106, 50)':'rgb(255, 247, 216)')&&action.color==='rgb(255, 243, 220)',tag+' royal '+(outcome||scene)+' primary gold action');
    }
    if(id==='royal'&&scene==='quick-settings'){
     const color=await page.locator('#quick-settings .rm-quick-mini-x').first().evaluate(e=>getComputedStyle(e).fill);

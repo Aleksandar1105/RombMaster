@@ -219,3 +219,10 @@
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-rivals-pane:not([hidden]) .premium-rival-card[data-state="defeated"] img {
  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rm-rival-available) 47%,transparent))!important;
 }
+
+/* Shared transparent tutorial paint, separate from SVG geometry. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo {
+  background:none!important;border:0!important;box-shadow:none!important;
+ }
+}

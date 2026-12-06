@@ -3,6 +3,7 @@
 @layer rmSharedStartup {
  :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) #premium-hero-stage:not([hidden]) .neon-home-brand {
   position:relative!important;aspect-ratio:3 / 2!important;
+  width:min(100%,120cqh)!important;height:auto!important;inset:auto 0 20%!important;margin:0 auto!important;
  }
  :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #home-hub:not([hidden]):not([data-vault-home-preview]) .neon-logo-rebuilt-board {
   display:block!important;visibility:visible!important;position:absolute!important;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;

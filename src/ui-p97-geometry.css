@@ -182,9 +182,6 @@
 
 /* P9.15D: the demonstration is the SVG, not an opaque panel. */
 @layer neonControls {
- :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo {
-  background:none!important;border:0!important;box-shadow:none!important;
- }
  :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo .rm-tutorial-legacy {display:none!important;}
  :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo .rm-tutorial-board {
   display:block!important;width:min(84vw,340px)!important;height:100%!important;max-height:340px!important;max-width:100%!important;

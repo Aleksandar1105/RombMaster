@@ -25,6 +25,11 @@
   :root[data-edition="core"] :is(#game-back-btn,#result-back-btn).rm-nav-button:not([hidden]) {
     position:absolute!important;
   }
+  /* Previous is a wizard step, not the compact Back exit. */
+  :root[data-edition="core"] #tutorial-back.rm-nav-button:not([hidden]) {
+    width:100%!important;max-width:none!important;min-width:0!important;
+    height:48px!important;min-height:48px!important;max-height:48px!important;
+  }
   :root[data-edition="core"] #home-preview-close.rm-nav-button:not([hidden]) {
     width:auto!important;max-width:100%!important;padding:4px 12px!important;
   }

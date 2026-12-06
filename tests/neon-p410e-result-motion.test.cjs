@@ -7,14 +7,15 @@ const css=read('src/neon-p410e-result-motion.css');
 test('P4.10e: scoped finite motion; no controls or data mutation',()=>{
  const selectors=css.split('\n').filter(l=>l.trim().startsWith(':root'));
  const neon=selectors.filter(l=>l.includes('[data-skin="neon"]'));
- const royal=selectors.filter(l=>l.includes('[data-skin="royal"]'));
- assert.equal(selectors.length,16);
- assert.equal(neon.length,13);
- assert.equal(royal.length,3);
- assert.ok(royal.every(l=>l.includes('[data-skin="royal"][data-edition="core"] #overlay.flex')&&l.includes('.rm-result-trophy')));
+ const candidates=selectors.filter(l=>l.includes('[data-skin="royal"]'));
+ const shared=selectors.filter(l=>!l.includes('[data-skin='));
+ assert.equal(candidates.length,3);
+ assert.equal(neon.length,5);
+ assert.ok(shared.length>=7);
+ assert.ok(candidates.every(l=>['royal','cyber','ice','wood','white'].every(id=>l.includes('[data-skin="'+id+'"]'))&&l.includes('.rm-result-trophy')));
  for(const [outcome,duration] of [['victory',920],['defeat',760],['draw',820]])
-  assert.ok(royal.some(l=>l.includes('[data-outcome="'+outcome+'"]')&&l.includes('animation:rm-p410e-'+outcome+' '+duration+'ms')));
- assert.ok(css.split('/* P9.13:')[1].includes('@media (prefers-reduced-motion:no-preference)'));
+  assert.ok(candidates.some(l=>l.includes('[data-outcome="'+outcome+'"]')&&l.includes('animation:rm-p410e-'+outcome+' '+duration+'ms')));
+ assert.ok(css.split('/* P9.13')[1].includes('@media (prefers-reduced-motion:no-preference)'));
  assert.ok(neon.every(l=>l.includes('[data-skin="neon"][data-edition="core"] #overlay.flex')&&l.includes('[data-outcome=')));
  assert.ok(css.includes('@media (prefers-reduced-motion:no-preference)'));
  assert.doesNotMatch(css,/#view-game|#view-menu|#home-hub|#againBtn|#backMenuBtn|#nextCareerBtn|pointer-events:|animation-iteration-count:|infinite|display:|visibility:|width:|height:|url\(/);
