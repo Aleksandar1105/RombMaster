@@ -1070,3 +1070,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16B.1 (2026-12-06)
 - Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
+
+
+### P9.16B.2 (2026-12-06)
+- Source e687b8c: shared Core Characters gallery column/row sizing, fixed portrait/name/status tracks and page-height reservations; replaced conflicting flex card fallback with grid. No entitlement, economy or artwork changes. Local regression 465/465 and Vite build PASS. Browser/native visual stability and parity remain unverified. Next: Statistics/Achievements and grouped QA.
