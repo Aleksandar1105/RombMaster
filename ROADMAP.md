@@ -1066,3 +1066,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16A (2026-12-06)
 - Source checkpoint: f53a5e4. P9.16A shared premium control material and Royal state fidelity implemented. Regression 465/465; web/assets/fonts PASS; computed browser and device QA pending. P9.16B–G remain open; retain Neon reference, shared HTML/game behavior and package-only paint; no player-facing Royal readiness change.
+
+
+### P9.16B.1 (2026-12-06)
+- Source ce8aa672: widened 29 existing Profile/Characters/Management geometry rule lines to all six Core skins. No game/economy or artwork changes. Neon computed geometry and regression remain unverified; do not claim visual parity. Next: fixed character gallery slots and pager, then statistics/achievements and grouped QA.
