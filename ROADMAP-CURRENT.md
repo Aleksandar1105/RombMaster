@@ -776,3 +776,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16B.2 (2026-12-06)
 - Source e687b8c: shared Core Characters gallery column/row sizing, fixed portrait/name/status tracks and page-height reservations; replaced conflicting flex card fallback with grid. No entitlement, economy or artwork changes. Local regression 465/465 and Vite build PASS. Browser/native visual stability and parity remain unverified. Next: Statistics/Achievements and grouped QA.
+
+
+### P9.16B.3 (2026-12-06)
+- Source 46b7158: shared existing Statistics/Achievements stability CSS across Core skins, including overflow-anchor, medal tracks, text and hidden states. Added one source regression check. Local regression 466/466 and Vite build PASS. Chromium launcher present but executable missing; computed browser/native visual parity remains pending. No artwork, entitlement or economy changes. P9.16B.2 documentation complete 6/6. Next: grouped Profile visual QA, no Royal readiness activation until accepted.
