@@ -278,3 +278,10 @@
  :root[data-skin="royal"][data-rm-intro="1"] #home-hub:not([hidden]) .rm-logo-trace {display:none!important;}
  }
 }
+
+/* P9.13 — consistent Royal navigation material, shared Back geometry. */
+@layer neonControls {
+ :root[data-edition="core"][data-skin="royal"] :is(#view-menu #menu-page > #page-back,#view-game.active-view #game-back-btn,#overlay.flex #result-back-btn,#daily-modal #daily-close-btn,#arcade-back,#arcade-progress-back):not([hidden]) {
+ background:var(--royal-control-face)!important;border:1px solid #d5ae6b!important;color:var(--royal-ink)!important;box-shadow:inset 0 1px #ffe7b599,inset 0 -1px #c99b5666!important;
+ }
+}
