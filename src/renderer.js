@@ -60,7 +60,7 @@ export class Renderer {
 
   // P4.3: transient presentation only, enabled by the live Core match.
   premiumMotion(skin = this.skin || activeSkin()) {
-    return this.premiumMatch && skin.id === 'neon' &&
+    return this.premiumMatch && (skin.id === 'neon' || skin.id === 'royal') &&
       !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   }
 
@@ -110,8 +110,8 @@ export class Renderer {
     // the active cells the transparent canvas still reveals the arena art.
     // All render paths (match, setup, Career, Daily and skin previews) share
     // this renderer. Do not add per-cell outlines: shared edges paint once.
-    if (skin.id === 'neon') {
-      this.ctx.fillStyle = '#071b30';
+    if (skin.id === 'neon' || skin.id === 'royal') {
+      this.ctx.fillStyle = skin.id === 'royal' ? '#302416' : '#071b30';
       for (let r = 0; r < board.S; r++) for (let c = 0; c < board.S; c++) {
         if (board.active(r, c)) {
           this.ctx.fillRect(dx(c), dy(r), this.CELL, this.CELL);
