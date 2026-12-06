@@ -422,7 +422,7 @@ html[data-edition="core"] #view-menu #home-hub[data-layout="premium"] #continueB
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 32%, transparent 45%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 32%, transparent 45%);
 }
-:root[data-skin="neon"] #premium-hero-stage .neon-home-brand > .neon-logo-rebuilt-board {
+:root:is([data-skin="neon"], [data-skin="royal"]) #premium-hero-stage .neon-home-brand > .neon-logo-rebuilt-board {
   position: absolute;
   inset: 0;
   width: 100%;
