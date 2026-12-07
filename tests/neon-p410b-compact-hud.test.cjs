@@ -5,7 +5,7 @@ const path=require('node:path');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const css=read('src/neon-p410b-compact-hud.css');
 test('P4.10b: portrait Core shared scoreboard and Neon-specific headings only',()=>{
- const selectors=css.split('\n').filter(l=>l.trim().startsWith(':root'));
+ const selectors=css.split('\n').map(l=>l.trim()).filter(l=>l.startsWith(':root'));
  assert.equal(selectors.length,14);
  const shared=selectors.filter(l=>l.startsWith(':root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard '));
  assert.equal(shared.length,8);
