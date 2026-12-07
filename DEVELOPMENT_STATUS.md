@@ -1346,3 +1346,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16C.2 (2026-12-07)
 - Source 8d5943e: shared candidate Career rival panel materials, current/defeated states, progress fill and mission XP contrast using existing package tokens. Neon reference, game logic, rewards and entitlement unchanged. Regression and computed visual QA pending; no APK started. Next: Career regression and P9.16D Gameplay/HUD.
+
+
+### P9.16D.1A (2026-12-07)
+- Sources fa76d38 and 9293db6: shared tactical match header geometry across all six Core skins; five candidate packages supply match header paint aliases while Neon fallback values remain intact. No gameplay, economy, entitlement or artwork changes. Regression, Vite build and computed visual/device QA for C/D remain pending; previous 466/466 applies to P9.16B.3 only. Next: P9.16D.1B shared scoreboard/logo, D.2 board, D.3 controls/motion and D.4 regression. No APK or GitHub Actions started; Royal readiness remains gated by owner visual acceptance.
