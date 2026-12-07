@@ -1098,3 +1098,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16D.1C — Gameplay logo (2026-12-07)
 - Sources df3b243 and d6776a7: common six-Core gameplay logo slot using base Neon dimensions (50–84px height, width capped at 540px), contain sizing preserves artwork aspect ratio. This also changes Neon background sizing; verify reference appearance and board fit before acceptance. Header P95 aliases and candidate selectors inspected; runtime side-color resolution remains pending. No game/economy/asset/entitlement changes. Regression, build and browser/device QA pending. Next D.2 board parity.
+
+
+### P9.16D.2 — Board Visual Parity (2026-12-07)
+- Sources 790e243, df58246, 274235c: shared static board separation with package-specific colors; stronger metal captured-cell gradient opacity (including Royal), no extra edges. Existing shared X/O geometry and gold/platinum colors retained. No board/input/ownership/scoring/AI/economy changes. Visual contrast, CSS stacking, regression and device QA pending. Next D.3 controls and effects.
