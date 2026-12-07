@@ -8,15 +8,15 @@
   text-align:center;overflow-wrap:anywhere;letter-spacing:.035em;
   background:linear-gradient(180deg,#0b1e32b3,#0a162b80)!important;
  }
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .player-card {
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card {
   min-height:clamp(56px,7.5dvh,66px);padding:4px 6px;gap:5px;
  }
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .match-portrait:not([hidden]) {
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .match-portrait:not([hidden]) {
   width:clamp(40px,13.2vw,54px);flex:none;
  }
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .score-meta {gap:1px;}
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .p-label {font-size:clamp(.74rem,3.1vw,.9rem);line-height:1.15;}
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .score-num {font-size:clamp(1.5rem,7vw,1.9rem);line-height:1;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .score-meta {gap:1px;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .p-label {font-size:clamp(.74rem,3.1vw,.9rem);line-height:1.15;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .score-num {font-size:clamp(1.5rem,7vw,1.9rem);line-height:1;}
  :root[data-skin="neon"][data-edition="core"] #view-game.active-view #turn-status[data-player] {padding:2px 7px;gap:0;}
  :root[data-skin="neon"][data-edition="core"] #view-game.active-view #turn-label {font-size:clamp(.8rem,3.4vw,.98rem);line-height:1.2;min-height:2.4em;}
  :root[data-skin="neon"][data-edition="core"] #view-game.active-view #turn-hint {font-size:clamp(.7rem,2.85vw,.82rem);line-height:1.15;min-height:2.3em;}
@@ -29,7 +29,7 @@
  }
 }
 @media (orientation:portrait) and (max-height:700px) {
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .player-card {min-height:54px;padding:3px 5px;gap:4px;}
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .match-portrait:not([hidden]) {width:40px;}
- :root[data-skin="neon"][data-edition="core"] #view-game.active-view #scoreboard .score-num {font-size:1.5rem;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card {min-height:54px;padding:3px 5px;gap:4px;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .match-portrait:not([hidden]) {width:40px;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .score-num {font-size:1.5rem;}
 }
