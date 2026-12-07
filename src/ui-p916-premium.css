@@ -20,7 +20,7 @@
   :is(
     #home-hub:not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer) button,
     #quick-settings :is(.btn-group button,#setup-play),
-    #career-page :is(#career-direct-nav button,#career-screen-prev,#career-screen-next,#previous-chapter,#next-chapter,#career-open-mission,#career-level-play,#career-start-btn),
+    #career-page :is(#career-direct-nav button,#career-screen-prev,#career-screen-next,#previous-chapter,#next-chapter,#career-open-mission,#career-level-play,#career-start-btn,#chapter-route button,#career-mission-list .rm-mission-card),
     #player-settings :is(#rm-player-chooser > .rm-player-option,#rm-profile-tab-grid label > span,.rm-character-categories label > span,#profile-create-toggle,#profile-manage-toggle,#profile-stats-toggle,#profile-avatar-prev,#profile-avatar-next,#profile-achievements-prev,#profile-achievements-next,#new-local-player-avatar-prev,#new-local-player-avatar-next,#create-local-player-btn),
     #rm-player-management-panel :is(#save-profile-btn,#reset-career-btn,#delete-player-btn,#rm-management-close),
     #skin-page .skin-store-tabs button,
@@ -73,6 +73,17 @@
     }
     &:is(#startBtn,#setup-play,#career-level-play,#career-start-btn,#nextCareerBtn,#againBtn,#tutorial-next,#daily-next-btn) {clip-path:var(--rm-ui-primary-shape)!important;}
     &:is(#home-hub :is(.play-row,.mode-grid) > button) {clip-path:var(--rm-ui-home-shape)!important;}
+    /* P9.16C: preserve semantic Career states in the shared optical recipe. */
+    &:is(#chapter-route button[data-level-state="cleared"],#career-mission-list .rm-mission-card[data-state="cleared"]):not([aria-pressed="true"]) {
+      --rm-control-rim:var(--rm-premium-selected-rim);
+      --rm-glass-base:var(--rm-premium-face);
+      --rm-glass-edge:var(--rm-premium-selected-edge);
+    }
+    &:is(#chapter-route button[data-level-state="locked"],#career-mission-list .rm-mission-card[data-state="locked"]) {
+      --rm-control-rim:var(--rm-premium-rim);
+      --rm-glass-base:var(--rm-premium-face);
+      opacity:.65!important;filter:none!important;
+    }
     &:is(#reset-career-btn,#delete-player-btn) {
       --rm-control-rim:var(--rm-premium-danger-rim);
       --rm-glass-base:var(--rm-premium-danger-face);
