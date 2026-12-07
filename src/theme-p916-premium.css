@@ -93,3 +93,26 @@
 :root[data-edition="core"][data-skin="royal"] #overlay[data-outcome="victory"] {--rm-result-caption:#ffe5a2;--rm-result-light:#e7ad5077;}
 :root[data-edition="core"][data-skin="royal"] #overlay[data-outcome="defeat"] {--rm-result-caption:#e4edf4;--rm-result-light:#c3cbd755;}
 :root[data-edition="core"][data-skin="royal"] #overlay:is([data-outcome="draw"],[data-outcome="neutral"]) {--rm-result-caption:#f3dfbb;--rm-result-light:#e1c58c66;}
+
+/* P9.16F — semantic secondary paint, never ownership or progress data. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-secondary-complete-ink:#b8f6db;
+ --rm-secondary-complete-edge:#65c4a2;
+ --rm-secondary-complete-face:linear-gradient(155deg,#24554a,#19332f);
+ --rm-secondary-retry-ink:#ffc8d0;
+ --rm-secondary-toggle-off:var(--p95-bg);
+ --rm-secondary-toggle-thumb:linear-gradient(135deg,var(--rm-premium-ink),var(--rm-premium-light));
+}
+:root[data-edition="core"][data-skin="royal"] {
+ --rm-secondary-complete-ink:#e5f0d6;
+ --rm-secondary-complete-edge:#a5b98a;
+ --rm-secondary-complete-face:linear-gradient(155deg,#3e4d32,#252b20);
+ --rm-secondary-retry-ink:#ffd6be;
+}
+:root[data-edition="core"][data-skin="white"] {
+ --rm-secondary-complete-ink:#20583e;
+ --rm-secondary-complete-edge:#388362;
+ --rm-secondary-complete-face:linear-gradient(155deg,#e0f4e6,#c8e6d2);
+ --rm-secondary-retry-ink:#8a293c;
+ --rm-secondary-toggle-thumb:linear-gradient(135deg,#f6f9ff,#7e94ad);
+}

@@ -103,3 +103,15 @@ test('P9.16E shares entry motion and preserves neutral completed-match presentat
  assert.ok(paint.includes('--rm-result-neutral-art:var(--p95-draw)'));
  assert.ok(read('ui-p97-geometry.css').includes('--rm-ui-result-crest-size:72px'));
 });
+
+
+test('P9.16F secondary roles use existing states without restyling the selected skin artwork',()=>{
+ const f=shared.split('/* P9.16F')[1];
+ assert.ok(f);
+ for(const id of ['daily-modal','daily-feedback','rm-daily-earned','comfort-settings','help-modal','tutorial-step-text','skin-equip','skin-detail-panel','rm-vault-hud'])assert.ok(f.includes('#'+id),id);
+ for(const state of ['data-stage="3"','data-result="victory"','data-result="defeat"','data-tutorial-step="4"','data-practice-won="true"','input:checked','data-vault-equipped="true"',':disabled',':focus-visible','prefers-reduced-motion:reduce'])assert.ok(f.includes(state),state);
+ for(const id of ['skin-page-prev','skin-page-next','skin-detail-prev','skin-detail-next','skin-home-preview','skin-effect-preview','skin-victory-preview','tutorial-play'])assert.ok(shared.includes('#'+id),id);
+ assert.doesNotMatch(f,/#skin-stage|data-preview-skin|#skin-options|\.rm-vault-card|#daily-canvas|#tutorial-demo|localStorage|pointer-events:/);
+ assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
+ for(const token of ['complete-ink','complete-edge','complete-face','retry-ink','toggle-off','toggle-thumb'])assert.ok(paint.includes('--rm-secondary-'+token+':'),token);
+});
