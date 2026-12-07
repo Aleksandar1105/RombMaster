@@ -50,3 +50,15 @@
   --rm-premium-selected-edge:#345575;
   --rm-premium-danger-face:linear-gradient(150deg,#f9ded9,#eab9b4 65%,#f1ccc6);
 }
+
+/* P9.16D.1 — match header paint; shared geometry stays in the header stylesheet. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+  --rm-match-heading-x:var(--skin-x);
+  --rm-match-heading-o:var(--skin-o);
+  --rm-match-heading-ink:var(--rm-premium-ink);
+  --rm-match-heading-muted:var(--rm-premium-ink);
+  --rm-match-heading-shadow:var(--p95-bg);
+  --rm-match-heading-bg:var(--p95-bg);
+  --rm-match-heading-edge:var(--rm-premium-light);
+  --rm-match-heading-track:color-mix(in srgb,var(--p95-bg) 75%,var(--p95-edge));
+}
