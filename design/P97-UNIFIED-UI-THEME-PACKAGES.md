@@ -152,3 +152,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16D.1B — Scoreboard (2026-12-07)
 - Sources a52825e and 6d8913b: shared compact scoreboard geometry across six Core skins; candidate package-driven card lighting, active side borders and score accents. Neon paint retained. Logo review, prior header token verification, regression, web build and computed visual/device QA pending. No gameplay, economy, artwork or entitlement changes. Next: logo review and D.2 board parity.
+
+
+### P9.16D.1C — Gameplay logo (2026-12-07)
+- Sources df3b243 and d6776a7: common six-Core gameplay logo slot using base Neon dimensions (50–84px height, width capped at 540px), contain sizing preserves artwork aspect ratio. This also changes Neon background sizing; verify reference appearance and board fit before acceptance. Header P95 aliases and candidate selectors inspected; runtime side-color resolution remains pending. No game/economy/asset/entitlement changes. Regression, build and browser/device QA pending. Next D.2 board parity.
