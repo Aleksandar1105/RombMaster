@@ -590,12 +590,18 @@ workflows:
           test "$CM_BRANCH" = "feat/p96-shared-theme-foundation"
           test "$(git rev-parse HEAD)" = "$CM_COMMIT"
           test -z "$(git status --porcelain)"
+          mkdir -p artifacts/qa-logs
+          git rev-parse HEAD > artifacts/source-commit.txt
       - name: Install dependencies
         script: npm ci --no-audit --no-fund
       - name: Run regression tests
-        script: npm test
+        script: |
+          set -eo pipefail
+          npm test 2>&1 | tee artifacts/qa-logs/regression.log
       - name: Verify local theme assets
-        script: node scripts/verify-theme-assets.mjs
+        script: |
+          set -eo pipefail
+          node scripts/verify-theme-assets.mjs 2>&1 | tee artifacts/qa-logs/theme-assets.log
       - name: Force Royal presentation in this disposable QA checkout only
         script: |
           set -eu
@@ -615,11 +621,11 @@ workflows:
           echo 'ROYAL QA ONLY: forced presentation; ownership and readiness gates unchanged'
       - name: Build web app and sync Android
         script: |
-          set -e
-          npm run build
-          npx cap sync android
-          node scripts/verify-theme-assets.mjs --dist --android
-          node scripts/verify-p412d-fonts.mjs --dist --android
+          set -eo pipefail
+          npm run build 2>&1 | tee artifacts/qa-logs/vite-build.log
+          npx cap sync android 2>&1 | tee artifacts/qa-logs/cap-sync.log
+          node scripts/verify-theme-assets.mjs --dist --android 2>&1 | tee artifacts/qa-logs/packaged-assets.log
+          node scripts/verify-p412d-fonts.mjs --dist --android 2>&1 | tee artifacts/qa-logs/packaged-fonts.log
       - name: Prepare isolated signed test app
         script: |
           set -e
@@ -657,9 +663,9 @@ workflows:
           PY
       - name: Build installable APK
         script: |
-          set -e
+          set -eo pipefail
           cd android
-          bash gradlew assembleDebug --no-daemon --stacktrace
+          bash gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../artifacts/qa-logs/android-build.log
       - name: Name APK and record source revision
         script: |
           set -e
@@ -674,4 +680,5 @@ workflows:
       - artifacts/source-commit.txt
       - artifacts/SHA256SUMS.txt
       - artifacts/qa-only.patch
+      - artifacts/qa-logs/*.log
 

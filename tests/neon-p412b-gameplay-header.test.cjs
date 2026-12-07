@@ -44,14 +44,22 @@ test('P4.12b: actual numeric target, capped meter, mission title and double goal
  assert.ok(!all().some(n=>n.tag==='progress'));
 });
 test('P4.12b: legacy fallback and scope',()=>{
- for(const [skin,edition] of [['royal','core'],['neon','full']]){
+ for(const [skin,edition] of [['frozen-christmas','core'],['neon','full']]){
   const {fn,element}=setup(skin,edition);element.textContent='Quick Play';
   fn(element,{level:0});assert.equal(element.textContent,'Quick Play');
   assert.equal(element.children.length,0);assert.equal(element.attrs['data-rm-mode'],undefined);
  }
  const selectors=css.split('\n').filter(l=>l.trim().startsWith(':root'));
  assert.ok(selectors.length>=10);
- assert.ok(selectors.every(l=>l.includes('[data-skin="neon"][data-edition="core"] #view-game.active-view #match-mode[data-rm-mode]')));
+ assert.ok(selectors.every(l=>l.startsWith(':root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #match-mode[data-rm-mode]')));
+ for(const skin of ['neon','royal','cyber','ice','wood','white']){
+  const {fn,element}=setup(skin,'core');fn(element,{level:0});
+  assert.equal(element.attrs['data-rm-mode'],'quick',skin);
+  assert.ok(walk(element).some(n=>n.textContent==='Tactical arena'),skin);
+  fn(element,{level:13,progress:'3-star goal: 9/15',target:15,earned:9,double:null});
+  assert.equal(element.attrs['data-rm-mode'],'career',skin);
+  assert.equal(walk(element).find(n=>n.tag==='progress').value,9,skin);
+ }
  assert.doesNotMatch(css,/#canvas|#controls|#scoreboard|#turn-status|#overlay|#view-menu|url\(/);
  assert.ok(read('src/main.js').includes("import './neon-p412a-turn-status.css';\nimport './neon-p412b-gameplay-header.css';"));
  assert.ok(game.includes('renderCoreNeonModeHeading(modeLabel, { level, missionTitle: mission?.title, progress, double, earned, target });'));

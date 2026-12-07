@@ -14,7 +14,7 @@ const audio = new AudioController();
 // P4.12b: present existing match data; legacy and lightweight test DOMs keep plain text.
 function renderCoreNeonModeHeading(element, info) {
   const root = document.documentElement?.dataset;
-  if (root?.edition !== 'core' || root?.skin !== 'neon' ||
+  if (root?.edition !== 'core' || !['neon','royal','cyber','ice','wood','white'].includes(root?.skin) ||
       typeof document.createElement !== 'function' || typeof element.replaceChildren !== 'function' ||
       typeof element.setAttribute !== 'function') {
     element.removeAttribute?.('data-rm-mode');
