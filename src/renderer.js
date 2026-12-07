@@ -60,7 +60,7 @@ export class Renderer {
 
   // P4.3: transient presentation only, enabled by the live Core match.
   premiumMotion(skin = this.skin || activeSkin()) {
-    return this.premiumMatch && (skin.id === 'neon' || skin.id === 'royal') &&
+    return this.premiumMatch && ['neon','royal','cyber','ice','wood','white'].includes(skin.id) &&
       !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   }
 

@@ -64,3 +64,26 @@ test('P9.16B shared Profile stability uses one Core geometry scope for every ski
  assert.ok(characters.includes('grid-template-rows:var(--rm-portrait-size) 2.4em 2.6em!important'));
  assert.ok(characters.includes('[data-page-size="8"] {min-height:calc(2 * var(--rm-card-h) + 5px)!important;}'));
 });
+
+
+test('P9.16D.3 live Core controls and capture feedback use shared geometry, real states and package paint',()=>{
+ const geometry=read('neon-p410c-board-controls.css'), layout=read('theme-p96-layout.css');
+ const feedback=read('neon-p44-match-feedback.css'), capture=read('neon-p47b-capture.css');
+ const scope=':root[data-skin][data-edition="core"] #view-game.active-view';
+ assert.ok(geometry.includes(scope+' #controls'));
+ assert.doesNotMatch(layout,/#view-game\.active-view #controls/);
+ assert.match(geometry,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.ok(geometry.includes('min-height:var(--rm-ui-control-min-height,44px)!important'));
+ for(const id of ['undoBtn','restartBtn','game-sound-btn','menuBtn'])assert.ok(read('index.html').includes('id="'+id+'"'));
+ for(const state of ['aria-pressed="true"','aria-pressed="false"','aria-disabled="true"',':focus-visible'])assert.ok(shared.includes(state),state);
+ for(const file of [feedback,capture]){
+  assert.ok(file.includes(scope));assert.ok(file.includes('prefers-reduced-motion:no-preference'));
+  assert.doesNotMatch(file,/animation:[^;{}]*infinite/);
+ }
+ assert.ok(feedback.includes('pointer-events:none'));
+ assert.ok(feedback.includes('prefers-reduced-motion:reduce'));
+ assert.ok(feedback.includes('data-owner="1"'));
+ for(const kind of ['single','double','chain'])assert.ok(capture.includes('data-kind="'+kind+'"'));
+ for(const token of ['face','ink','double-edge','double-face','chain-face'])assert.ok(paint.includes('--rm-feedback-'+token+':'));
+ assert.ok(read('style.css').includes('#capture-combo[hidden]'));
+});

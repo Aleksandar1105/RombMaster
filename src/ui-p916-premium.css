@@ -182,3 +182,31 @@
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card.active {border-color:var(--rm-score-side,var(--p95-edge))!important;box-shadow:inset 0 0 0 1px var(--rm-score-side,var(--p95-edge)),inset 0 0 12px color-mix(in srgb,var(--rm-score-side,var(--p95-edge)) 24%,transparent)!important;}
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card .score-num {color:var(--rm-score-side,var(--p95-ink))!important;}
 }
+
+/* P9.16D.3 — candidate live match controls consume the existing shared glass.
+   Keep the approved Neon paint, the live Undo class and the real sound toggle.
+   The muted sound button remains actionable; only real disabled states dim. */
+@layer rmSharedPremium {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls .btn-icon:not([hidden]) {
+  border:0!important;border-radius:var(--rm-ui-button-radius)!important;
+  clip-path:var(--rm-ui-compact-shape)!important;
+  & span {color:var(--rm-premium-ink)!important;}
+  & svg {color:var(--rm-premium-icon)!important;stroke:currentColor!important;fill:none!important;filter:none!important;}
+  & #game-sound-label {color:var(--rm-premium-ink)!important;}
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls #game-sound-btn[aria-pressed="true"]:not(:disabled):not(.disabled):not([aria-disabled="true"]) {
+  --rm-control-rim:var(--rm-premium-selected-rim);
+  --rm-glass-base:var(--rm-premium-selected-face);
+  --rm-glass-light:var(--rm-premium-selected-light);
+  --rm-glass-edge:var(--rm-premium-selected-edge);
+  --rm-glass-facet:var(--rm-premium-selected-facet);
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls #game-sound-btn[aria-pressed="false"] svg {color:var(--skin-x)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls #undo-counter:not([hidden]) {color:var(--rm-premium-ink)!important;text-shadow:var(--rm-premium-text-shadow)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls .btn-icon:not(:disabled):not(.disabled):not([aria-disabled="true"]):active {filter:brightness(1.17) drop-shadow(0 0 7px var(--rm-glass-light))!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls .btn-icon:is(:disabled,.disabled,[aria-disabled="true"]) {opacity:.55!important;filter:none!important;transform:none!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #controls .btn-icon:focus-visible {outline:2px solid var(--rm-premium-focus)!important;outline-offset:-4px!important;}
+ @media (prefers-reduced-motion:reduce) {
+  :root[data-skin][data-edition="core"] #view-game.active-view #controls .btn-icon {transition:none!important;transform:none!important;}
+ }
+}

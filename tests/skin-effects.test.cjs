@@ -91,20 +91,20 @@ test('P4.3 Core Neon move sweep and capture scale are finite and opt-in',async()
   h.advance(140);assert.equal(r.moveProgress(),null);assert.equal(r.captureScale(2,1,1230),1);
   r.CELL=60;r.offX=r.offY=10;h.advance(200);r.updateParticles();assert.equal(r.particles.length,0);
 });
-test('P9.13 Neon and Royal premium effects respect reduced motion and opt-in',async()=>{
-  for(const id of ['neon','royal']){
+test('P9.16D.3 all six Core premium effects respect reduced motion and opt-in',async()=>{
+  for(const id of ['neon','royal','cyber','ice','wood','white']){
     const h=await load(true),r=new h.Renderer(canvas(),h.skins.SKINS.find(s=>s.id===id));r.premiumMatch=true;
     r.animateMove({t:'v',r:1,c:1},0);r.spawnParticles(1,1,0);
     assert.equal(r.moveEffect,null);assert.equal(r.particles.length,0);assert.equal(r.captureScale(1,1,1000),1);
     const k=await load(),active=new k.Renderer(canvas(),k.skins.SKINS.find(s=>s.id===id));
     active.animateMove({t:'v',r:1,c:1},0);assert.equal(active.moveEffect,null);
     active.premiumMatch=true;active.animateMove({t:'v',r:1,c:1},0);active.spawnParticles(1,1,0);
-    assert.equal(active.moveProgress(),0);assert.equal(active.particles[0].duration,380);
+    assert.equal(active.moveProgress(),0);assert.equal(active.particles[0].duration,380);assert.equal(active.particles[0].effect,active.skin.finish.effect);
     k.advance(90);assert.equal(active.moveProgress(),.5);
     k.advance(400);assert.equal(active.moveProgress(),null);
   }
   const k=await load();
-  for(const skin of [...k.skins.SKINS,...k.skins.SEASONAL_SKINS].filter(s=>!['neon','royal'].includes(s.id))){
+  for(const skin of [...k.skins.SKINS,...k.skins.SEASONAL_SKINS].filter(s=>!['neon','royal','cyber','ice','wood','white'].includes(s.id))){
     const r=new k.Renderer(canvas(),skin);r.premiumMatch=true;r.animateMove({t:'v',r:1,c:1},0);r.spawnParticles(1,1,0);
     assert.equal(r.moveEffect,null,skin.id);assert.equal(r.particles[0].duration,skin.finish.duration,skin.id);
   }

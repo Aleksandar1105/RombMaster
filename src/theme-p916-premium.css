@@ -69,3 +69,15 @@
  --rm-board-separation-mid:color-mix(in srgb,var(--p95-bg) 75%,transparent);
  --rm-board-separation-edge:color-mix(in srgb,var(--p95-bg) 50%,transparent);
 }
+
+/* P9.16D.3 — live capture paint only; timing and ownership remain shared. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-feedback-face:var(--rm-premium-face);
+ --rm-feedback-ink:var(--rm-premium-ink);
+ --rm-feedback-thinking-ink:var(--rm-premium-ink);
+ --rm-feedback-extra-light:var(--rm-premium-light);
+ --rm-feedback-double-edge:var(--rm-premium-selected-edge);
+ --rm-feedback-double-light:var(--rm-premium-selected-light);
+ --rm-feedback-double-face:var(--rm-premium-selected-face);
+ --rm-feedback-chain-face:linear-gradient(125deg,var(--rm-premium-facet),transparent 42%,var(--rm-premium-facet)),var(--rm-premium-face);
+}

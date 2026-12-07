@@ -8,10 +8,10 @@ const css=read('src/neon-p410c-board-controls.css');
 const source=read('src/renderer.js');
 test('P4.10c: controls only, four columns and 44px minimum',()=>{
  const selectors=css.split('\n').filter(l=>l.trim().startsWith(':root'));
- assert.equal(selectors.length,7);
- assert.ok(selectors.every(l=>l.includes('[data-skin="neon"][data-edition="core"] #view-game.active-view #controls')));
+ assert.equal(selectors.length,6);
+ assert.ok(selectors.every(l=>l.includes('[data-skin][data-edition="core"] #view-game.active-view #controls')));
  assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
- assert.ok(css.includes('min-height:44px!important'));
+ assert.ok(css.includes('min-height:var(--rm-ui-control-min-height,44px)!important'));
  assert.ok(!/#canvas|#view-menu|#overlay|animation:|pointer-events:/.test(css));
  assert.ok(read('src/main.js').includes("import './neon-p410c-board-controls.css';"));
 });
