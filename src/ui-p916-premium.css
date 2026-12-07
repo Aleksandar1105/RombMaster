@@ -142,3 +142,34 @@
     & #premium-world-level {color:var(--rm-premium-ink)!important;}
   }
 }
+
+/* P9.16C.2 — Career panels consume the same package paint as controls. */
+@layer rmSharedPremium {
+  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #career-page:not([hidden]) {
+    & :is(.premium-rival-card,.rm-career-progress) {
+      background:linear-gradient(142deg,var(--rm-premium-facet) 0 9%,transparent 9% 82%,var(--rm-premium-facet) 82% 90%,transparent 90%),var(--rm-premium-face)!important;
+      border-color:var(--rm-premium-edge)!important;
+      box-shadow:inset 0 1px 0 var(--rm-premium-edge)!important;
+    }
+    & .premium-rival-card[data-state="defeated"] {
+      border-color:var(--rm-premium-selected-edge)!important;
+      background:radial-gradient(ellipse at 12% 50%,color-mix(in srgb,var(--rm-premium-light) 35%,transparent),transparent 60%),var(--rm-premium-face)!important;
+    }
+    & .premium-rival-card[data-current="true"][data-state="available"] {
+      background:radial-gradient(ellipse at 14% 50%,var(--rm-premium-selected-facet),transparent 64%),var(--rm-premium-selected-face)!important;
+      border-color:var(--rm-premium-selected-edge)!important;
+      box-shadow:inset 0 1px 0 var(--rm-premium-selected-edge),0 0 8px var(--rm-premium-selected-light)!important;
+    }
+    & :is(#career-chapter-progress,#career-clear-progress)::-webkit-progress-value {
+      background:linear-gradient(180deg,var(--rm-premium-selected-edge),var(--rm-premium-selected-light))!important;
+    }
+    & :is(#career-chapter-progress,#career-clear-progress)::-moz-progress-bar {
+      background:linear-gradient(180deg,var(--rm-premium-selected-edge),var(--rm-premium-selected-light))!important;
+    }
+    & .rm-mission-card:not(:disabled):not([data-state="locked"]) .rm-mission-xp {
+      color:var(--rm-wallet-xp)!important;
+      -webkit-text-fill-color:var(--rm-wallet-xp)!important;
+      font-weight:800!important;
+    }
+  }
+}
