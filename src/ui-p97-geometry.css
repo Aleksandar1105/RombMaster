@@ -18,7 +18,7 @@
  --rm-ui-result-max:420px;
  --rm-ui-result-crest-size:clamp(140px,min(55vw,25dvh),220px);
  --rm-ui-victory-crest-size:clamp(150px,min(58vw,27dvh),230px);
- --rm-ui-match-brand-height:clamp(30px,6dvh,50px);
+ --rm-ui-match-brand-height:clamp(50px,8dvh,84px);
  --rm-ui-button-radius:0px;
  --rm-ui-compact-cut:7px;
  --rm-ui-home-cut:clamp(9px,2.8vw,16px);
@@ -65,7 +65,7 @@
 :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .rm-final-side strong {font-size:clamp(1.6rem,8vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums;}
 :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex #result-stars:not([hidden]):has(.rm-final-star) {display:flex;justify-content:center;gap:5px;width:auto;height:auto;}
 :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .rm-final-star {display:block;width:clamp(30px,6dvh,50px);aspect-ratio:1;}
-:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view .arena-brand {height:var(--rm-ui-match-brand-height)!important;width:min(100%,var(--rm-ui-hud-max))!important;flex:none!important;box-sizing:border-box!important;}
+:root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view .arena-brand {height:var(--rm-ui-match-brand-height)!important;width:min(calc(100% + 20px),540px)!important;flex:none!important;box-sizing:border-box!important;}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #turn-status[data-player] {width:100%;max-width:var(--rm-ui-hud-max);padding:3px 8px;}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex .rm-result-trophy {width:var(--rm-ui-result-crest-size)!important;height:var(--rm-ui-result-crest-size)!important;aspect-ratio:1;flex:none;}
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="victory"] .rm-result-trophy {width:var(--rm-ui-victory-crest-size)!important;height:var(--rm-ui-victory-crest-size)!important;}
