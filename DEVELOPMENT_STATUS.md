@@ -1350,3 +1350,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16D.1A (2026-12-07)
 - Sources fa76d38 and 9293db6: shared tactical match header geometry across all six Core skins; five candidate packages supply match header paint aliases while Neon fallback values remain intact. No gameplay, economy, entitlement or artwork changes. Regression, Vite build and computed visual/device QA for C/D remain pending; previous 466/466 applies to P9.16B.3 only. Next: P9.16D.1B shared scoreboard/logo, D.2 board, D.3 controls/motion and D.4 regression. No APK or GitHub Actions started; Royal readiness remains gated by owner visual acceptance.
+
+
+### P9.16D.1B — Scoreboard (2026-12-07)
+- Sources a52825e and 6d8913b: shared compact scoreboard geometry across six Core skins; candidate package-driven card lighting, active side borders and score accents. Neon paint retained. Logo review, prior header token verification, regression, web build and computed visual/device QA pending. No gameplay, economy, artwork or entitlement changes. Next: logo review and D.2 board parity.
