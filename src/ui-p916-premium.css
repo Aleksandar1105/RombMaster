@@ -173,3 +173,12 @@
     }
   }
 }
+
+/* P9.16D.1B — candidate scoreboard optical hierarchy; no layout changes. */
+@layer rmSharedPremium {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card {background:linear-gradient(145deg,color-mix(in srgb,var(--p95-edge) 18%,transparent),transparent 55%),var(--p95-face)!important;border-color:var(--p95-edge)!important;box-shadow:inset 0 1px color-mix(in srgb,var(--p95-ink) 28%,transparent),inset 0 -1px var(--p95-edge)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard #p1-card {--rm-score-side:var(--skin-x);}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard #p2-card {--rm-score-side:var(--skin-o);}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card.active {border-color:var(--rm-score-side,var(--p95-edge))!important;box-shadow:inset 0 0 0 1px var(--rm-score-side,var(--p95-edge)),inset 0 0 12px color-mix(in srgb,var(--rm-score-side,var(--p95-edge)) 24%,transparent)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-game.active-view #scoreboard .player-card .score-num {color:var(--rm-score-side,var(--p95-ink))!important;}
+}
