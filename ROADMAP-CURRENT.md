@@ -784,3 +784,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16C.1 (2026-12-07)
 - Source 5f81f4d: candidate Career level and mission cards now consume the shared premium optical recipe, with cleared and locked semantic treatments; Neon reference retained. No gameplay, rewards, artwork or entitlement changes. Regression and visual QA pending; previous 466/466 applies to P9.16B.3 only. Next: Career rival cards and progress hierarchy.
+
+
+### P9.16C.2 (2026-12-07)
+- Source 8d5943e: shared candidate Career rival panel materials, current/defeated states, progress fill and mission XP contrast using existing package tokens. Neon reference, game logic, rewards and entitlement unchanged. Regression and computed visual QA pending; no APK started. Next: Career regression and P9.16D Gameplay/HUD.
