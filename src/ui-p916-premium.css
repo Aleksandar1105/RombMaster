@@ -210,3 +210,48 @@
   :root[data-skin][data-edition="core"] #view-game.active-view #controls .btn-icon {transition:none!important;transform:none!important;}
  }
 }
+
+/* P9.16E — result material roles. The existing result DOM and rewards are
+   authoritative. Candidate paint is supplied by its package; Neon keeps its
+   approved artwork and caption treatment. Neutral is never a victory. */
+@layer rmSharedPremium {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .glass-panel.center-panel {
+  background:none!important;border-color:transparent!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-title {
+  color:var(--rm-result-caption,var(--rm-premium-ink))!important;
+  -webkit-text-fill-color:var(--rm-result-caption,var(--rm-premium-ink))!important;
+  text-shadow:var(--rm-premium-text-shadow)!important;background:none!important;
+  border-color:transparent!important;box-shadow:none!important;animation:none!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) :is(.rm-victory-caption,.rm-outcome-caption) {
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+  text-shadow:inherit!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-score {
+  background:linear-gradient(105deg,color-mix(in srgb,var(--skin-x) 15%,transparent),transparent 48%,color-mix(in srgb,var(--skin-o) 15%,transparent)),var(--rm-premium-face)!important;
+  border-color:var(--rm-premium-edge)!important;box-shadow:inset 0 1px var(--rm-premium-edge)!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="victory"] .rm-result-metric {
+  background:linear-gradient(142deg,var(--rm-premium-facet) 0 9%,transparent 9% 82%,var(--rm-premium-facet) 82% 90%,transparent 90%),var(--rm-premium-face)!important;
+  border-color:var(--rm-premium-edge)!important;box-shadow:inset 0 1px var(--rm-premium-edge)!important;
+ }
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="victory"] .rm-result-metric small {color:var(--rm-premium-ink)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="victory"] .rm-result-metric strong {color:var(--rm-premium-ink)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .rm-result-trophy {
+  filter:drop-shadow(0 0 12px var(--rm-result-light,var(--rm-premium-light)))!important;
+  background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
+  pointer-events:none!important;
+ }
+ :root[data-skin][data-edition="core"] #overlay.flex[data-outcome="neutral"] .rm-result-trophy {
+  display:block!important;background:var(--rm-result-neutral-art,url('/assets/premium/master/neon-3d-draw-emblem.webp')) center/contain no-repeat!important;
+  clip-path:none!important;margin-inline:auto!important;pointer-events:none!important;
+ }
+ :root[data-skin][data-edition="core"] #overlay.flex[data-outcome="neutral"] :is(#result-title,.rm-result-trophy)::before {content:none!important;display:none!important;}
+ @media (prefers-reduced-motion:reduce) {
+  :root[data-skin][data-edition="core"] #overlay.flex :is(#result-title,#result-score,.rm-result-trophy,.rm-outcome-emblem,.rm-emblem-part,.rm-final-star,.rm-victory-caption,.rm-outcome-caption,.rm-result-metric,.rm-analysis-grid),
+  :root[data-skin][data-edition="core"] #overlay.flex :is(#result-title,.rm-final-star,.rm-result-metric,.center-panel)::before,
+  :root[data-skin][data-edition="core"] #overlay.flex :is(#result-title,.rm-final-star,.rm-result-metric,.center-panel)::after {animation:none!important;transition:none!important;}
+ }
+}

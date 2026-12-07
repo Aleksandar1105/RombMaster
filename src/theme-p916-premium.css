@@ -81,3 +81,15 @@
  --rm-feedback-double-face:var(--rm-premium-selected-face);
  --rm-feedback-chain-face:linear-gradient(125deg,var(--rm-premium-facet),transparent 42%,var(--rm-premium-facet)),var(--rm-premium-face);
 }
+
+/* P9.16E — result paint only; existing local art, no new asset generation. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-result-neutral-art:var(--p95-draw);
+}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay[data-outcome="victory"] {--rm-result-caption:var(--rm-premium-ink);--rm-result-light:var(--rm-premium-selected-light);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay[data-outcome="defeat"] {--rm-result-caption:var(--rm-premium-ink);--rm-result-light:var(--skin-o);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay:is([data-outcome="draw"],[data-outcome="neutral"]) {--rm-result-caption:var(--rm-premium-ink);--rm-result-light:var(--rm-premium-light);}
+:root[data-edition="core"][data-skin="royal"] {--rm-result-neutral-art:url('/assets/themes/royal/p98/royal-draw.webp');}
+:root[data-edition="core"][data-skin="royal"] #overlay[data-outcome="victory"] {--rm-result-caption:#ffe5a2;--rm-result-light:#e7ad5077;}
+:root[data-edition="core"][data-skin="royal"] #overlay[data-outcome="defeat"] {--rm-result-caption:#e4edf4;--rm-result-light:#c3cbd755;}
+:root[data-edition="core"][data-skin="royal"] #overlay:is([data-outcome="draw"],[data-outcome="neutral"]) {--rm-result-caption:#f3dfbb;--rm-result-light:#e1c58c66;}

@@ -191,3 +191,12 @@
  :root[data-edition="core"][data-skin] #help-modal.flex .rm-demo-captured {display:none;}
  :root[data-edition="core"][data-skin] #help-modal.flex #tutorial-demo:is([data-phase="capture"],[data-phase="won"]) .rm-demo-captured {display:block;}
 }
+
+/* P9.16E — fit the existing crest slot on compact screens and neutral results. */
+:root[data-skin][data-edition="core"] #overlay.flex[data-outcome="neutral"] .rm-result-trophy {width:var(--rm-ui-result-crest-size)!important;height:var(--rm-ui-result-crest-size)!important;aspect-ratio:1;flex:none;}
+@media (max-height:700px) {
+ :root[data-edition="core"] {--rm-ui-result-crest-size:clamp(72px,min(45vw,18dvh),130px);--rm-ui-victory-crest-size:clamp(80px,min(48vw,19dvh),140px);}
+}
+@media (max-height:450px) {
+ :root[data-edition="core"] {--rm-ui-result-crest-size:72px;--rm-ui-victory-crest-size:72px;}
+}

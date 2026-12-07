@@ -6,19 +6,19 @@
  * hiding, JS timeouts, pointer interception, DOM duplication or layout edits.
  * Keep the approved Home wallpaper stationary and the P1.1 logo unaffected.
  *
- * This is Android Core + Neon only. CSS animation selectors become active
+ * This is Android Core across all six skins. CSS animation selectors become active
  * again on each Home / Quick Play / Career entry (also returning from a game).
  */
-:root[data-skin="neon"][data-edition="core"] #view-menu.active-view
-#home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden])
+:root[data-skin][data-edition="core"] #view-menu.active-view
+#home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]):not([data-vault-home-preview])
 :is(.play-row,.mode-grid,.home-help-footer,#premium-rivals-section:not([hidden])) {
   animation: rm-p1-home-content-in 220ms cubic-bezier(.18,.72,.25,1) both;
 }
-:root[data-skin="neon"][data-edition="core"] #view-menu.active-view
+:root[data-skin][data-edition="core"] #view-menu.active-view
 #menu-page:not([hidden]) #quick-settings:not([hidden]) {
   animation: rm-p1-quick-in 220ms cubic-bezier(.18,.72,.25,1) both;
 }
-:root[data-skin="neon"][data-edition="core"] #view-menu.active-view
+:root[data-skin][data-edition="core"] #view-menu.active-view
 #menu-page:not([hidden]) #career-page:not([hidden]) {
   animation: rm-p1-career-in 220ms cubic-bezier(.18,.72,.25,1) both;
 }
@@ -38,17 +38,17 @@
 }
 /* Shorten animations on very compact handsets; do not shrink the content. */
 @media (max-height:600px) {
-  :root[data-skin="neon"][data-edition="core"] #view-menu.active-view
-  #home-hub:not([hidden]) :is(.play-row,.mode-grid,.home-help-footer,#premium-rivals-section:not([hidden])),
-  :root[data-skin="neon"][data-edition="core"] #view-menu.active-view
+  :root[data-skin][data-edition="core"] #view-menu.active-view
+  #home-hub:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer,#premium-rivals-section:not([hidden])),
+  :root[data-skin][data-edition="core"] #view-menu.active-view
   #menu-page:not([hidden]) :is(#quick-settings,#career-page):not([hidden]) {
     animation-duration:170ms;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  :root[data-skin="neon"][data-edition="core"] #view-menu.active-view
-  #home-hub:not([hidden]) :is(.play-row,.mode-grid,.home-help-footer,#premium-rivals-section:not([hidden])),
-  :root[data-skin="neon"][data-edition="core"] #view-menu.active-view
+  :root[data-skin][data-edition="core"] #view-menu.active-view
+  #home-hub:not([hidden]):not([data-vault-home-preview]) :is(.play-row,.mode-grid,.home-help-footer,#premium-rivals-section:not([hidden])),
+  :root[data-skin][data-edition="core"] #view-menu.active-view
   #menu-page:not([hidden]) :is(#quick-settings,#career-page):not([hidden]) {
     animation:none !important;
   }

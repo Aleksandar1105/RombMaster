@@ -87,3 +87,19 @@ test('P9.16D.3 live Core controls and capture feedback use shared geometry, real
  for(const token of ['face','ink','double-edge','double-face','chain-face'])assert.ok(paint.includes('--rm-feedback-'+token+':'));
  assert.ok(read('style.css').includes('#capture-combo[hidden]'));
 });
+
+
+test('P9.16E shares entry motion and preserves neutral completed-match presentation',()=>{
+ const entry=read('neon-p1-transitions.css'), motion=read('neon-p410e-result-motion.css'), result=read('neon-result.js');
+ assert.ok(entry.includes(':root[data-skin][data-edition="core"] #view-menu.active-view'));
+ assert.ok(entry.includes(':not([data-vault-home-preview])'));
+ assert.ok(entry.includes('prefers-reduced-motion:reduce'));
+ assert.ok(motion.includes('[data-outcome="neutral"] .rm-result-trophy'));
+ assert.ok(motion.includes('animation:rm-p410e-draw 820ms'));
+ assert.ok(result.includes("overlay.dataset.outcome = 'neutral'"));
+ assert.ok(result.includes("title.textContent = 'Match complete'"));
+ assert.ok(shared.includes('[data-outcome="neutral"] .rm-result-trophy'));
+ assert.ok(shared.includes('prefers-reduced-motion:reduce'));
+ assert.ok(paint.includes('--rm-result-neutral-art:var(--p95-draw)'));
+ assert.ok(read('ui-p97-geometry.css').includes('--rm-ui-result-crest-size:72px'));
+});

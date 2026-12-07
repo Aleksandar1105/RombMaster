@@ -10,7 +10,7 @@ test('P4.10e: scoped finite motion; no controls or data mutation',()=>{
  const candidates=selectors.filter(l=>l.includes('[data-skin="royal"]'));
  const shared=selectors.filter(l=>!l.includes('[data-skin='));
  assert.equal(candidates.length,3);
- assert.equal(neon.length,5);
+ assert.equal(neon.length,6);
  assert.ok(shared.length>=7);
  assert.ok(candidates.every(l=>['royal','cyber','ice','wood','white'].every(id=>l.includes('[data-skin="'+id+'"]'))&&l.includes('.rm-result-trophy')));
  for(const [outcome,duration] of [['victory',920],['defeat',760],['draw',820]])

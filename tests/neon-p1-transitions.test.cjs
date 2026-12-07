@@ -5,10 +5,10 @@ const path=require('node:path');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const css=read('src/neon-p1-transitions.css');
 
-test('P1.2 loads transitions last and scopes motion to the active Neon Core view',()=>{
+test('P1.2 loads transitions last and scopes motion to the active shared Core view',()=>{
  const js=read('src/main.js');
  assert.match(js,/import '\.\/neon-p1-home\.css';\s*import '\.\/neon-p1-transitions\.css';/);
- assert.match(css,/:root\[data-skin="neon"\]\[data-edition="core"\] #view-menu\.active-view/);
+ assert.match(css,/:root\[data-skin\]\[data-edition="core"\] #view-menu\.active-view/);
  assert.match(css,/#home-hub\[data-home-revision="3"\][^\n]*:not\(\[hidden\]\)/);
  assert.match(css,/#menu-page:not\(\[hidden\]\) #quick-settings:not\(\[hidden\]\)/);
  assert.match(css,/#menu-page:not\(\[hidden\]\) #career-page:not\(\[hidden\]\)/);

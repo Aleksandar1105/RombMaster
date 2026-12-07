@@ -49,5 +49,5 @@
   :root[data-edition="core"] .rm-nav-button:disabled {opacity:.5!important;filter:none!important;}
   :root[data-edition="core"] .rm-nav-button[hidden] {display:none!important;}
   :root[data-edition="core"] #overlay:not(.flex) #result-back-btn,
-  :root[data-edition="core"] #overlay:not(:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"])) #result-back-btn {display:none!important;}
+  :root[data-edition="core"] #overlay:not(:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"])) #result-back-btn {display:none!important;}
 }

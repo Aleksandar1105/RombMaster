@@ -85,3 +85,9 @@
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex[data-outcome="defeat"] .rm-result-trophy {animation:rm-p410e-defeat 760ms ease-out both!important;}
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="draw"],[data-outcome="neutral"]) .rm-result-trophy {animation:rm-p410e-draw 820ms ease-out both!important;}
 }
+
+/* P9.16E: the runtime neutral fallback is a completed match, not a win. */
+@media (prefers-reduced-motion:no-preference) {
+ :root[data-skin="neon"][data-edition="core"] #overlay.flex[data-outcome="neutral"] .rm-result-trophy {animation:rm-p410e-draw 820ms ease-out both!important;}
+ :root[data-skin][data-edition="core"] #overlay.flex[data-outcome="neutral"] #result-score {animation:rm-p410e-score 420ms 280ms ease-out both;}
+}

@@ -2,7 +2,7 @@
    Same cyan faceted material as the four P4.2 gameplay controls.
    Both text-only buttons are outside the normal flow; no board or result layout changes. */
 #game-back-btn[hidden],#result-back-btn[hidden],#overlay:not(.flex) #result-back-btn,
-#overlay:not(:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"])) #result-back-btn {display:none!important;}
+#overlay:not(:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"])) #result-back-btn {display:none!important;}
 :root[data-edition="core"] #view-game.active-view #game-back-btn:not([hidden]),
  :root[data-edition="core"] #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"]) #result-back-btn:not([hidden]) {
  position:absolute;z-index:5;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));
