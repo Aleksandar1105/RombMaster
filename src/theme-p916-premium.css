@@ -62,3 +62,10 @@
   --rm-match-heading-edge:var(--rm-premium-light);
   --rm-match-heading-track:color-mix(in srgb,var(--p95-bg) 75%,var(--p95-edge));
 }
+
+/* P9.16D.2 — board separation paint only. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-board-separation-center:color-mix(in srgb,var(--p95-bg) 90%,transparent);
+ --rm-board-separation-mid:color-mix(in srgb,var(--p95-bg) 75%,transparent);
+ --rm-board-separation-edge:color-mix(in srgb,var(--p95-bg) 50%,transparent);
+}
