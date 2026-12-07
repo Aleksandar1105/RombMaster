@@ -115,3 +115,7 @@ Build 8 identifies source `8674c14`. In the supplied Android recording the settl
 
 ### P9.16B.3 (2026-12-06)
 - Source 46b7158: shared existing Statistics/Achievements stability CSS across Core skins, including overflow-anchor, medal tracks, text and hidden states. Added one source regression check. Local regression 466/466 and Vite build PASS. Chromium launcher present but executable missing; computed browser/native visual parity remains pending. No artwork, entitlement or economy changes. P9.16B.2 documentation complete 6/6. Next: grouped Profile visual QA, no Royal readiness activation until accepted.
+
+
+### P9.16C.1 (2026-12-07)
+- Source 5f81f4d: candidate Career level and mission cards now consume the shared premium optical recipe, with cleared and locked semantic treatments; Neon reference retained. No gameplay, rewards, artwork or entitlement changes. Regression and visual QA pending; previous 466/466 applies to P9.16B.3 only. Next: Career rival cards and progress hierarchy.
