@@ -402,7 +402,7 @@ export class Renderer {
       ctx.fillRect(x, y, size, size);
     } else {
       const g = ctx.createLinearGradient(x, y, x + size, y + size);
-      const stops = material === 'metal' ? [[0,'78'],[.22,'38'],[.46,'68'],[.54,'30'],[1,'68']] :
+      const stops = material === 'metal' ? [[0,'88'],[.22,'48'],[.46,'78'],[.54,'40'],[1,'78']] :
         material === 'crystal' ? [[0,'80'],[.4,'38'],[.68,'69'],[1,'34']] :
         material === 'grain' ? [[0,'50'],[.5,'30'],[1,'64']] :
         [[0,'68'],[.5,'32'],[1,'60']];
