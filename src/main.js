@@ -2442,7 +2442,7 @@ Native.onBack(() => {
 if (coreEdition) {
     const root=document.documentElement;
     let revealed=false;
-    const reveal=()=>{
+    const reveal=(assetsReady=false)=>{
         if(revealed) return;
         revealed=true;
         // Optional motion must never prevent the initialized Home from becoming visible.
@@ -2451,30 +2451,33 @@ if (coreEdition) {
             allowIntro=typeof window.matchMedia==='function' &&
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches===false;
         } catch { /* Unknown motion preference: skip the optional intro. */ }
-        if(root.dataset.skin && allowIntro) {
+        if(root.dataset.skin && allowIntro && assetsReady && !document.hidden) {
             root.dataset.rmIntro='1';
             let introTimer;
+            const onHidden=()=>{if(document.hidden)finishIntro();};
             const finishIntro=()=>{
                 if(root.dataset.rmIntro!=='1') return;
                 root.dataset.rmIntroSettled='1';
                 delete root.dataset.rmIntro;
                 clearTimeout(introTimer);
                 document.removeEventListener('click',finishIntro,true);
+                document.removeEventListener('visibilitychange',onHidden);
+                window.removeEventListener?.('pagehide',finishIntro);
             };
             // An early navigation click ends the effect without consuming the click.
             document.addEventListener('click',finishIntro,true);
-            root.dataset.rmReady='1';
-            document.querySelector?.('.rm-logo-trace')?.getBoundingClientRect?.();
-            // SVG paths and their two moving light sources share a timeline.
-            for(const motion of (document.querySelectorAll?.('.rm-logo-trace animateMotion') || [])) {
-                try { motion.beginElement?.(); } catch { /* CSS still reveals the logo. */ }
-            }
+            document.addEventListener('visibilitychange',onHidden);
+            window.addEventListener?.('pagehide',finishIntro);
             introTimer=setTimeout(finishIntro,3250);
+        } else {
+            // Slow/failed assets, hidden document or reduced motion: show settled Home.
+            root.dataset.rmIntroSettled='1';
         }
+        // Both SVG dots and strokes start together at the first ready paint.
         root.dataset.rmReady='1';
         clearTimeout(fallback);
     };
-    const fallback=setTimeout(reveal,2000);
+    const fallback=setTimeout(()=>reveal(false),2000);
     const background=document.createElement('img');
     background.decoding='async';
     background.src=root.dataset.skin==='royal'?'/assets/themes/royal/home.webp':root.dataset.skin==='neon'?'/assets/premium/master/neon-home-h6.webp':`/assets/premium/master/${root.dataset.skin}-master-arena.webp`;
@@ -2482,9 +2485,15 @@ if (coreEdition) {
     arena.decoding='async';
     arena.src=root.dataset.skin==='royal'?'/assets/themes/royal/p98/logo.webp':root.dataset.skin==='neon'?'/assets/premium/master/neon-arena-v2.webp':background.src;
     const wordmark=document.querySelector('#premium-hero-stage .neon-home-brand > img');
-    const decoded=[background,arena,wordmark].filter(Boolean).map(img=>{
+    const homeImages=[...(document.querySelectorAll?.('#home-hub #premium-home-progress img,#premium-rivals-section img') || [])];
+    const royalIcons=root.dataset.skin==='royal'?['quick-play','continue','daily','career','profile','settings','store','help','coins','gems','xp','stars'].map(name=>{
+        const img=document.createElement('img');
+        img.decoding='async';img.src='/assets/themes/royal/p98/icon-'+name+'.webp';return img;
+    }):[];
+    const decoded=[background,arena,wordmark,...homeImages,...royalIcons].filter(Boolean).map(img=>{
         if (typeof img.decode !== 'function') return Promise.resolve();
-        try {return img.decode().catch(()=>{});} catch {return Promise.resolve();}
+        try {return img.decode();} catch(error) {return Promise.reject(error);}
     });
-    Promise.all(decoded).then(reveal,reveal);
+    if(document.fonts?.ready)decoded.push(document.fonts.ready);
+    Promise.all(decoded).then(()=>reveal(true),()=>reveal(false));
 }

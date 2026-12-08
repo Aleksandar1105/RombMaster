@@ -23,10 +23,10 @@ test('Main only releases Core WebView once the local Home assets are ready',()=>
  assert.match(js,/root\.dataset\.rmReady='1'/);
  assert.match(js,/background\.src=root\.dataset\.skin==='royal'\?'\/assets\/themes\/royal\/home\.webp'/);
  assert.match(js,/arena\.src=root\.dataset\.skin==='royal'\?'\/assets\/themes\/royal\/p98\/logo\.webp'/);
- assert.match(js,/const decoded=\[background,arena,wordmark\]/);
+ assert.match(js,/const decoded=\[background,arena,wordmark,\.\.\.homeImages,\.\.\.royalIcons\]/);
  assert.match(js,/document\.querySelector\('#premium-hero-stage \.neon-home-brand > img'\)/);
- assert.match(js,/Promise\.all\(decoded\)\.then\(reveal,reveal\)/);
- assert.match(js,/const fallback=setTimeout\(reveal,2000\)/);
+ assert.match(js,/Promise\.all\(decoded\)\.then\(\(\)=>reveal\(true\),\(\)=>reveal\(false\)\)/);
+ assert.match(js,/const fallback=setTimeout\(\(\)=>reveal\(false\),2000\)/);
  assert.match(js,/clearTimeout\(fallback\)/);
 });
 
@@ -121,11 +121,52 @@ test('P1.7b traces two exact perimeter halves before revealing the Home interfac
  assert.equal((html.match(/class="rm-trace-line"/g)||[]).length,2);
  assert.match(html,/M301 462 L540 223 L779 462/);
  assert.match(html,/M779 462 L540 701 L301 462/);
- assert.equal((html.match(/begin="indefinite" dur="1.35s"/g)||[]).length,2);
- assert.match(js,/motion\.beginElement\?\.\(\)/);
+ assert.doesNotMatch(html,/<animateMotion\b/);
+ assert.doesNotMatch(js,/\.beginElement\b/);
+ assert.match(css,/animation:rm-trace-dot-a 1\.35s linear both/);
+ assert.match(css,/animation:rm-trace-dot-b 1\.35s linear both/);
+ assert.ok(css.includes('translate(239px,-239px)')&&css.includes('translate(-239px,239px)'));
+ assert.ok(css.includes('translate(478px,0)')&&css.includes('translate(-478px,0)'));
  assert.match(css,/animation:rm-trace-draw 1\.12s linear \.23s both/);
  assert.match(css,/animation:rm-home-logo-wordmark \.48s ease-out 2\.02s both/);
- assert.match(css,/animation:rm-intro-ui \.35s ease-out 2\.70s both!important/);
+ assert.match(css,/animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
  assert.match(css,/\.rm-logo-pedestal \{animation:rm-home-logo-cells/);
  assert.match(css,/\.rm-logo-trace \{display:none;\}/);
+});
+
+
+test('G.1 slow or failed assets and backgrounding cannot replay the startup',async()=>{
+ const vm=require('node:vm');
+ const js=read('src/main.js'),launch=js.slice(js.indexOf('// Core launch: initialize the full UI and assets before revealing it.'));
+ for(const skin of ['neon','royal']){
+  for(const scenario of ['ready','slow','failed','hidden']){
+   const dataset={skin},timers=new Map(),listeners=new Map(),page=new Map();
+   let id=0,resolveDecode,rejectDecode;
+   const pending=new Promise((resolve,reject)=>{resolveDecode=resolve;rejectDecode=reject;});
+   const document={documentElement:{dataset},hidden:scenario==='hidden',createElement:()=>({decode:()=>pending}),querySelector:()=>null,
+    querySelectorAll:()=>[],fonts:{ready:Promise.resolve()},
+    addEventListener:(type,fn)=>listeners.set(type,fn),removeEventListener:(type,fn)=>{if(listeners.get(type)===fn)listeners.delete(type);}};
+   vm.runInNewContext(launch,{coreEdition:true,document,window:{matchMedia:()=>({matches:false}),addEventListener:(type,fn)=>page.set(type,fn),removeEventListener:(type,fn)=>{if(page.get(type)===fn)page.delete(type);}},
+    setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id;},clearTimeout:id=>timers.delete(id)});
+   if(scenario==='slow')[...timers.values()].find(t=>t.ms===2000).fn();
+   if(scenario==='failed')rejectDecode(Error('decode failed'));else resolveDecode();
+   await new Promise(resolve=>setImmediate(resolve));
+   assert.equal(dataset.rmReady,'1',skin+scenario);
+   assert.equal(dataset.rmIntro,scenario==='ready'?'1':undefined,skin+scenario);
+   if(scenario==='ready'){
+    document.hidden=true;listeners.get('visibilitychange')();
+    assert.equal(listeners.size,0);assert.equal(page.size,0);assert.equal(timers.size,0);
+   }
+   assert.equal(dataset.rmIntro,undefined);assert.equal(dataset.rmIntroSettled,'1');
+  }
+ }
+});
+test('G.1 live Neon and Royal use settled logo geometry and one shared curtain',()=>{
+ const startup=read('src/ui-p915-startup.css'),home=read('src/neon-p1-home.css');
+ const geom=startup.split('\n').filter(l=>l.includes('data-rm-intro="1"')&&(l.endsWith('.neon-home-brand {')||l.endsWith('.neon-logo-rebuilt-board {')));
+ assert.equal(geom.length,2);
+ assert.ok(geom.every(l=>l.includes(':not([data-skin="neon"]):not([data-skin="royal"])')));
+ assert.match(home,/:root\[data-skin\]\[data-edition="core"\]\[data-rm-intro-settled="1"\]/);
+ assert.equal((home.match(/animation:rm-intro-backdrop/g)||[]).length,1);
+ assert.doesNotMatch(read('src/neon-p113-home.css'),/animation:rm-intro-backdrop/);
 });

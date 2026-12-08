@@ -54,14 +54,15 @@
 #home-hub:not([hidden]) {position:relative!important;isolation:isolate;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden])::before {
-  content:"";position:absolute;inset:0;z-index:2;background:var(--rm-intro-bg,#071423);
-  pointer-events:none;animation:rm-intro-backdrop .4s ease-out 2.60s both!important;
+  content:"";position:absolute;inset:0;z-index:5!important;background:var(--rm-intro-bg,#071423);
+  pointer-events:none;animation:rm-intro-backdrop .55s ease-out 2.60s both!important;
+  will-change:opacity;
 }
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]) #premium-hero-stage:not([hidden]) {position:relative!important;z-index:4!important;}
+#home-hub:not([hidden]) #premium-hero-stage:not([hidden]) {position:relative!important;z-index:6!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) :is(#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools) {
-  animation:rm-intro-ui .35s ease-out 2.70s both!important;
+  animation:none!important;opacity:1!important;will-change:auto;
   pointer-events:none!important;
 }
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
@@ -74,10 +75,10 @@
 .rm-trace-line {stroke-dasharray:1;stroke-dashoffset:1;animation:rm-trace-draw 1.12s linear .23s both!important;filter:drop-shadow(0 0 7px currentColor);}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
-.rm-trace-dot {display:inline!important;visibility:visible!important;filter:drop-shadow(0 0 12px var(--rm-intro-light-a,#6cefff));}
+.rm-trace-dot {display:inline!important;visibility:visible!important;filter:drop-shadow(0 0 12px var(--rm-intro-light-a,#6cefff));animation:rm-trace-dot-a 1.35s linear both!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
- .rm-trace-dot:last-child {filter:drop-shadow(0 0 12px var(--rm-intro-light-b,#f15be5));}
+ .rm-trace-dot:last-child {filter:drop-shadow(0 0 12px var(--rm-intro-light-b,#f15be5));animation:rm-trace-dot-b 1.35s linear both!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
 .neon-logo-rebuilt-board > g[transform^="translate"] > rect:first-child {
@@ -120,7 +121,9 @@
 @keyframes rm-trace-draw {from {stroke-dashoffset:1;}to {stroke-dashoffset:0;}}
 @keyframes rm-trace-out {from {opacity:1;}to {opacity:0;}}
 @keyframes rm-intro-backdrop {from {opacity:1;}to {opacity:0;}}
-@keyframes rm-intro-ui {from {opacity:0;}to {opacity:1;}}
+/* Same SVG user-space endpoints as the two perimeter paths. */
+@keyframes rm-trace-dot-a {0%,17%{transform:translate(0,0)}58.5%{transform:translate(239px,-239px)}100%{transform:translate(478px,0)}}
+@keyframes rm-trace-dot-b {0%,17%{transform:translate(0,0)}58.5%{transform:translate(-239px,239px)}100%{transform:translate(-478px,0)}}
 @keyframes rm-home-logo-rim {from {opacity:0;}to {opacity:1;}}
 @keyframes rm-home-logo-cells {from {opacity:0;}to {opacity:1;}}
 @keyframes rm-home-logo-symbols {from {opacity:0;}to {opacity:1;}}
@@ -160,7 +163,7 @@
 
 /* Do not restart the older 220ms P1.2 Home entry fade after the completed
    startup sequence. showHome clears this marker for normal navigation. */
-:root[data-skin="neon"][data-edition="core"][data-rm-intro-settled="1"] #view-menu
+:root[data-skin][data-edition="core"][data-rm-intro-settled="1"] #view-menu
 #home-hub:not([hidden]) :is(.play-row,.mode-grid,.home-help-footer,#premium-rivals-section:not([hidden])) {
   animation:none !important;
 }

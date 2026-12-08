@@ -22,5 +22,5 @@ test('P1.12e.1 wordmark edge blend and contact respect the existing startup time
  assert.match(css,/linear-gradient\(to right,transparent 0%,#000 9%,#000 91%,transparent 100%\)/);
  assert.match(css,/\[data-rm-intro="1"\][^\n]*::after \{animation:rm-v2-scene-in \.45s ease-out 2\.12s both/);
  assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
- assert.match(read('src/neon-p1-home.css'),/animation:rm-intro-ui \.35s ease-out 2\.70s both!important/);
+ assert.match(read('src/neon-p1-home.css'),/animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
 });

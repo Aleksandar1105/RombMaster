@@ -22,13 +22,14 @@ test('P1.13.1 uses four equally spaced live counters, with distinct values and c
  assert.doesNotMatch(css,/#view-game|#menu-page/);
 });
 test('P1.13.1 uses one curtain rather than per-row fades, retains hero and press feedback',()=>{
- assert.match(css,/animation:none !important;opacity:1 !important;will-change:auto/);
- assert.match(css,/animation:rm-intro-backdrop \.55s ease-out 2\.60s both/);
- assert.match(css,/z-index:5 !important/);
- assert.match(css,/#premium-hero-stage:not\(\[hidden\]\) \{z-index:6 !important/);
+ const intro=read('src/neon-p1-home.css');
+ assert.match(intro,/animation:none!important;opacity:1!important;will-change:auto/);
+ assert.match(intro,/animation:rm-intro-backdrop \.55s ease-out 2\.60s both/);
+ assert.match(intro,/z-index:5!important/);
+ assert.match(intro,/#premium-hero-stage:not\(\[hidden\]\) \{position:relative!important;z-index:6!important/);
  assert.match(css,/@layer neonControls \{[\s\S]*?filter:none !important/);
  assert.match(css,/#startBtn:not\(:disabled\):not\(\.rm-home-press\)/);
  assert.match(read('src/neon-p1-press.css'),/rm-home-press-sweep/);
- assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
+ assert.match(intro,/@media \(prefers-reduced-motion:reduce\)/);
  assert.match(read('src/main.js'),/setTimeout\(finishIntro,3250\)/);
 });

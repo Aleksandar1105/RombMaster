@@ -92,23 +92,7 @@
    :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-home-progress:not([hidden]) .home-status-row #premium-player-avatar {width:38px !important;height:38px !important;}
  }
 }
-/* All visible UI is painted at final opacity behind ONE already-existing
-   curtain. No per-row opacity animation and no toggling a filter at handoff.
-   The hero is above the curtain, preserving its trace, wordmark and arena. */
-@media (orientation:portrait) {
- :root[data-skin="neon"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu #home-hub[data-neon-reference="1"]:not([hidden]) :is(#premium-home-progress,.play-row,.mode-grid,#premium-rivals-section,.home-help-footer,.home-hero,.home-utility-row,.home-links,#home-tools) {
-   animation:none !important;opacity:1 !important;will-change:auto;
- }
- :root[data-skin="neon"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu #home-hub[data-neon-reference="1"]:not([hidden])::before {
-   z-index:5 !important;background:#071423;
-   animation:rm-intro-backdrop .55s ease-out 2.60s both;
-   will-change:opacity;
- }
- :root[data-skin="neon"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu #home-hub[data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden]) {z-index:6 !important;}
- @media (prefers-reduced-motion:reduce) {
-   :root[data-skin="neon"][data-edition="core"][data-rm-ready="1"][data-rm-intro="1"] #view-menu #home-hub[data-neon-reference="1"]:not([hidden])::before {display:none !important;will-change:auto;}
- }
-}
+/* G.1: the single curtain now lives in the shared startup layer. */
 /* Remove expensive wrapper filter passes permanently on this Home only,
    avoiding a filter toggle at the end of the intro. Existing glass faces,
    illuminated rims and touch feedback stay in place. */
