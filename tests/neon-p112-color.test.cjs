@@ -19,5 +19,12 @@ test('P1.12c logo trace and header use cyan-magenta while keeping X/O marks unch
  assert.match(html,/stroke="#ff7289"/);
  assert.match(html,/stroke="#21e9f9"/);
  assert.match(css,/#5274f5 65%,#f15be5\) border-box/);
- assert.match(intro,/animation:rm-intro-ui \.35s ease-out 2\.70s both!important/);
+ // G.1 uses one shared curtain; independent Home UI fades must not return.
+ const startupTheme=read('src/theme-p915-startup.css'),startupUI=read('src/ui-p915-startup.css');
+ assert.match(startupTheme,/:root\[data-edition="core"\]\[data-skin="neon"\]\s*\{[^}]*--rm-intro-light-a:#37ebff;--rm-intro-light-b:#f15be5;/);
+ assert.match(startupUI,/\.rm-logo-trace \.rm-trace-line \{stroke:var\(--rm-intro-light-a,#37ebff\)!important;\}/);
+ assert.match(startupUI,/\.rm-logo-trace \.rm-trace-line:nth-of-type\(2\) \{stroke:var\(--rm-intro-light-b,#f15be5\)!important;\}/);
+ assert.match(intro,/#home-hub:not\(\[hidden\]\)::before \{[^}]*animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
+ assert.match(intro,/:is\(#premium-home-progress,\.play-row,\.mode-grid,[^}]*\{\s*animation:none!important;opacity:1!important;will-change:auto;\s*pointer-events:none!important;/);
+ assert.doesNotMatch(intro,/animation:rm-intro-ui\b/);
 });
