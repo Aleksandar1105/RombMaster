@@ -1,7 +1,7 @@
 /* P9.5B — Core non-Neon material candidate. Player-facing readiness stays gated in skins.js.
    Existing artwork and shared board renderer; no layout, navigation, or economy logic changes. */
 :root[data-edition="core"][data-skin="royal"],
-:root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"],
+:root[data-edition="core"] #home-hub[data-vault-home-preview="royal"],
 :root[data-edition="core"] #skin-stage[data-preview-skin="royal"] {
   --p95-bg:#17130d; --p95-ink:#fff5da; --p95-edge:#e5c478; --p95-selected:#c7a55d;
   --p95-face:linear-gradient(155deg,#52411f,#211b14 48%,#110e0a 75%,#47361c); --p95-rim:linear-gradient(135deg,#fff0bd,#ad8738 45%,#e6c471 78%,#876321); --p95-font:Georgia,serif;

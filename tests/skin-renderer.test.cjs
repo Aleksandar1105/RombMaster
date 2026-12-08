@@ -26,7 +26,7 @@ function fakeCanvas() {
   let pts=[];
   const stack=[];
   const ctx={
-    save(){stack.push({lineWidth:this.lineWidth,strokeStyle:this.strokeStyle,fillStyle:this.fillStyle,shadowBlur:this.shadowBlur});},
+    save(){stack.push({lineWidth:this.lineWidth,strokeStyle:this.strokeStyle,fillStyle:this.fillStyle,shadowBlur:this.shadowBlur,dash:[...(this.dash||[])]});},
     restore(){Object.assign(this,stack.pop());},
     beginPath(){pts=[];},moveTo(x,y){pts.push([x,y]);},lineTo(x,y){pts.push([x,y]);},
     stroke(){strokes.push({pts:pts.slice(),style:this.strokeStyle,width:this.lineWidth,dash:[...(this.dash||[])]});},

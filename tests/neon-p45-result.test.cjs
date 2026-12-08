@@ -98,7 +98,7 @@ test('P4.17: actual Core reward summary shows positive match rewards only, no ex
  const Game={settings:{careerLevel:1},careerOutcome:outcome};
  const infinityStart=source.indexOf('function isInfinityResult(){'),infinityEnd=source.indexOf('function openCoreInfinity(){',infinityStart);
  assert.ok(infinityStart>=0&&infinityEnd>infinityStart);
- const context={Game,coreEdition:true,campaignLimit:30,resultAnimation:0,document:{querySelector:()=>overview,createElement:node},el:()=>summary};
+ const context={Game,coreEdition:true,campaignLimit:30,resultAnimation:0,activeSkin:()=>({id:'royal'}),requestAnimationFrame:()=>{throw Error('Candidate rewards must be visible without scheduling a count-up');},document:{querySelector:()=>overview,createElement:node},el:()=>summary};
  // Run the real production entitlement helper, not a stub that bypasses it.
  const render=vm.runInNewContext(source.slice(infinityStart,infinityEnd)+'\n'+source.slice(start,end)+'\nrenderPremiumResult',context);
  const original=JSON.stringify(outcome);render();

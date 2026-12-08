@@ -328,6 +328,8 @@
 /* G.4 — candidate results and Daily feedback. One crest, real rewards,
    and readable text even while decorative art is arriving. */
 @layer rmSharedPremium {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-title::before,
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex #result-title .rm-outcome-emblem {content:none!important;display:none!important;}
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #rm-result-context {color:var(--rm-hierarchy-muted)!important;font-weight:750!important;}
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-title {font-weight:900!important;letter-spacing:.06em!important;opacity:1!important;}
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) :is(.rm-victory-caption,.rm-outcome-caption) {animation:none!important;opacity:1!important;transform:none!important;}

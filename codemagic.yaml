@@ -666,15 +666,54 @@ workflows:
           set -eo pipefail
           cd android
           bash gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../artifacts/qa-logs/android-build.log
-      - name: Name APK and record source revision
+      - name: Archive Royal APK and restore unmodified application source
         script: |
           set -e
           mkdir -p artifacts
           cp android/app/build/outputs/apk/debug/app-debug.apk "artifacts/RombMaster-Royal-QA-${BUILD_NUMBER}.apk"
           git rev-parse HEAD > artifacts/source-commit.txt
-          shasum -a 256 artifacts/*.apk > artifacts/SHA256SUMS.txt
           git restore -- src/main.js
           test -z "$(git diff --name-only -- src/main.js src/skins.js)"
+      - name: Build same-source Neon reference web app and sync Android
+        script: |
+          set -eo pipefail
+          test -z "$(git diff --name-only -- src)"
+          npm run build 2>&1 | tee artifacts/qa-logs/neon-vite-build.log
+          npx cap sync android 2>&1 | tee artifacts/qa-logs/neon-cap-sync.log
+          node scripts/verify-theme-assets.mjs --dist --android 2>&1 | tee artifacts/qa-logs/neon-packaged-assets.log
+          node scripts/verify-p412d-fonts.mjs --dist --android 2>&1 | tee artifacts/qa-logs/neon-packaged-fonts.log
+      - name: Prepare isolated Neon QA application
+        script: |
+          set -eu
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          assert s.count('applicationIdSuffix ".royalqa"') == 1
+          assert s.count('versionNameSuffix "-royalqa-') == 1
+          s = s.replace('applicationIdSuffix ".royalqa"', 'applicationIdSuffix ".neonqa"')
+          s = s.replace('versionNameSuffix "-royalqa-', 'versionNameSuffix "-neonqa-')
+          p.write_text(s)
+          p = Path("android/app/src/debug/res/values/strings.xml")
+          s = p.read_text()
+          assert s.count("RombMaster Royal QA") == 2
+          p.write_text(s.replace("RombMaster Royal QA", "RombMaster Neon QA"))
+          PY
+      - name: Build same-source Neon reference APK
+        script: |
+          set -eo pipefail
+          cd android
+          bash gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee ../artifacts/qa-logs/neon-android-build.log
+      - name: Archive both APKs and verify source integrity
+        script: |
+          set -eu
+          cp android/app/build/outputs/apk/debug/app-debug.apk "artifacts/RombMaster-Neon-QA-${BUILD_NUMBER}.apk"
+          test -s "artifacts/RombMaster-Royal-QA-${BUILD_NUMBER}.apk"
+          test -s "artifacts/RombMaster-Neon-QA-${BUILD_NUMBER}.apk"
+          test "$(cat artifacts/source-commit.txt)" = "$CM_COMMIT"
+          test -z "$(git diff --name-only -- src)"
+          shasum -a 256 artifacts/*.apk > artifacts/SHA256SUMS.txt
+          shasum -a 256 -c artifacts/SHA256SUMS.txt
     artifacts:
       - artifacts/*.apk
       - artifacts/source-commit.txt
