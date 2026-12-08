@@ -1,5 +1,6 @@
 /* P9.16A — package paint only. Other candidate packages inherit their
    existing P95 palette; Royal receives the reviewed brass/ivory treatment. */
+:root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"],
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
   --rm-premium-rim:var(--p95-rim);
   --rm-premium-face:var(--p95-face);
@@ -25,6 +26,7 @@
   --rm-home-sweep-hot:color-mix(in srgb,var(--rm-home-sweep) 67%,transparent);
   --rm-home-sweep-center:color-mix(in srgb,var(--rm-home-sweep) 30%,transparent);
 }
+:root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"],
 :root[data-edition="core"][data-skin="royal"] {
   --rm-premium-rim:linear-gradient(165deg,#fff0c4,#b68b4d 28%,#74502c 67%,#dfbd81);
   --rm-premium-face:linear-gradient(150deg,#5a402c,#382818 28%,#211910 56%,#18120d 77%,#51391f);
@@ -133,6 +135,7 @@
 }
 
 /* G.3 — semantic hierarchy paint; no geometry or state mutation. */
+:root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"],
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
  --rm-hierarchy-quiet-rim:color-mix(in srgb,var(--p95-edge) 44%,var(--p95-bg));
  --rm-hierarchy-quiet-face:linear-gradient(155deg,color-mix(in srgb,var(--p95-bg) 88%,var(--p95-edge)),var(--p95-bg));
@@ -148,6 +151,7 @@
  --rm-hierarchy-muted:var(--rm-premium-ink);
  --rm-hierarchy-hud:color-mix(in srgb,var(--p95-bg) 90%,transparent);
 }
+:root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"],
 :root[data-edition="core"][data-skin="royal"] {
  --rm-hierarchy-quiet-rim:linear-gradient(155deg,#9b8054,#4b3a28 65%,#89704b);
  --rm-hierarchy-quiet-face:linear-gradient(155deg,#40301e,#211910 60%,#332719);
@@ -173,3 +177,23 @@
 }
 :root[data-edition="core"][data-skin="royal"] {--rm-result-reward-ink:#ffe3a3;--rm-result-reading-bg:#1c150fee;}
 :root[data-edition="core"][data-skin="white"] {--rm-result-reward-ink:#81541b;--rm-result-reading-bg:#f4f5f7f5;}
+
+/* G.5 — semantic medals use the existing achievement masks and states. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-medal-earned-rim:var(--rm-premium-selected-rim);
+ --rm-medal-earned-face:var(--rm-premium-selected-face);
+ --rm-medal-earned-ink:var(--rm-wallet-stars);
+ --rm-medal-earned-light:var(--rm-premium-selected-light);
+ --rm-medal-locked-rim:var(--rm-hierarchy-quiet-rim);
+ --rm-medal-locked-face:var(--rm-hierarchy-locked-face);
+ --rm-medal-locked-ink:var(--rm-hierarchy-muted);
+}
+:root[data-edition="core"][data-skin="royal"] {
+ --rm-medal-earned-rim:linear-gradient(155deg,#fff3c5,#c4903d 40%,#8e5426 70%,#f6cf80);
+ --rm-medal-earned-face:linear-gradient(155deg,#6c4a20,#332516 68%,#594021);
+ --rm-medal-earned-ink:#ffe9aa;
+ --rm-medal-earned-light:#e6be7288;
+ --rm-medal-locked-rim:linear-gradient(155deg,#968979,#554c42 65%,#756a5b);
+ --rm-medal-locked-face:linear-gradient(155deg,#403a33,#25221e);
+ --rm-medal-locked-ink:#c9beb0;
+}

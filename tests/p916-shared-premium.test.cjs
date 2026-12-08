@@ -159,3 +159,28 @@ test('G.4 candidate result composition and Daily contrast use existing authorita
  assert.ok(paint.includes('--rm-result-reading-bg:'));
  assert.ok(paint.includes('--rm-result-reward-ink:'));
 });
+
+
+test('G.5 Royal preview shares live Home material roles without changing active skin or artwork ownership',()=>{
+ const preview=':root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"]';
+ const role=postcss.parse(shared).nodes.find(n=>n.type==='atrule'&&n.name==='layer'&&n.params==='rmSharedPremium').nodes[0];
+ assert.ok(role.selector.includes(preview+' :is(.play-row,.mode-grid,.home-help-footer) button'));
+ for(const marker of ['--rm-premium-rim','--rm-hierarchy-quiet-rim']){
+  const rules=postcss.parse(paint).nodes.filter(n=>n.type==='rule'&&n.nodes.some(d=>d.prop===marker));
+  assert.ok(rules.some(n=>n.selector.includes(preview)&&n.selector.includes('[data-skin="royal"]')));
+ }
+ const main=read('main.js'),open=main.slice(main.indexOf("el('skin-home-preview').onclick ="),main.indexOf("el('home-preview-close').onclick ="));
+ assert.ok(open.includes("hub.dataset.vaultHomePreview = skin.id"));
+ assert.ok(open.includes("area.inert = true"));
+ assert.doesNotMatch(open,/setActiveSkin\(|saveSkin\(|buyWalletSkin\(/);
+ assert.ok(main.includes('delete hub.dataset.vaultHomePreview'));
+ assert.ok(main.includes('renderSkinVariables(activeSkin())'));
+ assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
+});
+test('G.5 medals and secondary screens retain actual earned, locked and checked states',()=>{
+ const g=shared.split('/* G.5 — common live Royal')[1].split('/* G.3 — Home')[0];
+ for(const s of ['li.earned:not([hidden])','li.locked:not([hidden])','.rm-trophy-icon::after','.rm-trophy-description','input:not(:checked)','#tutorial-step-text','#skin-home-preview','#skin-effect-preview'])assert.ok(g.includes(s),s);
+ assert.doesNotMatch(g,/#skin-stage|#skin-options|#tutorial-demo|grid-template|localStorage|display:|pointer-events:/);
+ assert.ok(read('main.js').includes("li.className=achievement.earned?'earned':'locked'"));
+ assert.ok(paint.includes('--rm-medal-earned-rim:')&&paint.includes('--rm-medal-locked-rim:'));
+});
