@@ -15,7 +15,7 @@ async function fixture({outcome='victory',level=7,ready=true,earned=2,next=true,
  const el=doc.getElementById;el('result-score').textContent=outcome==='draw'?'4 - 4':'7 - 2';el('p1-name').textContent='Player · X';el('p2-name').textContent='Trickster · O';el('nextCareerBtn').hidden=!next;el('nextCareerBtn').textContent='Play level 8';
  const cues=[];const game={settings:{careerLevel:level,mode},careerOutcome:ready?{status:'ready',awardedStars:earned,earnedXP:125,walletReward:{coins:20}}:{status:'unavailable'},resultStarCue:i=>cues.push(i)};
  const mod=new vm.SourceTextModule(read('src/neon-result.js'));await mod.link(()=>{});await mod.evaluate();
- return {render:()=>mod.namespace.renderCoreResult(overlay,game,doc),el,overlay,overview,game,cues};
+ return {render:()=>mod.namespace.renderCoreResult(overlay,game,doc),el,overlay,overview,game,cues,doc};
 }
 test('P4.5 actual earned stars, score and next level are displayed without writing rewards',async()=>{
  const h=await fixture();const original=JSON.stringify(h.game.careerOutcome);h.render();
@@ -153,4 +153,21 @@ test('P4.18: only victory with visible next action gets two equal columns; prese
  const launch=read('src/neon-p310-career-final.css');
  for(const color of ['#ffd5cc,#ff4966 30%,#b61938 65%,#ff5d70','#b52b42,#7a1832 33%,#390e23 73%,#9c203d']) {assert.ok(css.includes(color));assert.ok(launch.includes(color));}
  assert.ok(css.includes(':active'));assert.ok(css.includes('pointer-events:none!important'));
+});
+
+
+test('G.4 moves only the existing candidate crest and restores it for Neon',async()=>{
+ for(const skin of ['royal','cyber','ice','wood','white']){
+  const h=await fixture(); const title=h.el('result-title'),panel={children:[title]};
+  const crest={parentElement:h.overview};h.overview.children=[crest];title.parentElement=panel;
+  h.doc.documentElement={dataset:{skin}};
+  const detach=()=>{const p=crest.parentElement;p.children=p.children.filter(n=>n!==crest);};
+  const before=title.before;title.before=n=>{if(n===crest){detach();panel.children.unshift(crest);crest.parentElement=panel;}else before(n);};
+  h.overview.prepend=n=>{assert.equal(n,crest);detach();h.overview.children.unshift(n);crest.parentElement=h.overview;};
+  h.overlay.querySelector=s=>s==='.rm-result-trophy'?crest:h.overview;
+  h.render();h.render();assert.equal(panel.children.filter(n=>n===crest).length,1);
+  assert.equal(crest.parentElement,panel);
+  h.doc.documentElement.dataset.skin='neon';h.render();assert.equal(crest.parentElement,h.overview);
+  assert.equal(panel.children.includes(crest),false);
+ }
 });

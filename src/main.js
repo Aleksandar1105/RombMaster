@@ -672,7 +672,7 @@ function renderPremiumResult(){
         const target=Number.isSafeInteger(value)&&value>=0?value:null;
         number.textContent=target===null?'Unavailable':'+'+target;
         card.append(name,number);metrics.append(card);
-        if(target>0&&typeof requestAnimationFrame==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
+        if(target>0&&(!coreEdition||activeSkin().id==='neon')&&typeof requestAnimationFrame==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
             // Start after the first painted frame; the previous 650 ms reveal
             // could finish during the transition into the result overlay.
             number.textContent='+0';

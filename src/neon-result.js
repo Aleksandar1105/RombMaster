@@ -33,6 +33,16 @@ export function renderCoreResult(overlay, game, doc) {
   context.id = 'rm-result-context';
   context.textContent = level ? 'Career · Level ' + level : game.settings.mode === 'pvp' ? 'Local match' : 'Quick Play';
   title.before(context);
+  // G.4: reuse the one existing decorative crest. Candidate packs place it
+  // beside the outcome heading; Neon keeps its authored title artwork.
+  const crest = overlay.querySelector('.rm-result-trophy');
+  const skin = doc.documentElement?.dataset?.skin;
+  const overview = overlay.querySelector('.rm-result-overview');
+  if (crest && crest !== overview && skin) {
+    if (['royal','cyber','ice','wood','white'].includes(skin)) {
+      if (crest.parentElement !== title.parentElement) title.before(crest);
+    } else if (overview && crest.parentElement !== overview) overview.prepend(crest);
+  }
   const score = el('result-score');
   const values = score.textContent.match(/^\s*(\d+)\s*-\s*(\d+)\s*$/);
   if (values) {

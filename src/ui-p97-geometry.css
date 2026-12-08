@@ -200,3 +200,26 @@
 @media (max-height:450px) {
  :root[data-edition="core"] {--rm-ui-result-crest-size:72px;--rm-ui-victory-crest-size:72px;}
 }
+
+/* G.4 — the existing candidate crest and title are one composition.
+   Keep reward details scrollable and live actions outside that region. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .center-panel {gap:clamp(4px,.85dvh,8px);justify-content:flex-start!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .center-panel > .arena-brand {order:0;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #rm-result-context {order:1;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .center-panel > .rm-result-trophy {order:2;flex:none;margin:0 auto!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-title {order:3;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-stars:not([hidden]) {order:4;gap:5px!important;height:auto!important;width:auto!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #result-score {order:5;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .result-details {order:6;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;margin:0!important;justify-content:flex-start!important;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .rm-result-overview:not([hidden]) {gap:5px;}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #nextCareerBtn:not([hidden]) {order:7;min-height:var(--rm-ui-primary-min-height);}
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .result-actions {order:8;}
+@media (max-height:700px) {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .center-panel > .arena-brand {height:clamp(24px,4.6dvh,42px)!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .rm-final-star {width:clamp(24px,5dvh,38px)!important;}
+}
+@media (max-height:450px) {
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .center-panel {overflow-y:auto!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .result-details {flex:1 0 auto!important;overflow-y:visible!important;}
+ :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #nextCareerBtn:not([hidden]) {min-height:var(--rm-ui-control-min-height);}
+}

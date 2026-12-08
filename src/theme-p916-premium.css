@@ -165,3 +165,11 @@
  --rm-hierarchy-locked-face:linear-gradient(155deg,#e4e7eb,#d4dae0);
  --rm-hierarchy-hud:#f4f5f7ee;
 }
+
+/* G.4 — result and Daily reading paint, no additional artwork. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-result-reward-ink:var(--rm-wallet-coins);
+ --rm-result-reading-bg:color-mix(in srgb,var(--p95-bg) 93%,transparent);
+}
+:root[data-edition="core"][data-skin="royal"] {--rm-result-reward-ink:#ffe3a3;--rm-result-reading-bg:#1c150fee;}
+:root[data-edition="core"][data-skin="white"] {--rm-result-reward-ink:#81541b;--rm-result-reading-bg:#f4f5f7f5;}

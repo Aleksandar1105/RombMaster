@@ -144,3 +144,18 @@ test('G.3 preserves live selection and lock semantics while separating primary a
  for(const key of ['quiet-rim','quiet-face','primary-rim','primary-face','cleared-face','locked-face','muted','hud'])assert.ok(tokens.has('--rm-hierarchy-'+key),key);
  assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
 });
+
+
+test('G.4 candidate result composition and Daily contrast use existing authoritative states',()=>{
+ const g=shared.split('/* G.4 — candidate results and Daily feedback.')[1].split('/* P9.16E')[0];
+ const geometry=read('ui-p97-geometry.css').split('/* G.4 —')[1];
+ assert.ok(g&&geometry);
+ for(const [id,order] of [['#rm-result-context',1],['.center-panel > .rm-result-trophy',2],['#result-title',3],['#result-score',5],['.result-details',6],['.result-actions',8]])assert.ok(geometry.includes(id+' {order:'+order),id);
+ assert.ok(g.includes('.rm-result-overview:has(> #premium-result-summary:not([hidden])) > #result-wallet'));
+ assert.ok(g.includes('#daily-feedback:empty {background:none!important;}'));
+ assert.ok(g.includes('prefers-reduced-motion:no-preference'));
+ assert.doesNotMatch(g,/infinite|setTimeout|pointer-events:auto/);
+ assert.ok(read('main.js').includes("target>0&&(!coreEdition||activeSkin().id==='neon')"));
+ assert.ok(paint.includes('--rm-result-reading-bg:'));
+ assert.ok(paint.includes('--rm-result-reward-ink:'));
+});
