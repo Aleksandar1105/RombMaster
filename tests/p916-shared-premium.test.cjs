@@ -127,3 +127,20 @@ test('G.2 candidate HUD uses real turn/control states and the existing Royal bra
  assert.ok(read('theme-p97-match-materials.css').includes("center / var(--rm-match-brand-art-size,contain) no-repeat"));
  assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
 });
+
+
+test('G.3 preserves live selection and lock semantics while separating primary and quiet roles',()=>{
+ const role=postcss.parse(shared).nodes.find(n=>n.type==='atrule'&&n.name==='layer'&&n.params==='rmSharedPremium').nodes[0].toString();
+ assert.ok(role.includes('--rm-control-rim:var(--rm-hierarchy-primary-rim)'));
+ assert.ok(role.includes('--rm-control-rim:var(--rm-hierarchy-quiet-rim)'));
+ assert.ok(role.includes('--rm-glass-base:var(--rm-hierarchy-cleared-face)'));
+ assert.ok(role.includes('--rm-glass-base:var(--rm-hierarchy-locked-face)'));
+ assert.ok(role.includes(':not([aria-pressed="true"]):not(.selected):not(:disabled)'));
+ const g=shared.split('/* G.3 — Home / Quick Play / Career optical hierarchy')[1].split('/* P9.16D.1B')[0];
+ assert.ok(g.includes('#home-hub:not([hidden]):not([data-vault-home-preview])'));
+ for(const state of ['data-state="locked"','data-current="true"','data-state="available"','data-level-state="cleared"','data-mission-xp','data-mission-clue'])assert.ok(g.includes(state),state);
+ assert.doesNotMatch(g,/grid-template|pointer-events:|display:|position:|#canvas|#skin-stage/);
+ const ast=postcss.parse(paint);const tokens=new Set();ast.walkDecls(d=>tokens.add(d.prop));
+ for(const key of ['quiet-rim','quiet-face','primary-rim','primary-face','cleared-face','locked-face','muted','hud'])assert.ok(tokens.has('--rm-hierarchy-'+key),key);
+ assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
+});

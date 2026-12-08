@@ -131,3 +131,37 @@
  --rm-secondary-retry-ink:#8a293c;
  --rm-secondary-toggle-thumb:linear-gradient(135deg,#f6f9ff,#7e94ad);
 }
+
+/* G.3 — semantic hierarchy paint; no geometry or state mutation. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-hierarchy-quiet-rim:color-mix(in srgb,var(--p95-edge) 44%,var(--p95-bg));
+ --rm-hierarchy-quiet-face:linear-gradient(155deg,color-mix(in srgb,var(--p95-bg) 88%,var(--p95-edge)),var(--p95-bg));
+ --rm-hierarchy-quiet-facet:color-mix(in srgb,var(--p95-edge) 14%,transparent);
+ --rm-hierarchy-quiet-light:color-mix(in srgb,var(--p95-edge) 28%,transparent);
+ --rm-hierarchy-quiet-edge:color-mix(in srgb,var(--p95-edge) 45%,transparent);
+ --rm-hierarchy-primary-rim:var(--rm-premium-selected-rim);
+ --rm-hierarchy-primary-face:var(--rm-premium-selected-face);
+ --rm-hierarchy-cleared-rim:linear-gradient(155deg,var(--rm-secondary-complete-edge),var(--p95-bg));
+ --rm-hierarchy-cleared-face:var(--rm-secondary-complete-face);
+ --rm-hierarchy-cleared-edge:var(--rm-secondary-complete-edge);
+ --rm-hierarchy-locked-face:var(--rm-hierarchy-quiet-face);
+ --rm-hierarchy-muted:var(--rm-premium-ink);
+ --rm-hierarchy-hud:color-mix(in srgb,var(--p95-bg) 90%,transparent);
+}
+:root[data-edition="core"][data-skin="royal"] {
+ --rm-hierarchy-quiet-rim:linear-gradient(155deg,#9b8054,#4b3a28 65%,#89704b);
+ --rm-hierarchy-quiet-face:linear-gradient(155deg,#40301e,#211910 60%,#332719);
+ --rm-hierarchy-quiet-facet:#dfc28a20;
+ --rm-hierarchy-quiet-light:#ad8d5433;
+ --rm-hierarchy-quiet-edge:#b79a6266;
+ --rm-hierarchy-primary-rim:linear-gradient(155deg,#fff2c9,#d6a755 32%,#9c6228 62%,#f9d991);
+ --rm-hierarchy-primary-face:linear-gradient(155deg,#805623,#5d3918 42%,#352210 72%,#70481d);
+ --rm-hierarchy-locked-face:linear-gradient(155deg,#3c352d,#211e19);
+ --rm-hierarchy-muted:#ded0b8;
+ --rm-hierarchy-hud:#1a130ee8;
+}
+:root[data-edition="core"][data-skin="white"] {
+ --rm-hierarchy-muted:#42536a;
+ --rm-hierarchy-locked-face:linear-gradient(155deg,#e4e7eb,#d4dae0);
+ --rm-hierarchy-hud:#f4f5f7ee;
+}
