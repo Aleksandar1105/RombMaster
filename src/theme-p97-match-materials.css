@@ -46,7 +46,7 @@
 
 /* P9.10F — Royal gameplay paint; preserve canvas geometry and input. */
 @layer neonControls {
- :root[data-edition="core"][data-skin="royal"] #view-game .arena-brand {background: url('/assets/themes/royal/p98/logo.webp') center / contain no-repeat!important;filter:none!important;}
+ :root[data-edition="core"][data-skin="royal"] #view-game .arena-brand {background: url('/assets/themes/royal/p98/logo.webp') center / var(--rm-match-brand-art-size,contain) no-repeat!important;filter:none!important;}
  :root[data-edition="core"][data-skin="royal"] #view-game :is(#canvas-wrapper,#canvas) {background:transparent!important;box-shadow:none!important;}
  :root[data-edition="core"][data-skin="royal"] #view-game #canvas-wrapper {border-color:transparent!important;}
  :root[data-edition="core"][data-skin="royal"] #view-game #scoreboard .player-card {background:linear-gradient(145deg,#38291de0,#21180fdf)!important;color:#fff0d4!important;}

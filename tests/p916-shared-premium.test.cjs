@@ -115,3 +115,15 @@ test('P9.16F secondary roles use existing states without restyling the selected 
  assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
  for(const token of ['complete-ink','complete-edge','complete-face','retry-ink','toggle-off','toggle-thumb'])assert.ok(paint.includes('--rm-secondary-'+token+':'),token);
 });
+
+
+test('G.2 candidate HUD uses real turn/control states and the existing Royal brand slot',()=>{
+ const hud=shared.split('/* G.2 — live candidate HUD clarity.')[1].split('/* P9.16F')[0];
+ assert.ok(hud);
+ for(const state of ['.player-card.active','data-player="two"','data-turn-kind="paused"','data-turn-kind="complete"','data-turn-kind="extra"','#undo-counter:not([hidden])',':disabled'])assert.ok(hud.includes(state),state);
+ assert.doesNotMatch(hud,/#canvas|grid-template|pointer-events|display:|(?:^|[;{])height:/);
+ assert.ok(hud.includes('background-size:var(--rm-match-brand-art-size)'));
+ assert.ok(paint.includes('--rm-match-brand-art-size:auto 200%'));
+ assert.ok(read('theme-p97-match-materials.css').includes("center / var(--rm-match-brand-art-size,contain) no-repeat"));
+ assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
+});

@@ -18,6 +18,8 @@ const finishes = Object.freeze({
   wood: Object.freeze({material:'grain', symbolWeight:.095, glow:0, frame:'round', particles:10, effect:'dust', duration:340}),
   white: Object.freeze({material:'matte', symbolWeight:.085, glow:0, frame:'round', particles:8, effect:'ripple', duration:280}),
 });
+// G.2: Royal board optics are cosmetic and shared by match and preview.
+const royalBoardPaint=Object.freeze({wash:'14',ghost:'#e2cfab',ghostWidth:1.2,dash:2.6,dashGap:3.5,dot:'#d2bd96',dotMin:1.7,playedMin:1.4,playedMax:1.8});
 // Rarity is presentation metadata, never a purchase entitlement.
 const catalog = Object.freeze({
   neon: Object.freeze({ rarity:'Default', description:'Crystalline neon energy', effect:'Neon pulse' }),
@@ -28,7 +30,7 @@ const catalog = Object.freeze({
   white: Object.freeze({ rarity:'Rare', description:'Clean matte minimalism', effect:'Gentle ripple' }),
 });
 export const SKINS = Object.freeze(items.map(([id,name,condition,bg,x,o,dot,accent,lastMove,linePlayed,fill]) =>
-  Object.freeze({id,name,condition,fill,accent, catalog:catalog[id], finish:finishes[id], colors:Object.freeze({...CONSTANTS.COLORS,bg,x,o,dot,lastMove,linePlayed,glow:lastMove,lineActive:dot})})));
+  Object.freeze({id,name,condition,fill,accent, catalog:catalog[id], finish:finishes[id], ...(id==='royal'?{boardPaint:royalBoardPaint}:{}), colors:Object.freeze({...CONSTANTS.COLORS,bg,x,o,dot,lastMove,linePlayed,glow:lastMove,lineActive:dot})})));
 
 // Seasonal previews are separate from the six progression skins. No client-side sales/grants.
 const seasonalItems = [

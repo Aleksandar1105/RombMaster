@@ -90,6 +90,7 @@ export class Renderer {
   draw(board, lastMove, previewMove = null) {
     const skin = this.skin || activeSkin();
     const colors = skin.colors;
+    const optics = skin.boardPaint;
     const now = Date.now(), sweep = this.moveProgress(now);
     this.ctx.save();
     this.ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -119,7 +120,7 @@ export class Renderer {
       }
     }
     // A subtle skin-specific wash, without extra lines or grid artifacts.
-    this.ctx.fillStyle = colors.dot + (skin.id === 'royal' ? '24' : skin.id === 'neon' ? '1c' : skin.id === 'white' ? '0a' : '0c');
+    this.ctx.fillStyle = colors.dot + (optics?.wash ?? (skin.id === 'royal' ? '24' : skin.id === 'neon' ? '1c' : skin.id === 'white' ? '0a' : '0c'));
     for (let r = 0; r < board.S; r++) for (let c = 0; c < board.S; c++) {
       if (board.active(r, c)) {
         this.ctx.fillRect(dx(c), dy(r), this.CELL, this.CELL);
@@ -170,9 +171,9 @@ export class Renderer {
         this.ctx.moveTo(x1, y1); this.ctx.lineTo(x2, y2);
 
         if (isGhost) {
-            this.ctx.strokeStyle = skin.id === 'royal' ? '#c5ab80' : colors.lineActive;
-            this.ctx.lineWidth = 1;
-            this.ctx.setLineDash([1.5, Math.min(5, this.CELL / 5)]);
+            this.ctx.strokeStyle = optics?.ghost ?? (skin.id === 'royal' ? '#c5ab80' : colors.lineActive);
+            this.ctx.lineWidth = optics?.ghostWidth ?? 1;
+            this.ctx.setLineDash([optics?.dash ?? 1.5, Math.min(optics?.dashGap ?? 5, this.CELL / 5)]);
             this.ctx.stroke();
             this.ctx.setLineDash([]);
         } else {
@@ -181,7 +182,7 @@ export class Renderer {
             const after = board.owner[r]?.[c];
             const owner = before ?? after;
             const color = owner === CONSTANTS.X ? colors.x : colors.o;
-            const width = Math.max(.85, Math.min(1.6, this.CELL * .045));
+            const width = Math.max(optics?.playedMin ?? .85, Math.min(optics?.playedMax ?? 1.6, this.CELL * .045));
             this.ctx.lineWidth = width;
             this.ctx.lineCap = "round";
             this.ctx.strokeStyle = isLast ? colors.lastMove : colors.linePlayed;
@@ -255,8 +256,8 @@ export class Renderer {
     this.updateParticles();
 
     // Dots
-    this.ctx.fillStyle = colors.dot; 
-    const dotR = Math.max(1.4, Math.min(4, this.CELL * .065));
+    this.ctx.fillStyle = optics?.dot ?? colors.dot;
+    const dotR = Math.max(optics?.dotMin ?? 1.4, Math.min(4, this.CELL * .065));
     for (let r=0; r<=board.S; r++) for (let c=0; c<=board.S; c++) {
       if (board.active(r,c) || board.active(r-1,c) || board.active(r,c-1) || board.active(r-1,c-1)) {
         this.ctx.beginPath(); this.ctx.arc(dx(c), dy(r), dotR, 0, Math.PI*2); this.ctx.fill();

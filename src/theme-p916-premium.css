@@ -63,6 +63,21 @@
   --rm-match-heading-track:color-mix(in srgb,var(--p95-bg) 75%,var(--p95-edge));
 }
 
+/* G.2 — match optics, preserving the existing HUD and arena slots. */
+:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
+ --rm-match-turn-idle:var(--p95-edge);
+ --rm-match-turn-bg:var(--p95-bg);
+ --rm-match-label-ink:var(--rm-premium-ink);
+ --rm-match-muted-ink:var(--rm-premium-ink);
+}
+:root[data-edition="core"][data-skin="royal"] {
+ --rm-match-brand-art-size:auto 200%;
+ --rm-match-turn-idle:#c8c2b7;
+ --rm-match-turn-bg:#211a12;
+ --rm-match-label-ink:#fff4db;
+ --rm-match-muted-ink:#e0d1b8;
+}
+
 /* P9.16D.2 — board separation paint only. */
 :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) {
  --rm-board-separation-center:color-mix(in srgb,var(--p95-bg) 90%,transparent);

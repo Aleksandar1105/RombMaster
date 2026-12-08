@@ -29,9 +29,9 @@ function fakeCanvas() {
     save(){stack.push({lineWidth:this.lineWidth,strokeStyle:this.strokeStyle,fillStyle:this.fillStyle,shadowBlur:this.shadowBlur});},
     restore(){Object.assign(this,stack.pop());},
     beginPath(){pts=[];},moveTo(x,y){pts.push([x,y]);},lineTo(x,y){pts.push([x,y]);},
-    stroke(){strokes.push({pts:pts.slice(),style:this.strokeStyle,width:this.lineWidth});},
+    stroke(){strokes.push({pts:pts.slice(),style:this.strokeStyle,width:this.lineWidth,dash:[...(this.dash||[])]});},
     fill(){fills.push('path');},fillRect(...args){fills.push('rect');},clearRect(...args){clears.push(args);},setTransform(){},translate(){},
-    arc(){},arcTo(){},rect(){},clip(){},closePath(){},bezierCurveTo(){},setLineDash(){},
+    arc(){},arcTo(){},rect(){},clip(){},closePath(){},bezierCurveTo(){},setLineDash(dash){this.dash=dash;},
     createLinearGradient(...coords){return {coords,stops:[],addColorStop(at,color){this.stops.push([at,color]);}};}
   };
   return {width:320,height:320,getContext:(type,options)=>{contexts.push({type,options});return ctx;},strokes,fills,clears,contexts};
@@ -90,4 +90,28 @@ test('P4.3 moving highlight uses one stroke and never replaces a mixed-owner edg
   assert.equal(target().length,1);assert.equal(target()[0].width,1);
   assert.deepEqual(Array.from(target()[0].style.coords),[130,129.5,130,130.5]);
   assert.equal(target()[0].style.stops.length,4);
+});
+
+
+test('G.2 Royal legal edges gain contrast without changing free moves, Neon or shared boundaries',async()=>{
+ const {Renderer,Board,skins}=await load();
+ for(const size of [4,6,8,10])for(const id of ['royal','neon']){
+  const skin=skins.find(s=>s.id===id),canvas=fakeCanvas(),r=new Renderer(canvas,skin),board=new Board(size);
+  r.CELL=30;r.offX=r.offY=10;
+  const snapshot=JSON.stringify(board),free=board.getFreeMoves();
+  r.draw(board,null);
+  assert.equal(JSON.stringify(board),snapshot);
+  const ghosts=canvas.strokes.filter(s=>s.dash.length);
+  assert.equal(ghosts.length,free.length,id+size);
+  for(const move of free){
+   const x=10+move.c*30,y=10+move.r*30;
+   const pts=[[x,y],[x+(move.t==='h'?30:0),y+(move.t==='v'?30:0)]];
+   const edges=ghosts.filter(s=>JSON.stringify(s.pts)===JSON.stringify(pts));
+   assert.equal(edges.length,1,id+size);
+   assert.equal(edges[0].style,id==='royal'?'#e2cfab':skin.colors.lineActive);
+   assert.equal(edges[0].width,id==='royal'?1.2:1);
+   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[2.6,3.5]:[1.5,5]);
+  }
+  assert.equal(canvas.strokes.filter(s=>s.dash.length).length,free.length);
+ }
 });
