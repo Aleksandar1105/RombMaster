@@ -10,7 +10,15 @@ test('P1.12d verified WebP artwork is bundled offline',()=>{
  assert.equal(bytes.subarray(8,12).toString(),'WEBP');
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'4f3448c8d2bfbdb50b240ed1c0813b16d74aeae9fe935e8032b3a353c8632a03');
  assert.match(read('src/index.html'),/href="\/assets\/premium\/master\/neon-arena-v2\.webp" media="\(orientation:portrait\)"/);
- assert.match(read('src/main.js'),/const decoded=\[background,arena,wordmark\]/);
+ // G.1 pre-decodes the complete active Home, including Royal icons and fonts.
+ const startup=read('src/main.js').split('// Core launch: initialize the full UI and assets before revealing it.')[1];
+ assert.ok(startup);
+ assert.match(startup,/arena\.src=[^\n]*\/assets\/premium\/master\/neon-arena-v2\.webp/);
+ assert.match(startup,/const decoded=\[background,arena,wordmark,\.\.\.homeImages,\.\.\.royalIcons\]\.filter\(Boolean\)\.map\(img=>\{/);
+ assert.match(startup,/return img\.decode\(\)/);
+ assert.match(startup,/if\(document\.fonts\?\.ready\)decoded\.push\(document\.fonts\.ready\)/);
+ assert.match(startup,/Promise\.all\(decoded\)\.then\(\(\)=>reveal\(true\),\(\)=>reveal\(false\)\)/);
+ assert.match(startup,/const fallback=setTimeout\(\(\)=>reveal\(false\),2000\)/);
 });
 test('P1.12d one scene podium follows the Core portrait hero while other skins retain their artwork',()=>{
  const css=read('src/neon-screens.css').split('/* P1.12d —')[1]?.split('/* P1.12e.1 —')[0];
