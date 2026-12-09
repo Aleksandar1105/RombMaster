@@ -108,9 +108,9 @@ test('G.2 Royal legal edges gain contrast without changing free moves, Neon or s
    const pts=[[x,y],[x+(move.t==='h'?30:0),y+(move.t==='v'?30:0)]];
    const edges=ghosts.filter(s=>JSON.stringify(s.pts)===JSON.stringify(pts));
    assert.equal(edges.length,1,id+size);
-   assert.equal(edges[0].style,id==='royal'?'#e2cfab':skin.colors.lineActive);
-   assert.equal(edges[0].width,id==='royal'?1.2:1);
-   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[2.6,3.5]:[1.5,5]);
+   assert.equal(edges[0].style,id==='royal'?'#f2dfbb':skin.colors.lineActive);
+   assert.equal(edges[0].width,id==='royal'?1.4:1);
+   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[3,3.5]:[1.5,5]);
   }
   assert.equal(canvas.strokes.filter(s=>s.dash.length).length,free.length);
  }
