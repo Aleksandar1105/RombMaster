@@ -28,3 +28,29 @@ test('P1.12c logo trace and header use cyan-magenta while keeping X/O marks unch
  assert.match(intro,/:is\(#premium-home-progress,\.play-row,\.mode-grid,[^}]*\{\s*animation:none!important;opacity:1!important;will-change:auto;\s*pointer-events:none!important;/);
  assert.doesNotMatch(intro,/animation:rm-intro-ui\b/);
 });
+
+test('G.7 Royal moving traces use smaller blur while retaining shared startup timing and Neon defaults',()=>{
+ const intro=read('src/neon-p1-home.css');
+ const g7=intro.split('/* G.7 Royal:')[1]?.split('@keyframes rm-trace-draw')[0];
+ assert.ok(g7);
+ const rules=[...g7.matchAll(/(:root[^{]+)\{([^}]+)\}/g)];
+ assert.equal(rules.length,3);
+ for(const [,selector,body] of rules){
+  assert.match(selector,/\[data-edition="core"\]\[data-skin="royal"\]\[data-rm-ready="1"\]\[data-rm-intro="1"\]/);
+  assert.match(selector,/#home-hub:not\(\[hidden\]\) #premium-hero-stage:not\(\[hidden\]\)/);
+  assert.match(body,/^\s*filter:drop-shadow\(0 0 [34]px [^;]+\);\s*$/);
+ }
+ assert.match(intro,/animation:rm-trace-draw 1\.12s linear \.23s both!important;filter:drop-shadow\(0 0 7px currentColor\)/);
+ assert.match(intro,/filter:drop-shadow\(0 0 12px var\(--rm-intro-light-a,#6cefff\)\);animation:rm-trace-dot-a 1\.35s linear both!important/);
+ assert.match(intro,/filter:drop-shadow\(0 0 12px var\(--rm-intro-light-b,#f15be5\)\);animation:rm-trace-dot-b 1\.35s linear both!important/);
+});
+test('G.7 Royal Daily backing applies only to visible playable canvas and paint tokens stay isolated',()=>{
+ const ui=read('src/ui-p916-premium.css'),theme=read('src/theme-p916-premium.css'),html=read('src/index.html');
+ const g7=ui.split('/* G.7 — Royal Daily:')[1];
+ assert.ok(g7);
+ assert.match(g7,/:root\[data-edition="core"\]\[data-skin="royal"\] #daily-modal:not\(\[hidden\]\):not\(\[data-stage="3"\]\) \.daily-canvas-shell:has\(> #daily-canvas:not\(\[hidden\]\)\)/);
+ assert.match(g7,/background:radial-gradient\(ellipse at center,#17110def 0%,#21160ce0 54%,#21160c44 76%,transparent 90%\)!important/);
+ assert.doesNotMatch(g7,/grid-template|pointer-events:|transform:|width:|height:|display:|visibility:/);
+ assert.match(html,/<div class="daily-canvas-shell"><canvas id="daily-canvas"/);
+ assert.match(theme,/:root\[data-edition="core"\]\[data-skin="neon"\] #home-hub\[data-vault-home-preview="royal"\],\s*:root\[data-edition="core"\]\[data-skin="royal"\]\s*\{[^}]*--rm-hierarchy-primary-face:linear-gradient\(155deg,#9b6a2c,#70481f 42%,#402810 72%,#825522\);[^}]*--rm-hierarchy-muted:#f0e3cd;/);
+});
