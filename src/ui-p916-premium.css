@@ -479,3 +479,14 @@
   :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #menu-page:not([hidden]) > #comfort-settings:not([hidden]) input[type="checkbox"],:root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #menu-page:not([hidden]) > #comfort-settings:not([hidden]) input[type="checkbox"]::after {transition:none!important;animation:none!important;}
  }
 }
+
+/* G.7 — Royal Daily: local optical backing only while the playable canvas is visible.
+   Keep summary/result, pointer coordinates, board geometry and all other themes unchanged. */
+@layer rmSharedPremium {
+ :root[data-edition="core"][data-skin="royal"] #daily-modal:not([hidden]):not([data-stage="3"]) .daily-canvas-shell:has(> #daily-canvas:not([hidden])) {
+  background:radial-gradient(ellipse at center,#17110def 0%,#21160ce0 54%,#21160c44 76%,transparent 90%)!important;
+ }
+ :root[data-edition="core"][data-skin="royal"] #daily-modal:not([hidden]) #daily-canvas:not([hidden]) {
+  background:transparent!important;
+ }
+}
