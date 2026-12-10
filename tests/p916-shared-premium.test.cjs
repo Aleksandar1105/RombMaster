@@ -106,8 +106,15 @@ test('P9.16E shares entry motion and preserves neutral completed-match presentat
 
 
 test('P9.16F secondary roles use existing states without restyling the selected skin artwork',()=>{
- const f=shared.split('/* P9.16F')[1];
- assert.ok(f);
+ const section=shared.split('/* P9.16F')[1];
+ assert.ok(section);
+ // G.7 is a separately guarded, Royal-only optical exception. Keep the
+ // original P9.16F restrictions intact, and validate the entire exception.
+ const marker='/* G.7 — Royal Daily:';
+ const parts=section.split(marker);
+ assert.equal(parts.length,2,'one explicit G.7 boundary');
+ const [f,g7]=parts;
+ assert.match(g7,/^[^*]*\*\/\s*@layer rmSharedPremium\s*\{\s*:root\[data-edition="core"\]\[data-skin="royal"\] #daily-modal:not\(\[hidden\]\):not\(\[data-stage="3"\]\) \.daily-canvas-shell:has\(> #daily-canvas:not\(\[hidden\]\)\)\s*\{\s*background:radial-gradient\(ellipse at center,#17110def 0%,#21160ce0 54%,#21160c44 76%,transparent 90%\)!important;\s*\}\s*:root\[data-edition="core"\]\[data-skin="royal"\] #daily-modal:not\(\[hidden\]\) #daily-canvas:not\(\[hidden\]\)\s*\{\s*background:transparent!important;\s*\}\s*\}\s*$/);
  for(const id of ['daily-modal','daily-feedback','rm-daily-earned','comfort-settings','help-modal','tutorial-step-text','skin-equip','skin-detail-panel','rm-vault-hud'])assert.ok(f.includes('#'+id),id);
  for(const state of ['data-stage="3"','data-result="victory"','data-result="defeat"','data-tutorial-step="4"','data-practice-won="true"','input:checked','data-vault-equipped="true"',':disabled',':focus-visible','prefers-reduced-motion:reduce'])assert.ok(f.includes(state),state);
  for(const id of ['skin-page-prev','skin-page-next','skin-detail-prev','skin-detail-next','skin-home-preview','skin-effect-preview','skin-victory-preview','tutorial-play'])assert.ok(shared.includes('#'+id),id);
