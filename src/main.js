@@ -2175,11 +2175,11 @@ const drawDaily = () => {
     }, dailyPuzzle.board.S);
     dailyRenderer.draw(dailyPuzzle.board, dailyLastMove);
 };
-const stopDailyEffects = () => {
+const stopDailyEffects = (resetLastMove = true) => {
     if (dailyEffectFrame !== null) cancelAnimationFrame(dailyEffectFrame);
     dailyEffectFrame = null;
     dailyRenderer.particles = [];
-    dailyLastMove = null;
+    if (resetLastMove) dailyLastMove = null;
     Game.stopCosmeticSound();
 };
 const animateDaily = move => {
@@ -2382,7 +2382,7 @@ document.addEventListener('visibilitychange', () => {
     arcade?.activity();
     if (document.hidden) {
         stopSkinPreview();
-        stopDailyEffects();
+        stopDailyEffects(false);
     } else if (el('skin-page').hidden === false && el('menu-page').hidden === false) showSkinPreview();
 });
 window.addEventListener('pagehide', () => {Game.setActive('page', false);arcade?.activity();});
@@ -2390,7 +2390,7 @@ window.addEventListener('pageshow', () => {Game.setActive('page', true);arcade?.
 Native.onStateChange(({ isActive }) => {
     Game.setActive('native', isActive);
     arcade?.activity();
-    if (!isActive) { stopSkinPreview(); stopDailyEffects(); }
+    if (!isActive) { stopSkinPreview(); stopDailyEffects(false); }
     else if (el('skin-page').hidden === false && el('menu-page').hidden === false) showSkinPreview();
 });
 Game.setActive('visibility', !document.hidden);
