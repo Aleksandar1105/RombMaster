@@ -22,19 +22,19 @@ async function load() {
     skins:[...get('skins.js').namespace.SKINS,...get('skins.js').namespace.SEASONAL_SKINS,...get('skins.js').namespace.PRESTIGE_SKINS]};
 }
 function fakeCanvas() {
-  const strokes=[], fills=[], clears=[], contexts=[];
+  const strokes=[], fills=[], clears=[], contexts=[], pathFills=[];
   let pts=[];
   const stack=[];
   const ctx={
-    save(){stack.push({lineWidth:this.lineWidth,strokeStyle:this.strokeStyle,fillStyle:this.fillStyle,shadowBlur:this.shadowBlur,dash:[...(this.dash||[])]});},
+    save(){stack.push({lineWidth:this.lineWidth,strokeStyle:this.strokeStyle,fillStyle:this.fillStyle,shadowBlur:this.shadowBlur,lineCap:this.lineCap,dash:[...(this.dash||[])]});},
     restore(){Object.assign(this,stack.pop());},
     beginPath(){pts=[];},moveTo(x,y){pts.push([x,y]);},lineTo(x,y){pts.push([x,y]);},
-    stroke(){strokes.push({pts:pts.slice(),style:this.strokeStyle,width:this.lineWidth,dash:[...(this.dash||[])]});},
-    fill(){fills.push('path');},fillRect(...args){fills.push('rect');},clearRect(...args){clears.push(args);},setTransform(){},translate(){},
+    stroke(){strokes.push({pts:pts.slice(),style:this.strokeStyle,width:this.lineWidth,cap:this.lineCap,dash:[...(this.dash||[])]});},
+    fill(){fills.push('path');pathFills.push({pts:pts.slice(),style:this.fillStyle});},fillRect(...args){fills.push('rect');},clearRect(...args){clears.push(args);},setTransform(){},translate(){},
     arc(){},arcTo(){},rect(){},clip(){},closePath(){},bezierCurveTo(){},setLineDash(dash){this.dash=dash;},
     createLinearGradient(...coords){return {coords,stops:[],addColorStop(at,color){this.stops.push([at,color]);}};}
   };
-  return {width:320,height:320,getContext:(type,options)=>{contexts.push({type,options});return ctx;},strokes,fills,clears,contexts};
+  return {width:320,height:320,getContext:(type,options)=>{contexts.push({type,options});return ctx;},strokes,fills,clears,contexts,pathFills};
 }
 test('all sixteen arena previews preserve one centered two-color line in both directions',async()=>{
   const {Renderer,Board,skins}=await load();
@@ -108,9 +108,10 @@ test('G.2 Royal legal edges gain contrast without changing free moves, Neon or s
    const pts=[[x,y],[x+(move.t==='h'?30:0),y+(move.t==='v'?30:0)]];
    const edges=ghosts.filter(s=>JSON.stringify(s.pts)===JSON.stringify(pts));
    assert.equal(edges.length,1,id+size);
-   assert.equal(edges[0].style,id==='royal'?'#fff1d4':skin.colors.lineActive);
-   assert.equal(edges[0].width,id==='royal'?1.9:1);
-   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[4,3]:[1.5,5]);
+   assert.equal(edges[0].style,id==='royal'?'#c5ad86':skin.colors.lineActive);
+   assert.equal(edges[0].width,id==='royal'?1.25:1);
+   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[2,5]:[1.5,5]);
+   if(id==='royal') assert.equal(edges[0].cap,'butt');
   }
   assert.equal(canvas.strokes.filter(s=>s.dash.length).length,free.length);
   // Every legal edge, once played, uses one solid stroke; shared geometry is unchanged.
@@ -129,5 +130,35 @@ test('G.2 Royal legal edges gain contrast without changing free moves, Neon or s
    assert.equal(played[0].width,id==='royal'?2.1:Math.max(.85,Math.min(1.6,30*.045)));
    board[move.t][move.r][move.c]=false;
   }
+ }
+});
+
+
+test('G.7.3 persistent last-move marker uses package paint without another edge or board mutation',async()=>{
+ const {Renderer,Board,skins}=await load();
+ for(const skin of skins)for(const size of [4,6,8,10])for(const cell of [14,30]){
+  const canvas=fakeCanvas(),r=new Renderer(canvas,skin),board=new Board(size);
+  r.CELL=cell;r.offX=r.offY=10;r.premiumMatch=true;
+  const free=board.getFreeMoves();
+  const moves=[free.find(m=>m.t==='h'),free.find(m=>m.t==='v')];
+  const radius=Math.min(3.5,cell*.105),offset=radius+Math.min(3,cell*.1);
+  const marker=(m,scale)=>{const x=10+m.c*cell+(m.t==='h'?cell/2:offset),y=10+m.r*cell+(m.t==='v'?cell/2:offset),a=radius*scale;return [[x,y-a],[x+a,y],[x,y+a],[x-a,y]];};
+  const found=(m,scale)=>canvas.pathFills.filter(f=>JSON.stringify(f.pts)===JSON.stringify(marker(m,scale)));
+  const draw=m=>{canvas.strokes.length=0;canvas.pathFills.length=0;r.draw(board,m);};
+  for(const m of moves){assert.ok(m);draw(m);assert.equal(found(m,1).length,0);board[m.t][m.r][m.c]=true;}
+  const snapshot=JSON.stringify(board);draw(null);const count=canvas.strokes.length;
+  for(const [i,m] of moves.entries()){
+   r.animateMove(m,0);if(r.moveEffect)r.moveEffect.born=Date.now()-1000;
+   draw(m);assert.equal(r.moveEffect,null);assert.equal(canvas.strokes.length,count);
+   assert.equal(found(m,1).length,1);assert.equal(found(m,1)[0].style,skin.colors.bg);
+   assert.equal(found(m,.68).length,1);assert.equal(found(m,.68)[0].style,skin.boardPaint?.lastMarker??skin.colors.lastMove);
+   assert.equal(found(moves[1-i],1).length,0);assert.equal(JSON.stringify(board),snapshot);
+  }
+  // Even the final capture's mixed-owner boundary retains its one-pixel gradient.
+  const m=moves[0];board.owner[m.r-1][m.c]=0;board.owner[m.r][m.c]=1;
+  draw(m);const x=10+m.c*cell,y=10+m.r*cell;
+  const edge=canvas.strokes.filter(s=>JSON.stringify(s.pts)===JSON.stringify([[x,y],[x+cell,y]]));
+  assert.equal(edge.length,1);assert.equal(edge[0].width,1);assert.equal(edge[0].style.stops.length,4);
+  assert.equal(found(m,1).length,1);draw(null);assert.equal(found(m,1).length,0);
  }
 });
