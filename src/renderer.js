@@ -171,11 +171,14 @@ export class Renderer {
         this.ctx.moveTo(x1, y1); this.ctx.lineTo(x2, y2);
 
         if (isGhost) {
+            this.ctx.save();
+            if (optics?.ghostCap) this.ctx.lineCap = optics.ghostCap;
             this.ctx.strokeStyle = optics?.ghost ?? (skin.id === 'royal' ? '#c5ab80' : colors.lineActive);
             this.ctx.lineWidth = optics?.ghostWidth ?? 1;
             this.ctx.setLineDash([optics?.dash ?? 1.5, Math.min(optics?.dashGap ?? 5, this.CELL / 5)]);
             this.ctx.stroke();
             this.ctx.setLineDash([]);
+            this.ctx.restore();
         } else {
             const isLast = lastMove && lastMove.t === type && lastMove.r === r && lastMove.c === c;
             const before = type === 'h' ? board.owner[r - 1]?.[c] : board.owner[r]?.[c - 1];
@@ -263,6 +266,37 @@ export class Renderer {
         this.ctx.beginPath(); this.ctx.arc(dx(c), dy(r), dotR, 0, Math.PI*2); this.ctx.fill();
       }
     }
+    this.drawLastMoveMarker(board,lastMove,skin);
+  }
+
+  // G.7.3: a persistent cosmetic last-move marker, independent of ownership
+  // and optional motion. It sits beside the midpoint, never on a shared edge.
+  drawLastMoveMarker(board, move, skin) {
+    if (!move || !Number.isInteger(move.r) || !Number.isInteger(move.c)) return;
+    const {t,r,c} = move;
+    if (t !== 'h' && t !== 'v') return;
+    if (!board[t]?.[r]?.[c] || !board.active(r,c) ||
+        !(t === 'h' ? board.active(r-1,c) : board.active(r,c-1))) return;
+    const radius = Math.min(3.5, this.CELL * .105);
+    if (!(radius > 0)) return;
+    const offset = radius + Math.min(3, this.CELL * .1);
+    const x = this.offX + c * this.CELL + (t === 'h' ? this.CELL / 2 : offset);
+    const y = this.offY + r * this.CELL + (t === 'v' ? this.CELL / 2 : offset);
+    const diamond = (size, color) => {
+      this.ctx.fillStyle = color;
+      this.ctx.beginPath();
+      this.ctx.moveTo(x,y-size);
+      this.ctx.lineTo(x+size,y);
+      this.ctx.lineTo(x,y+size);
+      this.ctx.lineTo(x-size,y);
+      this.ctx.closePath();
+      this.ctx.fill();
+    };
+    this.ctx.save();
+    this.ctx.shadowBlur = 0;
+    diamond(radius,skin.colors.bg);
+    diamond(radius*.68,skin.boardPaint?.lastMarker ?? skin.colors.lastMove);
+    this.ctx.restore();
   }
 
   // One symbol renderer is shared by gameplay, previews and the catalog.
