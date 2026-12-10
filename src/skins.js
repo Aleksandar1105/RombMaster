@@ -19,7 +19,7 @@ const finishes = Object.freeze({
   white: Object.freeze({material:'matte', symbolWeight:.085, glow:0, frame:'round', particles:8, effect:'ripple', duration:280}),
 });
 // G.2: Royal board optics are cosmetic and shared by match and preview.
-const royalBoardPaint=Object.freeze({wash:'14',ghost:'#f2dfbb',ghostWidth:1.4,dash:3,dashGap:3.5,dot:'#d2bd96',dotMin:1.7,playedMin:1.4,playedMax:1.8});
+const royalBoardPaint=Object.freeze({wash:'08',ghost:'#fff1d4',ghostWidth:1.9,dash:4,dashGap:3,dot:'#e0cba5',dotMin:1.9,playedMin:2.1,playedMax:2.5});
 // Rarity is presentation metadata, never a purchase entitlement.
 const catalog = Object.freeze({
   neon: Object.freeze({ rarity:'Default', description:'Crystalline neon energy', effect:'Neon pulse' }),
