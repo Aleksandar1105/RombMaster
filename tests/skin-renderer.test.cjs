@@ -162,3 +162,33 @@ test('G.7.3 persistent last-move marker uses package paint without another edge 
   assert.equal(found(m,1).length,1);draw(null);assert.equal(found(m,1).length,0);
  }
 });
+
+
+test('G.7.3 Daily pause preserves the last move but new puzzle and close clear it',()=>{
+ const main=fs.readFileSync(path.resolve(__dirname,'../src/main.js'),'utf8');
+ const start=main.indexOf('const stopDailyEffects = ');
+ const end=main.indexOf('const animateDaily = ',start);
+ assert.ok(start>=0&&end>start);
+ const stop=main.slice(start,end);
+ const context=vm.createContext({});
+ const result=vm.runInContext(`
+  let dailyEffectFrame=23,dailyLastMove={t:'h',r:2,c:2},sounds=0,cancelled=[];
+  const dailyRenderer={particles:[1]};
+  const Game={stopCosmeticSound(){sounds++;}};
+  const cancelAnimationFrame=id=>cancelled.push(id);
+  ${stop}
+  stopDailyEffects(false);
+  const paused={last:dailyLastMove?.t,frame:dailyEffectFrame,particles:dailyRenderer.particles.length,cancelled:cancelled[0],sounds};
+  stopDailyEffects();
+  ({paused,reset:dailyLastMove,sounds});
+ `,context);
+ assert.equal(result.paused.last,'h');
+ assert.equal(result.paused.frame,null);
+ assert.equal(result.paused.particles,0);
+ assert.equal(result.paused.cancelled,23);
+ assert.equal(result.paused.sounds,1);
+ assert.equal(result.reset,null);
+ assert.equal(result.sounds,2);
+ assert.equal(main.split('stopDailyEffects(false)').length,3);
+ assert.equal(main.split('stopDailyEffects();').length,3);
+});
