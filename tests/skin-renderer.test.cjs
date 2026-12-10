@@ -108,10 +108,26 @@ test('G.2 Royal legal edges gain contrast without changing free moves, Neon or s
    const pts=[[x,y],[x+(move.t==='h'?30:0),y+(move.t==='v'?30:0)]];
    const edges=ghosts.filter(s=>JSON.stringify(s.pts)===JSON.stringify(pts));
    assert.equal(edges.length,1,id+size);
-   assert.equal(edges[0].style,id==='royal'?'#f2dfbb':skin.colors.lineActive);
-   assert.equal(edges[0].width,id==='royal'?1.4:1);
-   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[3,3.5]:[1.5,5]);
+   assert.equal(edges[0].style,id==='royal'?'#fff1d4':skin.colors.lineActive);
+   assert.equal(edges[0].width,id==='royal'?1.9:1);
+   assert.deepEqual(Array.from(edges[0].dash),id==='royal'?[4,3]:[1.5,5]);
   }
   assert.equal(canvas.strokes.filter(s=>s.dash.length).length,free.length);
+  // Every legal edge, once played, uses one solid stroke; shared geometry is unchanged.
+  for(const move of [free.find(m=>m.t==='h'),free.find(m=>m.t==='v')]){
+   assert.ok(move,id+size);
+   const x=10+move.c*30,y=10+move.r*30;
+   const pts=[[x,y],[x+(move.t==='h'?30:0),y+(move.t==='v'?30:0)]];
+   board[move.t][move.r][move.c]=true;
+   const playedSnapshot=JSON.stringify(board);
+   canvas.strokes.length=0;r.draw(board,null);
+   assert.equal(JSON.stringify(board),playedSnapshot);
+   const played=canvas.strokes.filter(s=>JSON.stringify(s.pts)===JSON.stringify(pts));
+   assert.equal(played.length,1,id+size);
+   assert.equal(played[0].dash.length,0);
+   assert.equal(played[0].style,skin.colors.linePlayed);
+   assert.equal(played[0].width,id==='royal'?2.1:Math.max(.85,Math.min(1.6,30*.045)));
+   board[move.t][move.r][move.c]=false;
+  }
  }
 });
