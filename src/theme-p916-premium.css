@@ -28,8 +28,8 @@
 }
 :root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"],
 :root[data-edition="core"][data-skin="royal"] {
-  --rm-premium-rim:linear-gradient(165deg,#fff0c4,#b68b4d 28%,#74502c 67%,#dfbd81);
-  --rm-premium-face:linear-gradient(150deg,#5a402c,#382818 28%,#211910 56%,#18120d 77%,#51391f);
+  --rm-premium-rim:linear-gradient(165deg,#d7ba87,#9a7545 28%,#61462b 67%,#bb9661);
+  --rm-premium-face:linear-gradient(150deg,#493522,#302217 28%,#1d160f 56%,#15100c 77%,#38291c);
   --rm-premium-ink:#fff8e9;
   --rm-premium-light:#cfab70;
   --rm-premium-edge:#ffe9beaa;
@@ -37,7 +37,7 @@
   --rm-premium-icon:#ffe7ad;
   --rm-premium-focus:#fff2c6;
   --rm-premium-selected-rim:linear-gradient(165deg,#fff8dd,#f6d17c 31%,#aa7333 65%,#ffe2a0);
-  --rm-premium-selected-face:linear-gradient(150deg,#ab803d,#805823 28%,#513619 58%,#3d2911 77%,#9c6d30);
+  --rm-premium-selected-face:linear-gradient(150deg,#bc8f46,#93652b 28%,#65431c 58%,#422d14 77%,#ab7936);
   --rm-premium-selected-light:#f5cb79;
   --rm-premium-selected-edge:#fff2c8;
   --rm-premium-selected-facet:#fff2c877;
@@ -85,6 +85,13 @@
  --rm-board-separation-center:color-mix(in srgb,var(--p95-bg) 90%,transparent);
  --rm-board-separation-mid:color-mix(in srgb,var(--p95-bg) 75%,transparent);
  --rm-board-separation-edge:color-mix(in srgb,var(--p95-bg) 50%,transparent);
+}
+
+/* G.7.2 — Royal package optics; existing shared board wrapper consumes these. */
+:root[data-edition="core"][data-skin="royal"] {
+ --rm-board-separation-center:#100c08f5;
+ --rm-board-separation-mid:#100c08e0;
+ --rm-board-separation-edge:#100c0899;
 }
 
 /* P9.16D.3 — live capture paint only; timing and ownership remain shared. */
