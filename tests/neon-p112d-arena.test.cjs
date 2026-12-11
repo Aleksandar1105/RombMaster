@@ -29,7 +29,16 @@ test('P1.12d one scene podium follows the Core portrait hero while other skins r
  assert.match(css,/width:min\(100%,120cqh\)/);
  assert.match(css,/aspect-ratio:3 \/ 2/);
  assert.match(css,/\.rm-logo-pedestal \{display:none !important/);
- assert.match(css,/animation:rm-v2-scene-in \.45s ease-out 2\.12s both/);
+ // G.8: the scene begins with the Home reveal and settles before the curtain.
+ const scene=css.match(/\[data-rm-intro="1"\][^\n]*#premium-hero-stage:not\(\[hidden\]\)::before \{animation:rm-v2-scene-in (\.\d+)s ease-out (\d+\.\d+)s both;\}/);
+ assert.ok(scene,'scene animation must remain scoped to the intro hero');
+ assert.equal(Number(scene[1]),0.30);
+ assert.equal(Number(scene[2]),1.05);
+ const curtain=read('src/neon-p1-home.css').match(/animation:rm-intro-backdrop (\.\d+)s ease-out (\d+\.\d+)s both!important/);
+ assert.ok(curtain);
+ assert.equal(Number(scene[2]),Number(curtain[2]));
+ assert.ok(Number(scene[1])<Number(curtain[1]));
+ assert.match(css,/@keyframes rm-v2-scene-in \{from \{opacity:0;\} to \{opacity:1;\}\}/);
  assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
  assert.doesNotMatch(css,/https?:|#view-game|#menu-page|grid-template/);
  assert.match(read('src/skin-store-compact.css'),/neon-home-h6\.webp/);

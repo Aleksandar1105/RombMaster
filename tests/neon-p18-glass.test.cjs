@@ -11,7 +11,15 @@ test('P1.8 glass has real facets, beveled highlights and a readable dark face',(
  assert.match(css,/inset 0 1\.5px 0 var\(--glass-edge\),inset 0 -1\.5px 0 var\(--glass-edge\)/);
  assert.match(css,/--face:linear-gradient\(152deg,#193448/);
  assert.match(css,/--glass-light:#e77aff/);
- assert.match(css,/\.mode-grid > button:is\(\[data-page="career-page"\],#home-skin-store\)/);
+ // G.8: Career moved to the first row; material must follow the real
+ // action, not its historical parent. Keep both violet secondary roles.
+ const violet=css.match(/:is\(\.play-row,\.mode-grid\) > button:is\(\[data-page="career-page"\],#home-skin-store\):not\(\[hidden\]\) \{([^}]+)\}/);
+ assert.ok(violet,'both rows must share the Career / Skin Store material');
+ assert.match(violet[1],/--rim:[\s\S]*?#a34df5 25%,#6735ac 66%,#f15be5 100%/);
+ assert.match(violet[1],/--face:linear-gradient\(152deg,#442867/);
+ assert.match(violet[1],/--glass-light:#e77aff/);
+ assert.match(violet[1],/--glass-facet:#edc9ff55/);
+ assert.match(violet[1],/--glass-edge:#f5d9ffb8/);
 });
 
 test('P1.8 exterior glow is applied outside clipped buttons without modifying geometry',()=>{
