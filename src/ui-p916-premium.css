@@ -490,3 +490,37 @@
   background:transparent!important;
  }
 }
+
+/* G.7.4 — turn contrast: one paint treatment for all Core packages.
+   The existing live .active class and turn-kind remain authoritative.
+   No new element, geometry, layout animation or input state. */
+@layer rmSharedPremium {
+ :root[data-edition="core"][data-skin] #view-game.active-view #scoreboard #p1-card {--rm-turn-card-ink:var(--skin-x,#fb7185);}
+ :root[data-edition="core"][data-skin] #view-game.active-view #scoreboard #p2-card {--rm-turn-card-ink:var(--skin-o,#22d3ee);}
+ :root[data-edition="core"][data-skin] #view-game.active-view #scoreboard .player-card {
+  transition:none!important;animation:none!important;
+ }
+ :root[data-edition="core"][data-skin] #view-game.active-view #scoreboard .player-card:not(.active),
+ :root[data-edition="core"][data-skin] #view-game.active-view:has(#turn-status:is([data-turn-kind="paused"],[data-turn-kind="complete"])) #scoreboard .player-card {
+  filter:saturate(.6) brightness(.78)!important;
+ }
+ :root[data-edition="core"][data-skin] #view-game.active-view:not(:has(#turn-status:is([data-turn-kind="paused"],[data-turn-kind="complete"]))) #scoreboard .player-card.active {
+  filter:none!important;
+  box-shadow:inset 0 0 0 2px var(--rm-turn-card-ink),inset 0 -4px var(--rm-turn-card-ink),inset 0 0 18px color-mix(in srgb,var(--rm-turn-card-ink) 42%,transparent)!important;
+ }
+ :root[data-edition="core"][data-skin] #view-game.active-view:not(:has(#turn-status:is([data-turn-kind="paused"],[data-turn-kind="complete"]))) #scoreboard .player-card.active .p-label {
+  color:var(--rm-turn-card-ink)!important;text-shadow:none!important;
+ }
+ :root[data-edition="core"][data-skin] #view-game.active-view:not(:has(#turn-status:is([data-turn-kind="paused"],[data-turn-kind="complete"]))) #scoreboard .player-card.active::before {
+  box-shadow:inset 0 0 0 2px var(--rm-turn-card-ink),inset 0 -4px var(--rm-turn-card-ink),inset 0 0 18px color-mix(in srgb,var(--rm-turn-card-ink) 42%,transparent)!important;
+  animation:none!important;
+ }
+ :root[data-edition="core"][data-skin] #view-game.active-view #turn-status[data-player="one"] {--rm-live-turn-ink:var(--skin-x,#fb7185);}
+ :root[data-edition="core"][data-skin] #view-game.active-view #turn-status[data-player="two"] {--rm-live-turn-ink:var(--skin-o,#22d3ee);}
+ :root[data-edition="core"][data-skin] #view-game.active-view #turn-status[data-player]:not(:is([data-turn-kind="paused"],[data-turn-kind="complete"])) #turn-label {
+  color:var(--rm-live-turn-ink)!important;text-shadow:none!important;
+ }
+ @media(prefers-reduced-motion:no-preference) {
+  :root[data-edition="core"][data-skin] #view-game.active-view #scoreboard .player-card {transition:filter 160ms ease-out!important;}
+ }
+}
