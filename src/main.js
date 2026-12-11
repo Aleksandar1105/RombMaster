@@ -1,4 +1,5 @@
 import './ui-p915-navigation.css';
+import './ui-shared-dialogs.css';
 import './ui-p916-premium.css';
 import './style.css';
 import './skin-store-compact.css';

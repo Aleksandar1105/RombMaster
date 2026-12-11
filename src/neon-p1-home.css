@@ -72,7 +72,7 @@
 .rm-logo-trace {display:block!important;visibility:visible!important;animation:rm-trace-out .20s ease-out 1.05s both!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
-.rm-trace-line {stroke-dasharray:1;stroke-dashoffset:1;animation:rm-trace-draw .90s linear .15s both!important;filter:none;}
+.rm-trace-line {stroke-dasharray:1;stroke-dashoffset:1;animation:rm-trace-draw 1s linear .05s both!important;filter:none;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
 .rm-trace-dot {display:inline!important;visibility:visible!important;filter:none;animation:rm-trace-dot-a 1.05s linear both!important;}
@@ -124,8 +124,8 @@
 @keyframes rm-trace-out {from {opacity:1;}to {opacity:0;}}
 @keyframes rm-intro-backdrop {from {opacity:1;}to {opacity:0;}}
 /* Same SVG user-space endpoints as the two perimeter paths. */
-@keyframes rm-trace-dot-a {0%,14.285714%{transform:translate(0,0)}57.142857%{transform:translate(239px,-239px)}100%{transform:translate(478px,0)}}
-@keyframes rm-trace-dot-b {0%,14.285714%{transform:translate(0,0)}57.142857%{transform:translate(-239px,239px)}100%{transform:translate(-478px,0)}}
+@keyframes rm-trace-dot-a {0%,4.761905%{transform:translate(0,0)}52.380952%{transform:translate(239px,-239px)}100%{transform:translate(478px,0)}}
+@keyframes rm-trace-dot-b {0%,4.761905%{transform:translate(0,0)}52.380952%{transform:translate(-239px,239px)}100%{transform:translate(-478px,0)}}
 @keyframes rm-home-logo-rim {from {opacity:0;}to {opacity:1;}}
 @keyframes rm-home-logo-cells {from {opacity:0;}to {opacity:1;}}
 @keyframes rm-home-logo-symbols {from {opacity:0;}to {opacity:1;}}

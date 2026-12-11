@@ -127,7 +127,7 @@ test('P1.7b traces two exact perimeter halves before revealing the Home interfac
  assert.match(css,/animation:rm-trace-dot-b 1\.05s linear both/);
  assert.ok(css.includes('translate(239px,-239px)')&&css.includes('translate(-239px,239px)'));
  assert.ok(css.includes('translate(478px,0)')&&css.includes('translate(-478px,0)'));
- assert.match(css,/animation:rm-trace-draw \.90s linear \.15s both/);
+ assert.match(css,/animation:rm-trace-draw 1s linear \.05s both/);
  assert.match(css,/animation:rm-home-logo-wordmark \.35s ease-out \.85s both/);
  assert.match(css,/animation:rm-intro-backdrop \.40s ease-out 1\.05s both!important/);
  assert.match(css,/\.rm-logo-pedestal \{animation:rm-home-logo-cells/);

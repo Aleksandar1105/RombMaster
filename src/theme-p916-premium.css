@@ -214,3 +214,31 @@
  --rm-home-secondary-light:#e8bf7899;
  --rm-home-secondary-edge:#ffe7b9dd;
 }
+
+/* G.8C — confirmation/preview paint contract, no geometry or behavior. */
+:root[data-edition="core"] {
+ --rm-dialog-scrim:rgba(3,8,17,.66);
+ --rm-dialog-panel:var(--rm-premium-face,linear-gradient(155deg,#16344a,#091728 70%,#112a42));
+ --rm-dialog-edge:var(--rm-premium-edge,#67cfe9);
+ --rm-dialog-ink:var(--rm-premium-ink,#f3faff);
+ --rm-dialog-safe-rim:var(--rm-premium-rim,linear-gradient(155deg,#b5f8ff,#247a99 48%,#5cc6d6));
+ --rm-dialog-safe-face:var(--rm-premium-face,linear-gradient(155deg,#22536b,#0c253a));
+ --rm-dialog-confirm-rim:var(--rm-premium-danger-rim,linear-gradient(155deg,#ffc0c7,#a63650 60%,#fa8da1));
+ --rm-dialog-confirm-face:var(--rm-premium-danger-face,linear-gradient(155deg,#913d52,#481a2c 68%,#762c42));
+ --rm-dialog-confirm-edge:var(--rm-premium-danger-light,#ff98af);
+ --rm-dialog-confirm-ink:#fff6f7;
+ --rm-dialog-warning:#ffdf9c;--rm-dialog-warning-face:#604219;
+ --rm-dialog-focus:var(--rm-premium-focus,#f4ffff);
+ --rm-dialog-text-shadow:var(--rm-premium-text-shadow,0 1px 2px #0009);
+}
+:root[data-edition="core"][data-skin="white"] {
+ --rm-dialog-confirm-ink:#44191e;
+ --rm-dialog-warning:#744600;--rm-dialog-warning-face:#ffebbd;
+}
+:root[data-edition="core"] #home-hub[data-vault-home-preview] {
+ --rm-preview-copy:var(--p95-ink,#f3faff);
+ --rm-preview-copy-shadow:0 1px 2px #0008;
+}
+:root[data-edition="core"] #home-hub[data-vault-home-preview="white"] {
+ --rm-preview-copy:#182334;--rm-preview-copy-shadow:none;
+}

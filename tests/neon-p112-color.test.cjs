@@ -41,7 +41,7 @@ test('G.7.4 all Core moving traces use flat package paint and preserve shared st
   assert.doesNotMatch(body,/drop-shadow|blur\(/);
  }
  assert.doesNotMatch(motion,/drop-shadow|blur\(/);
- assert.match(intro,/animation:rm-trace-draw \.90s linear \.15s both!important;filter:none/);
+ assert.match(intro,/animation:rm-trace-draw 1s linear \.05s both!important;filter:none/);
  assert.match(intro,/filter:none;animation:rm-trace-dot-a 1\.05s linear both!important/);
  assert.match(intro,/filter:none;animation:rm-trace-dot-b 1\.05s linear both!important/);
  assert.match(intro,/animation:rm-intro-backdrop \.40s ease-out 1\.05s both!important/);
