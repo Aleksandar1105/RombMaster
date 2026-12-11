@@ -43,7 +43,7 @@
  /* P1.12c: violet glass accents for Career and Skin Store, matching the approved Home concept. */
  :root[data-skin="neon"][data-edition="core"] #view-menu
  #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden])
- .mode-grid > button:is([data-page="career-page"],#home-skin-store):not([hidden]) {
+ :is(.play-row,.mode-grid) > button:is([data-page="career-page"],#home-skin-store):not([hidden]) {
    --rim:radial-gradient(ellipse 45% 100% at 9% 0%,#fff0ff 0%,#e7a4ff 24%,transparent 96%),
      linear-gradient(165deg,#e9b7ff 0%,#a34df5 25%,#6735ac 66%,#f15be5 100%) !important;
    --face:linear-gradient(152deg,#442867 0%,#683a9b 24%,#382254 52%,#21143e 76%,#62318a 100%) !important;

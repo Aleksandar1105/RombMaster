@@ -450,8 +450,8 @@ document.querySelectorAll('[data-page]').forEach(button => {
         el('page-back').focus();
     };
 });
-// On the Android Core Home, Career / Profile / Skin Store form one physical
-// button row. Move the existing Profile node (never clone it) so listeners,
+// On the Core Home, two physical rows contain the six original actions.
+// Move the existing nodes (never clone them) so listeners,
 // profile data and accessible control identity remain unchanged. The complete
 // edition retains its established navigation layout.
 function arrangeCoreHomeNavigation() {
@@ -464,6 +464,20 @@ function arrangeCoreHomeNavigation() {
         typeof modeGrid.insertBefore !== 'function') return;
     modeGrid.insertBefore(profileButton, skinStoreButton);
     homeTools.hidden = true;
+    // G.8: move the existing controls, so visual, DOM and tab order agree.
+    // Retain the established legacy layout and actual Continue state.
+    const playRow = el('home-hub')?.querySelector('.play-row');
+    const careerButton = modeGrid.querySelector?.('[data-page="career-page"]');
+    const dailyButton = el('daily-open-btn');
+    const startButton = el('startBtn');
+    const continueButton = el('continueBtn');
+    if (!playRow || !careerButton || !dailyButton || !startButton || !continueButton ||
+        typeof playRow.insertBefore !== 'function' ||
+        startButton.parentNode !== playRow || continueButton.parentNode !== playRow ||
+        dailyButton.parentNode !== playRow || careerButton.parentNode !== modeGrid) return;
+    playRow.insertBefore(careerButton, startButton);
+    playRow.insertBefore(continueButton, null);
+    modeGrid.insertBefore(dailyButton, profileButton);
 }
 arrangeCoreHomeNavigation();
 // P1.6: start light feedback at pointer-down; click stays instantaneous.
@@ -2396,6 +2410,7 @@ Native.onStateChange(({ isActive }) => {
 Game.setActive('visibility', !document.hidden);
 
 Native.onBack(() => {
+    if (document.documentElement?.dataset?.rmIntro==='1') return;
     if (closeHomePreview()) return;
     if (confirmDialog.isOpen()) {
         confirmDialog.close();
@@ -2446,29 +2461,46 @@ if (coreEdition) {
         if(revealed) return;
         revealed=true;
         // Optional motion must never prevent the initialized Home from becoming visible.
-        let allowIntro=false;
+        let allowIntro=false, motionPreference;
         try {
-            allowIntro=typeof window.matchMedia==='function' &&
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches===false;
+            motionPreference=typeof window.matchMedia==='function' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)');
+            allowIntro=motionPreference?.matches===false;
         } catch { /* Unknown motion preference: skip the optional intro. */ }
         if(root.dataset.skin && allowIntro && assetsReady && !document.hidden) {
             root.dataset.rmIntro='1';
             let introTimer;
+            const hub=document.getElementById?.('home-hub');
+            const priorInert=hub?.inert;
+            if(hub) hub.inert=true;
             const onHidden=()=>{if(document.hidden)finishIntro();};
+            const onMotionChange=event=>{if(event.matches)finishIntro();};
+            const onSkip=event=>{
+                event?.preventDefault?.();
+                event?.stopImmediatePropagation?.();
+                finishIntro();
+            };
+            const onKey=event=>{
+                if(['Enter',' ','Escape'].includes(event.key))onSkip(event);
+            };
             const finishIntro=()=>{
                 if(root.dataset.rmIntro!=='1') return;
                 root.dataset.rmIntroSettled='1';
                 delete root.dataset.rmIntro;
+                if(hub) hub.inert=priorInert;
                 clearTimeout(introTimer);
-                document.removeEventListener('click',finishIntro,true);
+                document.removeEventListener('click',onSkip,true);
+                document.removeEventListener('keydown',onKey,true);
                 document.removeEventListener('visibilitychange',onHidden);
                 window.removeEventListener?.('pagehide',finishIntro);
+                motionPreference?.removeEventListener?.('change',onMotionChange);
             };
-            // An early navigation click ends the effect without consuming the click.
-            document.addEventListener('click',finishIntro,true);
+            document.addEventListener('click',onSkip,true);
+            document.addEventListener('keydown',onKey,true);
             document.addEventListener('visibilitychange',onHidden);
             window.addEventListener?.('pagehide',finishIntro);
-            introTimer=setTimeout(finishIntro,3250);
+            motionPreference?.addEventListener?.('change',onMotionChange);
+            introTimer=setTimeout(finishIntro,1600);
         } else {
             // Slow/failed assets, hidden document or reduced motion: show settled Home.
             root.dataset.rmIntroSettled='1';

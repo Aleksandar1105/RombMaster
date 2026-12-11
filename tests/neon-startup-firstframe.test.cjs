@@ -56,7 +56,7 @@ test('Startup intro flag is temporary and not set by Home navigation',()=>{
  const js=read('src/main.js');
  assert.equal((js.match(/root\.dataset\.rmIntro='1'/g)||[]).length,1);
  assert.match(js,/delete root\.dataset\.rmIntro/);
- assert.match(js,/setTimeout\(finishIntro,3250\)/);
+ assert.match(js,/setTimeout\(finishIntro,1600\)/);
  assert.match(js,/prefers-reduced-motion: reduce/);
  assert.doesNotMatch(read('src/neon-p1-material.css'),/animation:rm-p13-wordmark/);
 });
@@ -109,7 +109,7 @@ test('Core launch reveals Home even when matchMedia is absent, throws, or reques
      assert.equal(dataset.rmIntro,undefined);
      assert.equal(listeners.has('click'),false);
      assert.equal(dataset.rmIntroSettled,'1');
-     assert.equal([...timers.values()].some(t=>t.ms===3250),false);
+     assert.equal([...timers.values()].some(t=>t.ms===1600),false);
    }
  }
 });
@@ -123,13 +123,13 @@ test('P1.7b traces two exact perimeter halves before revealing the Home interfac
  assert.match(html,/M779 462 L540 701 L301 462/);
  assert.doesNotMatch(html,/<animateMotion\b/);
  assert.doesNotMatch(js,/\.beginElement\b/);
- assert.match(css,/animation:rm-trace-dot-a 1\.35s linear both/);
- assert.match(css,/animation:rm-trace-dot-b 1\.35s linear both/);
+ assert.match(css,/animation:rm-trace-dot-a 1\.05s linear both/);
+ assert.match(css,/animation:rm-trace-dot-b 1\.05s linear both/);
  assert.ok(css.includes('translate(239px,-239px)')&&css.includes('translate(-239px,239px)'));
  assert.ok(css.includes('translate(478px,0)')&&css.includes('translate(-478px,0)'));
- assert.match(css,/animation:rm-trace-draw 1\.12s linear \.23s both/);
- assert.match(css,/animation:rm-home-logo-wordmark \.48s ease-out 2\.02s both/);
- assert.match(css,/animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
+ assert.match(css,/animation:rm-trace-draw \.90s linear \.15s both/);
+ assert.match(css,/animation:rm-home-logo-wordmark \.35s ease-out \.85s both/);
+ assert.match(css,/animation:rm-intro-backdrop \.40s ease-out 1\.05s both!important/);
  assert.match(css,/\.rm-logo-pedestal \{animation:rm-home-logo-cells/);
  assert.match(css,/\.rm-logo-trace \{display:none;\}/);
 });
@@ -169,4 +169,48 @@ test('G.1 live Neon and Royal use settled logo geometry and one shared curtain',
  assert.match(home,/:root\[data-skin\]\[data-edition="core"\]\[data-rm-intro-settled="1"\]/);
  assert.equal((home.match(/animation:rm-intro-backdrop/g)||[]).length,1);
  assert.doesNotMatch(read('src/neon-p113-home.css'),/animation:rm-intro-backdrop/);
+});
+
+test('G.8 startup uses one translucent curtain and static blur radius, with opacity-only reveal',()=>{
+ const css=read('src/neon-p1-home.css');
+ const curtain=css.match(/#home-hub:not\(\[hidden\]\)::before \{([^}]+)\}/)[1];
+ assert.match(curtain,/color-mix\(in srgb,var\(--rm-intro-bg,#071423\) 42%,transparent\)/);
+ assert.match(curtain,/animation:rm-intro-backdrop \.40s ease-out 1\.05s both!important/);
+ assert.match(css,/@supports \(backdrop-filter:blur\(5px\)\)/);
+ assert.match(css,/@keyframes rm-intro-backdrop \{from \{opacity:1;\}to \{opacity:0;\}\}/);
+ assert.match(css,/#premium-hero-stage:not\(\[hidden\]\) \{position:relative!important;z-index:6!important/);
+ assert.doesNotMatch(css,/transition:[^;]*(?:backdrop-filter|blur\()/);
+});
+test('G.8 skip consumes activation; all six skins restore input on timeout, motion change and lifecycle events',async()=>{
+ const vm=require('node:vm'),js=read('src/main.js'),launch=js.slice(js.indexOf('// Core launch: initialize the full UI and assets before revealing it.'));
+ for(const skin of ['neon','royal','cyber','ice','wood','white']){
+  for(const scenario of ['click','key','timeout','hidden','pagehide','motion','reduced','slow','failed']){
+   const dataset={skin},hub={inert:false},timers=new Map(),events=new Map(),page=new Map(),media=new Map();
+   let id=0, resolveDecode,rejectDecode;
+   const pending=new Promise((resolve,reject)=>{resolveDecode=resolve;rejectDecode=reject;});
+   const add=map=>(type,fn)=>map.set(type,fn),remove=map=>(type,fn)=>{if(map.get(type)===fn)map.delete(type);};
+   const preference={matches:scenario==='reduced',addEventListener:add(media),removeEventListener:remove(media)};
+   const document={documentElement:{dataset},hidden:false,getElementById:()=>hub,createElement:()=>({decode:()=>pending}),querySelector:()=>null,
+    addEventListener:add(events),removeEventListener:remove(events)};
+   vm.runInNewContext(launch,{coreEdition:true,document,window:{matchMedia:()=>preference,addEventListener:add(page),removeEventListener:remove(page)},setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id;},clearTimeout:id=>timers.delete(id)});
+   if(scenario==='slow')[...timers.values()].find(t=>t.ms===2000).fn();
+   if(scenario==='failed')rejectDecode(Error('decode'));else resolveDecode();
+   await new Promise(resolve=>setImmediate(resolve));
+   assert.equal(dataset.rmReady,'1',skin+scenario);
+   const skip=['reduced','slow','failed'].includes(scenario);
+   assert.equal(hub.inert,!skip);assert.equal(dataset.rmIntro,skip?undefined:'1');
+   if(!skip){
+    const timer=[...timers.values()].find(t=>t.ms===1600);assert.ok(timer);
+    let prevented=0,stopped=0;const event={key:'Enter',preventDefault(){prevented++},stopImmediatePropagation(){stopped++}};
+    if(scenario==='click'||scenario==='key'){events.get(scenario==='click'?'click':'keydown')(event);assert.equal(prevented,1);assert.equal(stopped,1);}
+    if(scenario==='timeout')timer.fn();
+    if(scenario==='hidden'){document.hidden=true;events.get('visibilitychange')();}
+    if(scenario==='pagehide')page.get('pagehide')();
+    if(scenario==='motion')media.get('change')({matches:true});
+    timer.fn();
+   }
+   assert.equal(hub.inert,false);assert.equal(dataset.rmIntro,undefined);assert.equal(dataset.rmIntroSettled,'1');
+   assert.equal(timers.size+events.size+page.size+media.size,0,skin+scenario);
+  }
+ }
 });

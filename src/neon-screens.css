@@ -1324,7 +1324,7 @@ button[aria-pressed="true"] {
  :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden]) .rm-logo-pedestal {display:none !important;}
  /* Reveal the scenic backdrop after the two-light perimeter trace.
     Existing controls still follow the independent P1.7b UI timeline. */
- :root[data-skin="neon"][data-edition="core"][data-rm-intro="1"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden])::before {animation:rm-v2-scene-in .45s ease-out 2.12s both;}
+ :root[data-skin="neon"][data-edition="core"][data-rm-intro="1"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden])::before {animation:rm-v2-scene-in .30s ease-out 1.05s both;}
  @media (prefers-reduced-motion:reduce) {
    :root[data-skin="neon"][data-edition="core"][data-rm-intro="1"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden])::before {animation:none !important;opacity:1 !important;}
  }
@@ -1364,7 +1364,7 @@ button[aria-pressed="true"] {
    background:radial-gradient(ellipse at 50% 50%,#f8f6ffed 0%,#9befff95 7%,#3ce8ff55 17%,#c25dff45 34%,transparent 71%);
    mix-blend-mode:screen;
  }
- :root[data-skin="neon"][data-edition="core"][data-rm-intro="1"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden])::after {animation:rm-v2-scene-in .45s ease-out 2.12s both;}
+ :root[data-skin="neon"][data-edition="core"][data-rm-intro="1"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden])::after {animation:rm-v2-scene-in .30s ease-out 1.05s both;}
  @media (prefers-reduced-motion:reduce) {
    :root[data-skin="neon"][data-edition="core"][data-rm-intro="1"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) #premium-hero-stage:not([hidden])::after {animation:none !important;opacity:1 !important;}
  }

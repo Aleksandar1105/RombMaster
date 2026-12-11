@@ -223,3 +223,37 @@
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) .result-details {flex:1 0 auto!important;overflow-y:visible!important;}
  :root[data-edition="core"]:is([data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #overlay.flex:is([data-outcome="victory"],[data-outcome="defeat"],[data-outcome="draw"],[data-outcome="neutral"]) #nextCareerBtn:not([hidden]) {min-height:var(--rm-ui-control-min-height);}
 }
+
+/* G.8.1 — one eight-corner Home geometry, shared across Core skins and previews.
+   Scope local aliases to Home controls: do not change legacy or other screens. */
+:root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid,.home-help-footer) > button:not([hidden]) {
+ --rm-ui-home-shape:var(--rm-ui-compact-shape);
+ --control-shape:var(--rm-ui-compact-shape);
+}
+@layer neonControls {
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:1fr!important;grid-auto-flow:row!important;
+  gap:var(--action-gap,var(--rm-ui-section-gap))!important;
+ }
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) > button:not([hidden]) {
+  clip-path:var(--rm-ui-compact-shape)!important;
+  display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:center!important;
+  grid-column:auto!important;grid-row:auto!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:var(--action-height,var(--rm-ui-primary-min-height))!important;
+  min-height:var(--action-height,var(--rm-ui-control-min-height))!important;
+  max-height:none!important;margin:0!important;padding:2px 5px!important;
+  gap:3px!important;line-height:1.13!important;
+  font-size:clamp(.74rem,2.95vw,.92rem)!important;
+  white-space:normal!important;
+ }
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) > button:not([hidden]) > svg {
+  flex:none!important;width:clamp(16px,4.5vw,21px)!important;height:clamp(16px,4.5vw,21px)!important;
+ }
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) :is(#home-opening,#daily-diamonds) {display:none!important;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) > button > small {display:none!important;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) :is(.play-row,.mode-grid) > button > strong {font-size:inherit!important;line-height:inherit!important;}
+ :root[data-edition="core"]:is([data-skin="neon"],[data-skin="royal"],[data-skin="cyber"],[data-skin="ice"],[data-skin="wood"],[data-skin="white"]) #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"]:not([hidden]) .home-help-footer > button:not([hidden]) {clip-path:var(--rm-ui-compact-shape)!important;}
+}

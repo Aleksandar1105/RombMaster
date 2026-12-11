@@ -24,7 +24,7 @@ test('P1.12c logo trace and header use cyan-magenta while keeping X/O marks unch
  assert.match(startupTheme,/:root\[data-edition="core"\]\[data-skin="neon"\]\s*\{[^}]*--rm-intro-light-a:#37ebff;--rm-intro-light-b:#f15be5;/);
  assert.match(startupUI,/\.rm-logo-trace \.rm-trace-line \{stroke:var\(--rm-intro-light-a,#37ebff\)!important;\}/);
  assert.match(startupUI,/\.rm-logo-trace \.rm-trace-line:nth-of-type\(2\) \{stroke:var\(--rm-intro-light-b,#f15be5\)!important;\}/);
- assert.match(intro,/#home-hub:not\(\[hidden\]\)::before \{[^}]*animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
+ assert.match(intro,/#home-hub:not\(\[hidden\]\)::before \{[^}]*animation:rm-intro-backdrop \.40s ease-out 1\.05s both!important/);
  assert.match(intro,/:is\(#premium-home-progress,\.play-row,\.mode-grid,[^}]*\{\s*animation:none!important;opacity:1!important;will-change:auto;\s*pointer-events:none!important;/);
  assert.doesNotMatch(intro,/animation:rm-intro-ui\b/);
 });
@@ -41,10 +41,10 @@ test('G.7.4 all Core moving traces use flat package paint and preserve shared st
   assert.doesNotMatch(body,/drop-shadow|blur\(/);
  }
  assert.doesNotMatch(motion,/drop-shadow|blur\(/);
- assert.match(intro,/animation:rm-trace-draw 1\.12s linear \.23s both!important;filter:none/);
- assert.match(intro,/filter:none;animation:rm-trace-dot-a 1\.35s linear both!important/);
- assert.match(intro,/filter:none;animation:rm-trace-dot-b 1\.35s linear both!important/);
- assert.match(intro,/animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
+ assert.match(intro,/animation:rm-trace-draw \.90s linear \.15s both!important;filter:none/);
+ assert.match(intro,/filter:none;animation:rm-trace-dot-a 1\.05s linear both!important/);
+ assert.match(intro,/filter:none;animation:rm-trace-dot-b 1\.05s linear both!important/);
+ assert.match(intro,/animation:rm-intro-backdrop \.40s ease-out 1\.05s both!important/);
  assert.match(intro,/@media \(prefers-reduced-motion:reduce\)/);
 });
 test('G.7 Royal Daily backing applies only to visible playable canvas and paint tokens stay isolated',()=>{
