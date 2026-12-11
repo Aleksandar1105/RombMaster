@@ -113,7 +113,11 @@ test('P9.16F secondary roles use existing states without restyling the selected 
  const marker='/* G.7 — Royal Daily:';
  const parts=section.split(marker);
  assert.equal(parts.length,2,'one explicit G.7 boundary');
- const [f,g7]=parts;
+ const [f,tail]=parts;
+ const boundary='/* G.7.4 — turn contrast:';
+ const scopes=tail.split(boundary);
+ assert.equal(scopes.length,2,'separate shared HUD from Royal Daily optical exception');
+ const [g7]=scopes;
  assert.match(g7,/^[^*]*\*\/\s*@layer rmSharedPremium\s*\{\s*:root\[data-edition="core"\]\[data-skin="royal"\] #daily-modal:not\(\[hidden\]\):not\(\[data-stage="3"\]\) \.daily-canvas-shell:has\(> #daily-canvas:not\(\[hidden\]\)\)\s*\{\s*background:radial-gradient\(ellipse at center,#17110def 0%,#21160ce0 54%,#21160c44 76%,transparent 90%\)!important;\s*\}\s*:root\[data-edition="core"\]\[data-skin="royal"\] #daily-modal:not\(\[hidden\]\) #daily-canvas:not\(\[hidden\]\)\s*\{\s*background:transparent!important;\s*\}\s*\}\s*$/);
  for(const id of ['daily-modal','daily-feedback','rm-daily-earned','comfort-settings','help-modal','tutorial-step-text','skin-equip','skin-detail-panel','rm-vault-hud'])assert.ok(f.includes('#'+id),id);
  for(const state of ['data-stage="3"','data-result="victory"','data-result="defeat"','data-tutorial-step="4"','data-practice-won="true"','input:checked','data-vault-equipped="true"',':disabled',':focus-visible','prefers-reduced-motion:reduce'])assert.ok(f.includes(state),state);
@@ -190,4 +194,30 @@ test('G.5 medals and secondary screens retain actual earned, locked and checked 
  assert.doesNotMatch(g,/#skin-stage|#skin-options|#tutorial-demo|grid-template|localStorage|display:|pointer-events:/);
  assert.ok(read('main.js').includes("li.className=achievement.earned?'earned':'locked'"));
  assert.ok(paint.includes('--rm-medal-earned-rim:')&&paint.includes('--rm-medal-locked-rim:'));
+});
+
+
+test('G.7.4 live active-player contrast is shared, finite, and respects paused or complete matches',()=>{
+ const marker='/* G.7.4 — turn contrast:';
+ const sections=shared.split(marker);
+ assert.equal(sections.length,2);
+ const hud=sections[1];
+ const scope=':root[data-edition="core"][data-skin] #view-game.active-view';
+ for(const [id,token] of [['p1-card','--skin-x'],['p2-card','--skin-o']]){
+  assert.ok(hud.includes(scope+' #scoreboard #'+id+' {--rm-turn-card-ink:var('+token));
+ }
+ assert.match(hud,/\.player-card:not\(\.active\),/);
+ assert.match(hud,/:has\(#turn-status:is\(\[data-turn-kind="paused"\],\[data-turn-kind="complete"\]\)\) #scoreboard \.player-card\s*\{\s*filter:saturate\(\.6\) brightness\(\.78\)!important/);
+ assert.match(hud,/:not\(:has\(#turn-status:is\(\[data-turn-kind="paused"\],\[data-turn-kind="complete"\]\)\)\) #scoreboard \.player-card\.active\s*\{\s*filter:none!important;\s*box-shadow:inset 0 0 0 2px var\(--rm-turn-card-ink\),inset 0 -4px var\(--rm-turn-card-ink\)/);
+ assert.match(hud,/\.player-card\.active::before\s*\{\s*box-shadow:inset 0 0 0 2px var\(--rm-turn-card-ink\)/);
+ assert.match(hud,/\.player-card\.active \.p-label\s*\{\s*color:var\(--rm-turn-card-ink\)!important/);
+ assert.ok(hud.includes('data-player="one"] {--rm-live-turn-ink:var(--skin-x'));
+ assert.ok(hud.includes('data-player="two"] {--rm-live-turn-ink:var(--skin-o'));
+ assert.match(hud,/transition:none!important;animation:none!important/);
+ assert.match(hud,/@media\(prefers-reduced-motion:no-preference\)\s*\{[^{}]+\{transition:filter 160ms ease-out!important;\}/);
+ assert.doesNotMatch(hud,/infinite|grid-template|pointer-events:|transform:|(?:^|[;{])\s*(?:width|height|padding|display|position):|#canvas|data-skin="/);
+ const game=read('game.js');
+ for(const code of ["this.ui.p1Card.classList.add('active')","this.ui.p1Card.classList.remove('active')","this.ui.p2Card.classList.add('active')","this.ui.p2Card.classList.remove('active')","this.updateTurnStatus();"])assert.ok(game.includes(code),code);
+ assert.match(game,/banner\.dataset\.turnKind = this\.paused \? 'paused' : this\.gameOver \|\| this\.board\.isGameOver\(\) \? 'complete'/);
+ assert.match(read('skins.js'),/CORE_READY_SKINS=Object\.freeze\(\['neon'\]\)/);
 });
