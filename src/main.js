@@ -2469,7 +2469,7 @@ if (coreEdition) {
         } catch { /* Unknown motion preference: skip the optional intro. */ }
         if(root.dataset.skin && allowIntro && assetsReady && !document.hidden) {
             root.dataset.rmIntro='1';
-            let introTimer;
+            let introTimer, prepareTimer, prepareFrame;
             const hub=document.getElementById?.('home-hub');
             const priorInert=hub?.inert;
             if(hub) hub.inert=true;
@@ -2487,8 +2487,12 @@ if (coreEdition) {
                 if(root.dataset.rmIntro!=='1') return;
                 root.dataset.rmIntroSettled='1';
                 delete root.dataset.rmIntro;
+                delete root.dataset.rmIntroPreparing;
+                delete root.dataset.rmIntroNoBlur;
                 if(hub) hub.inert=priorInert;
                 clearTimeout(introTimer);
+                clearTimeout(prepareTimer);
+                if(prepareFrame!==undefined) window.cancelAnimationFrame?.(prepareFrame);
                 document.removeEventListener('click',onSkip,true);
                 document.removeEventListener('keydown',onKey,true);
                 document.removeEventListener('visibilitychange',onHidden);
@@ -2500,7 +2504,30 @@ if (coreEdition) {
             document.addEventListener('visibilitychange',onHidden);
             window.addEventListener?.('pagehide',finishIntro);
             motionPreference?.addEventListener?.('change',onMotionChange);
-            introTimer=setTimeout(finishIntro,1600);
+            // Decoded images alone do not prove the first WebView composite is
+            // ready. Pause the real intro until a painted frame has elapsed.
+            const beginIntro=(slow=false)=>{
+                if(root.dataset.rmIntro!=='1') return;
+                clearTimeout(prepareTimer);
+                if(prepareFrame!==undefined) window.cancelAnimationFrame?.(prepareFrame);
+                prepareFrame=undefined;
+                if(slow) root.dataset.rmIntroNoBlur='1';
+                delete root.dataset.rmIntroPreparing;
+                introTimer=setTimeout(finishIntro,1600);
+            };
+            if(typeof window.requestAnimationFrame==='function' && typeof window.cancelAnimationFrame==='function') {
+                root.dataset.rmIntroPreparing='1';
+                const requestedAt=window.performance?.now?.();
+                prepareTimer=setTimeout(finishIntro,350);
+                prepareFrame=window.requestAnimationFrame(first=>{
+                    if(root.dataset.rmIntro!=='1') return;
+                    prepareFrame=window.requestAnimationFrame(second=>{
+                        if(root.dataset.rmIntro!=='1') return;
+                        beginIntro(second-first>50 ||
+                            (Number.isFinite(requestedAt) && second-requestedAt>100));
+                    });
+                });
+            } else beginIntro();
         } else {
             // Slow/failed assets, hidden document or reduced motion: show settled Home.
             root.dataset.rmIntroSettled='1';

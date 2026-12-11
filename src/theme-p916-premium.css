@@ -204,3 +204,13 @@
  --rm-medal-locked-face:linear-gradient(155deg,#403a33,#25221e);
  --rm-medal-locked-ink:#c9beb0;
 }
+
+/* G.8B — Royal Home-only paint: brighter face and rim, not a global quiet role. */
+:root[data-edition="core"][data-skin="royal"] #home-hub:not([data-vault-home-preview]),
+:root[data-edition="core"][data-skin="neon"] #home-hub[data-vault-home-preview="royal"] {
+ --rm-home-secondary-rim:linear-gradient(155deg,#ffe4ac,#d4a55c 32%,#896138 66%,#eac786);
+ --rm-home-secondary-face:linear-gradient(155deg,#79572f,#50361d 40%,#382417 73%,#604021);
+ --rm-home-secondary-facet:#ffe4ac55;
+ --rm-home-secondary-light:#e8bf7899;
+ --rm-home-secondary-edge:#ffe7b9dd;
+}

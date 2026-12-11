@@ -289,8 +289,13 @@
 :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden])[data-vault-home-preview="white"] #premium-hero-stage:not([hidden]) .neon-home-brand > img {filter:grayscale(1) brightness(.45)!important;}
 }
 
-/* P9.7A — candidate Home preview uses the shared primary component shape. Live Neon is unchanged. */
+/* G.8B — candidate Home preview uses the same compact Home shape for Play
+   and all other actions; the distinct primary shape belongs to match launch. */
 @layer neonControls {
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled),
- :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled)::before {clip-path:var(--rm-ui-primary-shape)!important;}
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="neon"],[data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled),
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="neon"],[data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled)::before {clip-path:var(--rm-ui-compact-shape)!important;}
+}
+
+@layer neonControls {
+ :root[data-skin="neon"][data-edition="core"] #view-menu #home-hub[data-home-revision="3"][data-layout="premium"][data-neon-reference="1"][data-vault-home-preview]:not([hidden]):is([data-vault-home-preview="neon"],[data-vault-home-preview="royal"],[data-vault-home-preview="cyber"],[data-vault-home-preview="ice"],[data-vault-home-preview="wood"],[data-vault-home-preview="white"]) .play-row #startBtn:not([hidden]):not(:disabled)::before {inset:2.5px!important;}
 }

@@ -214,3 +214,39 @@ test('G.8 skip consumes activation; all six skins restore input on timeout, moti
   }
  }
 });
+
+test('G.8B first-paint preparation pauses intro and releases or falls back without stale callbacks',async()=>{
+ const vm=require('node:vm'),js=read('src/main.js'),launch=js.slice(js.indexOf('// Core launch: initialize the full UI and assets before revealing it.'));
+ const css=read('src/neon-p1-home.css');
+ assert.match(css,/\[data-rm-intro-preparing="1"\][\s\S]*?animation-play-state:paused!important/);
+ assert.match(css,/\[data-rm-intro-no-blur="1"\][\s\S]*?backdrop-filter:none!important/);
+ for(const skin of ['neon','royal','cyber','ice','wood','white']){
+  for(const scenario of ['fast','slow','first-slow','timeout','skip','hidden']){
+   const dataset={skin},hub={inert:false},timers=new Map(),frames=new Map(),events=new Map(),page=new Map();
+   let id=0;
+   const add=map=>(type,fn)=>map.set(type,fn),remove=map=>(type,fn)=>{if(map.get(type)===fn)map.delete(type);};
+   const document={documentElement:{dataset},hidden:false,getElementById:()=>hub,createElement:()=>({decode:()=>Promise.resolve()}),querySelector:()=>null,addEventListener:add(events),removeEventListener:remove(events)};
+   const window={matchMedia:()=>({matches:false}),performance:{now:()=>0},requestAnimationFrame:fn=>{frames.set(++id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),addEventListener:add(page),removeEventListener:remove(page)};
+   vm.runInNewContext(launch,{coreEdition:true,document,window,setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id;},clearTimeout:id=>timers.delete(id)});
+   await new Promise(resolve=>setImmediate(resolve));
+   assert.equal(dataset.rmReady,'1');assert.equal(dataset.rmIntroPreparing,'1');assert.equal(hub.inert,true);
+   assert.equal([...timers.values()].some(t=>t.ms===1600),false);
+   const tick=ts=>{const [id,fn]=frames.entries().next().value;frames.delete(id);fn(ts);};
+   const stale=frames.values().next().value;
+   if(['fast','slow','first-slow'].includes(scenario)){
+    tick(scenario==='first-slow'?110:16);
+    tick(scenario==='slow'?90:scenario==='first-slow'?126:32);
+    assert.equal(dataset.rmIntroPreparing,undefined);
+    assert.equal(dataset.rmIntroNoBlur,scenario==='fast'?undefined:'1');
+    assert.equal([...timers.values()].filter(t=>t.ms===1600).length,1);
+    [...timers.values()].find(t=>t.ms===1600).fn();
+   }else if(scenario==='timeout'){[...timers.values()].find(t=>t.ms===350).fn();}
+   else if(scenario==='skip'){events.get('click')({preventDefault(){},stopImmediatePropagation(){}});}
+   else {document.hidden=true;events.get('visibilitychange')();}
+   stale(999);
+   assert.equal(dataset.rmIntro,undefined);assert.equal(dataset.rmIntroPreparing,undefined);assert.equal(dataset.rmIntroNoBlur,undefined);
+   assert.equal(dataset.rmIntroSettled,'1');assert.equal(hub.inert,false);
+   assert.equal(frames.size+timers.size+events.size+page.size,0);
+  }
+ }
+});

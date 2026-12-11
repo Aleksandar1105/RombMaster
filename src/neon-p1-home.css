@@ -134,10 +134,26 @@
 @supports (backdrop-filter:blur(5px)) {
  :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
  #home-hub:not([hidden])::before {backdrop-filter:blur(5px);}
+ :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"][data-rm-intro-no-blur="1"] #view-menu
+ #home-hub:not([hidden])::before {backdrop-filter:none!important;background:color-mix(in srgb,var(--rm-intro-bg,#071423) 55%,transparent);}
 }
 @supports not (backdrop-filter:blur(5px)) {
  :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
  #home-hub:not([hidden])::before {background:color-mix(in srgb,var(--rm-intro-bg,#071423) 55%,transparent);}
+}
+/* G.8B: prepare the actual Home and hold all intro tracks at time zero.
+   A frame-pair is a best-effort readiness signal, not a GPU benchmark. */
+:root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"][data-rm-intro-preparing="1"] #view-menu
+#home-hub:not([hidden])::before,
+:root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"][data-rm-intro-preparing="1"] #view-menu
+#home-hub:not([hidden]) #premium-hero-stage:not([hidden]),
+:root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"][data-rm-intro-preparing="1"] #view-menu
+#home-hub:not([hidden]) #premium-hero-stage:not([hidden]) *,
+:root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"][data-rm-intro-preparing="1"] #view-menu
+#home-hub:not([hidden]) :is(#premium-hero-stage:not([hidden]),#premium-hero-stage:not([hidden]) *)::before,
+:root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"][data-rm-intro-preparing="1"] #view-menu
+#home-hub:not([hidden]) :is(#premium-hero-stage:not([hidden]),#premium-hero-stage:not([hidden]) *)::after {
+  animation-play-state:paused!important;
 }
 /* A changed system preference also cancels the in-flight intro. */
 @media (prefers-reduced-motion:reduce) {

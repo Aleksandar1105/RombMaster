@@ -73,7 +73,7 @@
       --rm-control-inset:3px;
     }
     &:is(#startBtn,#setup-play,#career-level-play,#career-start-btn,#nextCareerBtn,#againBtn,#tutorial-next,#daily-next-btn) {clip-path:var(--rm-ui-primary-shape)!important;}
-    &:is(#home-hub :is(.play-row,.mode-grid) > button) {clip-path:var(--rm-ui-home-shape)!important;}
+    &:is(#home-hub :is(.play-row,.mode-grid) > button) {clip-path:var(--rm-ui-home-shape)!important;--rm-control-inset:2px;}
     /* P9.16C: preserve semantic Career states in the shared optical recipe. */
     &:is(#chapter-route button[data-level-state="cleared"],#career-mission-list .rm-mission-card[data-state="cleared"]):not([aria-pressed="true"]) {
       --rm-control-rim:var(--rm-premium-selected-rim);
@@ -162,6 +162,20 @@
     &::before {content:none!important;display:none!important;}
     &::after {content:""!important;display:block!important;position:static!important;inset:auto!important;width:90%!important;height:2px!important;margin:5px auto 0!important;background:linear-gradient(90deg,transparent,var(--rm-premium-light) 25%,var(--rm-premium-edge) 50%,var(--rm-premium-light) 75%,transparent)!important;pointer-events:none!important;}
   }
+}
+
+/* G.8B — all enabled Royal Home secondary actions share one luminous brass
+   material. This is local to the six actions; other quiet roles stay quiet. */
+@layer rmSharedPremium {
+ :is(:root[data-edition="core"][data-skin="royal"] #view-menu #home-hub:not([hidden]):not([data-vault-home-preview]),:root[data-edition="core"][data-skin="neon"] #view-menu #home-hub[data-vault-home-preview="royal"]:not([hidden])) :is(.play-row,.mode-grid) > button:not([hidden]):not(:disabled):not(#startBtn) {
+  --rm-control-rim:var(--rm-home-secondary-rim)!important;
+  --rm-glass-base:var(--rm-home-secondary-face)!important;
+  --rm-glass-facet:var(--rm-home-secondary-facet)!important;
+  --rm-glass-light:var(--rm-home-secondary-light)!important;
+  --rm-glass-edge:var(--rm-home-secondary-edge)!important;
+  --rm-glass-highlight:#ffffff36!important;
+  --rm-glass-highlight-soft:#ffffff12!important;
+ }
 }
 
 /* Mirror the established Neon Android scene clearance; the scene paints the
@@ -524,3 +538,4 @@
   :root[data-edition="core"][data-skin] #view-game.active-view #scoreboard .player-card {transition:filter 160ms ease-out!important;}
  }
 }
+

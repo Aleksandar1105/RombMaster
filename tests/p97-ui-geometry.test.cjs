@@ -53,3 +53,24 @@ test('P9.7: new material sheets reject component geometry declarations',()=>{
   assert.doesNotMatch(css,/(?:\{|;)\s*(?:width|height|min-width|min-height|max-width|max-height|margin(?:-[\w-]+)?|padding(?:-[\w-]+)?|gap|row-gap|column-gap|grid-template-[\w-]+|grid-auto-[\w-]+|grid-column|grid-row|border-radius|clip-path|aspect-ratio|position|inset|display|flex(?:-[\w-]+)?)\s*:/i,name);
  }
 });
+
+test('G.8B candidate preview Play shares compact geometry and Royal enabled actions use dedicated local paint',()=>{
+ const preview=read('src/neon-p67c-vault-finish.css').split('/* G.8B — candidate Home preview')[1];
+ assert.ok(preview);
+ assert.match(preview,/\.play-row #startBtn:not\(\[hidden\]\):not\(:disabled\)::before \{clip-path:var\(--rm-ui-compact-shape\)!important;/);
+ assert.doesNotMatch(preview,/--rm-ui-primary-shape/);
+ for(const id of ['neon','royal','cyber','ice','wood','white'])assert.ok(preview.includes('[data-vault-home-preview="'+id+'"]'),id);
+ assert.match(preview,/::before \{inset:2\.5px!important;/);
+ const shared=read('src/ui-p916-premium.css');
+ const rule=shared.split('/* G.8B — all enabled Royal Home secondary actions')[1].split('/* Mirror the established Neon Android scene clearance')[0];
+ assert.ok(rule);
+ assert.match(rule,/\[data-skin="royal"\][\s\S]*?\[data-vault-home-preview="royal"\]/);
+ assert.match(rule,/> button:not\(\[hidden\]\):not\(:disabled\):not\(#startBtn\)/);
+ assert.doesNotMatch(rule,/opacity:|pointer-events:|clip-path:|width:|height:/);
+ const paint=read('src/theme-p916-premium.css').split('/* G.8B — Royal Home-only paint')[1];
+ assert.ok(paint);
+ for(const role of ['rim','face','facet','light','edge']){
+  assert.match(rule,new RegExp('var\\(--rm-home-secondary-'+role+'\\)!important'));
+  assert.ok(paint.includes('--rm-home-secondary-'+role+':'));
+ }
+});
