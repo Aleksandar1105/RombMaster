@@ -87,8 +87,9 @@ test('P4.3 moving highlight uses one stroke and never replaces a mixed-owner edg
   assert.equal(target().length,1);assert.ok(target()[0].style.stops.some(s=>s[1]==='#ffffff'));
   board.owner[1][2]=1;board.owner[2][2]=0;
   canvas.strokes.length=0;renderer.draw(board,move);
-  assert.equal(target().length,1);assert.equal(target()[0].width,1);
-  assert.deepEqual(Array.from(target()[0].style.coords),[130,129.5,130,130.5]);
+  assert.equal(target().length,1);assert.ok(target()[0].width>1);
+  const half=target()[0].width/2;
+  assert.deepEqual(Array.from(target()[0].style.coords),[130,130-half,130,130+half]);
   assert.equal(target()[0].style.stops.length,4);
 });
 
@@ -134,35 +135,45 @@ test('G.2 Royal legal edges gain contrast without changing free moves, Neon or s
 });
 
 
-test('G.7.3 persistent last-move marker uses package paint without another edge or board mutation',async()=>{
+test('G.7.4 persistent last move uses only one wider stroke with no extra shape or board mutation',async()=>{
  const {Renderer,Board,skins}=await load();
- for(const skin of skins)for(const size of [4,6,8,10])for(const cell of [14,30]){
+ for(const skin of skins)for(const size of [4,6,8,10])for(const cell of [14,30,60]){
   const canvas=fakeCanvas(),r=new Renderer(canvas,skin),board=new Board(size);
   r.CELL=cell;r.offX=r.offY=10;r.premiumMatch=true;
-  const free=board.getFreeMoves();
-  const moves=[free.find(m=>m.t==='h'),free.find(m=>m.t==='v')];
-  const radius=Math.min(3.5,cell*.105),offset=radius+Math.min(3,cell*.1);
-  const marker=(m,scale)=>{const x=10+m.c*cell+(m.t==='h'?cell/2:offset),y=10+m.r*cell+(m.t==='v'?cell/2:offset),a=radius*scale;return [[x,y-a],[x+a,y],[x,y+a],[x-a,y]];};
-  const found=(m,scale)=>canvas.pathFills.filter(f=>JSON.stringify(f.pts)===JSON.stringify(marker(m,scale)));
-  const draw=m=>{canvas.strokes.length=0;canvas.pathFills.length=0;r.draw(board,m);};
-  for(const m of moves){assert.ok(m);draw(m);assert.equal(found(m,1).length,0);board[m.t][m.r][m.c]=true;}
-  const snapshot=JSON.stringify(board);draw(null);const count=canvas.strokes.length;
+  const free=board.getFreeMoves(),moves=[free.find(m=>m.t==='h'),free.find(m=>m.t==='v')];
+  const pts=m=>{const x=10+m.c*cell,y=10+m.r*cell;return [[x,y],[x+(m.t==='h'?cell:0),y+(m.t==='v'?cell:0)]]};
+  const edge=m=>{const edges=canvas.strokes.filter(s=>JSON.stringify(s.pts)===JSON.stringify(pts(m)));assert.equal(edges.length,1);return edges[0];};
+  const draw=m=>{canvas.strokes.length=0;canvas.pathFills.length=0;canvas.fills.length=0;r.draw(board,m);};
+  for(const m of moves){assert.ok(m);draw(m);assert.ok(edge(m).dash.length);board[m.t][m.r][m.c]=true;}
+  const snapshot=JSON.stringify(board);draw(null);
+  const count=canvas.strokes.length,fillCount=canvas.fills.length,paths=JSON.stringify(canvas.pathFills);
+  const widths=moves.map(m=>edge(m).width);
   for(const [i,m] of moves.entries()){
-   r.animateMove(m,0);if(r.moveEffect)r.moveEffect.born=Date.now()-1000;
+   r.animateMove(m,1);if(r.moveEffect)r.moveEffect.born=Date.now()-1000;
    draw(m);assert.equal(r.moveEffect,null);assert.equal(canvas.strokes.length,count);
-   assert.equal(found(m,1).length,1);assert.equal(found(m,1)[0].style,skin.colors.bg);
-   assert.equal(found(m,.68).length,1);assert.equal(found(m,.68)[0].style,skin.boardPaint?.lastMarker??skin.colors.lastMove);
-   assert.equal(found(moves[1-i],1).length,0);assert.equal(JSON.stringify(board),snapshot);
+   assert.equal(canvas.fills.length,fillCount);assert.equal(JSON.stringify(canvas.pathFills),paths);
+   const last=edge(m);assert.equal(last.dash.length,0);
+   assert.ok(last.width>=widths[i]+1-1e-9);assert.ok(last.width<=3.8);
+   const owner=(m.t==='h'?board.owner[m.r-1]?.[m.c]:board.owner[m.r]?.[m.c-1])??board.owner[m.r]?.[m.c];
+   assert.equal(last.style,owner==null?(skin.boardPaint?.lastMarker??skin.colors.lastMove):owner===1?skin.colors.x:skin.colors.o);
+   assert.equal(edge(moves[1-i]).width,widths[1-i]);assert.equal(JSON.stringify(board),snapshot);
   }
-  // Even the final capture's mixed-owner boundary retains its one-pixel gradient.
-  const m=moves[0];board.owner[m.r-1][m.c]=0;board.owner[m.r][m.c]=1;
-  draw(m);const x=10+m.c*cell,y=10+m.r*cell;
-  const edge=canvas.strokes.filter(s=>JSON.stringify(s.pts)===JSON.stringify([[x,y],[x+cell,y]]));
-  assert.equal(edge.length,1);assert.equal(edge[0].width,1);assert.equal(edge[0].style.stops.length,4);
-  assert.equal(found(m,1).length,1);draw(null);assert.equal(found(m,1).length,0);
+  // One centered gradient represents both owners; only the last edge is wider.
+  for(const m of moves){
+   const before=m.t==='h'?[m.r-1,m.c]:[m.r,m.c-1];
+   const previous=[board.owner[before[0]][before[1]],board.owner[m.r][m.c]];
+   board.owner[before[0]][before[1]]=1;board.owner[m.r][m.c]=0;
+   draw(null);assert.equal(edge(m).width,1);const count=canvas.strokes.length,fills=JSON.stringify(canvas.pathFills);
+   draw(m);const last=edge(m),half=last.width/2,[[x,y]]=pts(m);
+   assert.ok(last.width>=2.2);assert.equal(last.style.stops.length,4);
+   assert.equal(last.style.stops[0][1],skin.colors.x);assert.equal(last.style.stops[3][1],skin.colors.o);
+   assert.deepEqual(Array.from(last.style.coords),m.t==='h'?[x,y-half,x,y+half]:[x-half,y,x+half,y]);
+   assert.equal(canvas.strokes.length,count);assert.equal(JSON.stringify(canvas.pathFills),fills);
+   draw(null);assert.equal(edge(m).width,1);
+   board.owner[before[0]][before[1]]=previous[0];board.owner[m.r][m.c]=previous[1];
+  }
  }
 });
-
 
 test('G.7.3 Daily pause preserves the last move but new puzzle and close clear it',()=>{
  const main=fs.readFileSync(path.resolve(__dirname,'../src/main.js'),'utf8');
