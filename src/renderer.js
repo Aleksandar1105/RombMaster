@@ -186,15 +186,18 @@ export class Renderer {
             const owner = before ?? after;
             const color = owner === CONSTANTS.X ? colors.x : colors.o;
             const width = Math.max(optics?.playedMin ?? .85, Math.min(optics?.playedMax ?? 1.6, this.CELL * .045));
-            this.ctx.lineWidth = width;
+            // G.7.4: the line itself identifies the last move; no detached marker.
+            const lastWidth = Math.max(2.2, width + 1, Math.min(3.8, width * 1.6));
+            this.ctx.lineWidth = isLast ? lastWidth : width;
             this.ctx.lineCap = "round";
-            this.ctx.strokeStyle = isLast ? colors.lastMove : colors.linePlayed;
+            this.ctx.strokeStyle = isLast ? (optics?.lastMarker ?? colors.lastMove) : colors.linePlayed;
             if (owner != null) this.ctx.strokeStyle = color;
             if (before != null && after != null && before !== after) {
                 // One centered stroke; interpolate across its width, not along its length.
                 // The negative side belongs to the top/left cell, the positive to bottom/right.
-                // Keep the shared boundary exactly one logical pixel at every board size.
-                this.ctx.lineWidth = 1;
+                // Ordinary boundaries stay 1px; only the latest edge is wider.
+                // Preserve the centered perpendicular two-owner gradient.
+                this.ctx.lineWidth = isLast ? lastWidth : 1;
                 const half = this.ctx.lineWidth / 2;
                 const gx = type === 'v' ? half : 0;
                 const gy = type === 'h' ? half : 0;
@@ -211,7 +214,7 @@ export class Renderer {
                 return;
             }
             // Use the existing stroke, not a second outline. The mixed-owner
-            // boundary above always keeps its exact perpendicular 1px gradient.
+            // boundary above always keeps its perpendicular two-owner gradient.
             const effect = this.moveEffect;
             if (isLast && sweep !== null && effect.t === type && effect.r === r && effect.c === c) {
                 const base = owner != null ? color : effect.player === CONSTANTS.X ? colors.x : colors.o;
@@ -225,7 +228,7 @@ export class Renderer {
                 this.ctx.strokeStyle = light;
             }
             this.ctx.shadowColor = isLast ? colors.glow : color;
-            this.ctx.shadowBlur = isLast ? (skin.id === 'white' || skin.id === 'wood' ? 0 : 10) : owner != null ? Math.min(3, skin.finish.glow) : 0;
+            this.ctx.shadowBlur = isLast ? (skin.id === 'white' || skin.id === 'wood' ? 0 : Math.min(4, this.CELL * .12)) : owner != null ? Math.min(3, skin.finish.glow) : 0;
             this.ctx.stroke();
             this.ctx.shadowBlur = 0;
         }
@@ -266,37 +269,6 @@ export class Renderer {
         this.ctx.beginPath(); this.ctx.arc(dx(c), dy(r), dotR, 0, Math.PI*2); this.ctx.fill();
       }
     }
-    this.drawLastMoveMarker(board,lastMove,skin);
-  }
-
-  // G.7.3: a persistent cosmetic last-move marker, independent of ownership
-  // and optional motion. It sits beside the midpoint, never on a shared edge.
-  drawLastMoveMarker(board, move, skin) {
-    if (!move || !Number.isInteger(move.r) || !Number.isInteger(move.c)) return;
-    const {t,r,c} = move;
-    if (t !== 'h' && t !== 'v') return;
-    if (!board[t]?.[r]?.[c] || !board.active(r,c) ||
-        !(t === 'h' ? board.active(r-1,c) : board.active(r,c-1))) return;
-    const radius = Math.min(3.5, this.CELL * .105);
-    if (!(radius > 0)) return;
-    const offset = radius + Math.min(3, this.CELL * .1);
-    const x = this.offX + c * this.CELL + (t === 'h' ? this.CELL / 2 : offset);
-    const y = this.offY + r * this.CELL + (t === 'v' ? this.CELL / 2 : offset);
-    const diamond = (size, color) => {
-      this.ctx.fillStyle = color;
-      this.ctx.beginPath();
-      this.ctx.moveTo(x,y-size);
-      this.ctx.lineTo(x+size,y);
-      this.ctx.lineTo(x,y+size);
-      this.ctx.lineTo(x-size,y);
-      this.ctx.closePath();
-      this.ctx.fill();
-    };
-    this.ctx.save();
-    this.ctx.shadowBlur = 0;
-    diamond(radius,skin.colors.bg);
-    diamond(radius*.68,skin.boardPaint?.lastMarker ?? skin.colors.lastMove);
-    this.ctx.restore();
   }
 
   // One symbol renderer is shared by gameplay, previews and the catalog.
