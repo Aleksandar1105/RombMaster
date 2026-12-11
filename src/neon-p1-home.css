@@ -72,13 +72,13 @@
 .rm-logo-trace {display:block!important;visibility:visible!important;animation:rm-trace-out .28s ease-out 1.36s both!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
-.rm-trace-line {stroke-dasharray:1;stroke-dashoffset:1;animation:rm-trace-draw 1.12s linear .23s both!important;filter:drop-shadow(0 0 7px currentColor);}
+.rm-trace-line {stroke-dasharray:1;stroke-dashoffset:1;animation:rm-trace-draw 1.12s linear .23s both!important;filter:none;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
-.rm-trace-dot {display:inline!important;visibility:visible!important;filter:drop-shadow(0 0 12px var(--rm-intro-light-a,#6cefff));animation:rm-trace-dot-a 1.35s linear both!important;}
+.rm-trace-dot {display:inline!important;visibility:visible!important;filter:none;animation:rm-trace-dot-a 1.35s linear both!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
- .rm-trace-dot:last-child {filter:drop-shadow(0 0 12px var(--rm-intro-light-b,#f15be5));animation:rm-trace-dot-b 1.35s linear both!important;}
+ .rm-trace-dot:last-child {filter:none;animation:rm-trace-dot-b 1.35s linear both!important;}
 :root[data-edition="core"][data-skin][data-rm-ready="1"][data-rm-intro="1"] #view-menu
 #home-hub:not([hidden]) #premium-hero-stage:not([hidden])
 .neon-logo-rebuilt-board > g[transform^="translate"] > rect:first-child {
@@ -118,14 +118,8 @@
 .neon-home-brand > img {
   animation:rm-home-logo-wordmark .48s ease-out 2.02s both!important;
 }
-/* G.7 Royal: reduce per-frame blur on moving SVG traces; preserve the timeline,
-   settled logo geometry and the original Neon glow. */
-:root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]) #premium-hero-stage:not([hidden]) .rm-trace-line {filter:drop-shadow(0 0 3px currentColor);}
-:root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]) #premium-hero-stage:not([hidden]) .rm-trace-dot {filter:drop-shadow(0 0 4px var(--rm-intro-light-a));}
-:root[data-edition="core"][data-skin="royal"][data-rm-ready="1"][data-rm-intro="1"] #view-menu
-#home-hub:not([hidden]) #premium-hero-stage:not([hidden]) .rm-trace-dot:last-child {filter:drop-shadow(0 0 4px var(--rm-intro-light-b));}
+/* G.7.4 — moving SVG paths and dots use flat luminous package paint.
+   No moving blur surfaces, no extra frame loop, same endpoints and timeline. */
 @keyframes rm-trace-draw {from {stroke-dashoffset:1;}to {stroke-dashoffset:0;}}
 @keyframes rm-trace-out {from {opacity:1;}to {opacity:0;}}
 @keyframes rm-intro-backdrop {from {opacity:1;}to {opacity:0;}}
