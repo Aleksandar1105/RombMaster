@@ -29,24 +29,27 @@ test('P1.12c logo trace and header use cyan-magenta while keeping X/O marks unch
  assert.doesNotMatch(intro,/animation:rm-intro-ui\b/);
 });
 
-test('G.7 Royal moving traces use smaller blur while retaining shared startup timing and Neon defaults',()=>{
+test('G.7.4 all Core moving traces use flat package paint and preserve shared startup timing',()=>{
  const intro=read('src/neon-p1-home.css');
- const g7=intro.split('/* G.7 Royal:')[1]?.split('@keyframes rm-trace-draw')[0];
- assert.ok(g7);
- const rules=[...g7.matchAll(/(:root[^{]+)\{([^}]+)\}/g)];
+ const motion=intro.split('/* P1.7b:')[1].split('@keyframes rm-trace-draw')[0];
+ const rules=[...motion.matchAll(/(:root[^{]+)\{([^}]+)\}/g)].filter(([,selector])=>/\.rm-trace-(?:line|dot)(?::last-child)?\s*$/.test(selector));
  assert.equal(rules.length,3);
  for(const [,selector,body] of rules){
-  assert.match(selector,/\[data-edition="core"\]\[data-skin="royal"\]\[data-rm-ready="1"\]\[data-rm-intro="1"\]/);
+  assert.match(selector,/\[data-edition="core"\]\[data-skin\]\[data-rm-ready="1"\]\[data-rm-intro="1"\]/);
   assert.match(selector,/#home-hub:not\(\[hidden\]\) #premium-hero-stage:not\(\[hidden\]\)/);
-  assert.match(body,/^\s*filter:drop-shadow\(0 0 [34]px [^;]+\);\s*$/);
+  assert.match(body,/filter:none;/);
+  assert.doesNotMatch(body,/drop-shadow|blur\(/);
  }
- assert.match(intro,/animation:rm-trace-draw 1\.12s linear \.23s both!important;filter:drop-shadow\(0 0 7px currentColor\)/);
- assert.match(intro,/filter:drop-shadow\(0 0 12px var\(--rm-intro-light-a,#6cefff\)\);animation:rm-trace-dot-a 1\.35s linear both!important/);
- assert.match(intro,/filter:drop-shadow\(0 0 12px var\(--rm-intro-light-b,#f15be5\)\);animation:rm-trace-dot-b 1\.35s linear both!important/);
+ assert.doesNotMatch(motion,/drop-shadow|blur\(/);
+ assert.match(intro,/animation:rm-trace-draw 1\.12s linear \.23s both!important;filter:none/);
+ assert.match(intro,/filter:none;animation:rm-trace-dot-a 1\.35s linear both!important/);
+ assert.match(intro,/filter:none;animation:rm-trace-dot-b 1\.35s linear both!important/);
+ assert.match(intro,/animation:rm-intro-backdrop \.55s ease-out 2\.60s both!important/);
+ assert.match(intro,/@media \(prefers-reduced-motion:reduce\)/);
 });
 test('G.7 Royal Daily backing applies only to visible playable canvas and paint tokens stay isolated',()=>{
  const ui=read('src/ui-p916-premium.css'),theme=read('src/theme-p916-premium.css'),html=read('src/index.html');
- const g7=ui.split('/* G.7 — Royal Daily:')[1];
+ const g7=ui.split('/* G.7 — Royal Daily:')[1]?.split('/* G.7.4 — turn contrast')[0];
  assert.ok(g7);
  assert.match(g7,/:root\[data-edition="core"\]\[data-skin="royal"\] #daily-modal:not\(\[hidden\]\):not\(\[data-stage="3"\]\) \.daily-canvas-shell:has\(> #daily-canvas:not\(\[hidden\]\)\)/);
  assert.match(g7,/background:radial-gradient\(ellipse at center,#17110def 0%,#21160ce0 54%,#21160c44 76%,transparent 90%\)!important/);
