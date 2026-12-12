@@ -100,7 +100,9 @@ export class Board {
   }
 
   clone() {
-    const b = new Board(4); 
+    // A snapshot copies the existing state; constructing a fresh board first
+    // would allocate and initialize a perimeter that is immediately discarded.
+    const b = Object.create(Board.prototype); 
     b.R = this.R; b.S = this.S; b.C = this.C; b.D = this.D;
     b.h = this.h.map(row => [...row]);
     b.v = this.v.map(row => [...row]);

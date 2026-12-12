@@ -12,6 +12,9 @@ export class Renderer {
     this.CELL = 0;
     this.offX = 0;
     this.offY = 0;
+    this.gradientCache = new Map();
+    this.gradientGeometry = null;
+    this.gradientSkin = null;
   }
 
   resize(viewElement, boardS) {
@@ -45,6 +48,8 @@ export class Renderer {
     const size = Math.max(120, Math.floor(Math.min(availableWidth, availableHeight, 520)));
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
 
+    this.gradientCache.clear();
+    this.gradientGeometry = null;
     this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.canvas.width = Math.round(size * dpr);
     this.canvas.height = Math.round(size * dpr);
@@ -87,10 +92,33 @@ export class Renderer {
     return t < .55 ? .72 + .34 * (1 - Math.pow(1 - t / .55, 3)) : 1.06 - .06 * ((t - .55) / .45);
   }
 
+  // Cache only immutable, position-specific gradient paint. No bitmap scaling,
+  // layer reordering, altered stops or caching of moving highlights.
+  prepareGradientCache(skin) {
+    const matrix = this.ctx.getTransform?.();
+    const geometry = matrix ? [this.canvas.width,this.canvas.height,this.CELL,this.offX,this.offY,
+      matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f].join(':') : null;
+    if (geometry !== this.gradientGeometry || skin !== this.gradientSkin) {
+      this.gradientCache.clear();
+      this.gradientGeometry = geometry;
+      this.gradientSkin = skin;
+    }
+  }
+
+  staticGradient(key, create) {
+    if (this.gradientGeometry === null) return create();
+    if (this.gradientCache.has(key)) return this.gradientCache.get(key);
+    const gradient = create();
+    // Bounded even when many cells/owners are visited before a resize.
+    if (this.gradientCache.size < 768) this.gradientCache.set(key,gradient);
+    return gradient;
+  }
+
   draw(board, lastMove, previewMove = null) {
     const skin = this.skin || activeSkin();
     const colors = skin.colors;
     const optics = skin.boardPaint;
+    this.prepareGradientCache(skin);
     const now = Date.now(), sweep = this.moveProgress(now);
     this.ctx.save();
     this.ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -137,10 +165,13 @@ export class Renderer {
           // Preserve Neon’s inset identity, but give the entire conquered
           // cell a restrained owner tint so territory is readable at a glance.
           // Fill only: no added outline, glow or duplicated shared stroke.
-          const territory = this.ctx.createLinearGradient(x, y, x + size, y + size);
-          territory.addColorStop(0, color + '78');
-          territory.addColorStop(.48, color + '30');
-          territory.addColorStop(1, color + '60');
+          const territory = this.staticGradient(`inset:${x}:${y}:${color}`,()=>{
+            const paint=this.ctx.createLinearGradient(x, y, x + size, y + size);
+            paint.addColorStop(0, color + '78');
+            paint.addColorStop(.48, color + '30');
+            paint.addColorStop(1, color + '60');
+            return paint;
+          });
           this.ctx.fillStyle = territory;
           this.ctx.fillRect(x, y, size, size);
           const inset = size * .19;
@@ -330,11 +361,15 @@ export class Renderer {
       ctx.strokeStyle='#0b0806bb';
       ctx.lineWidth=width*1.22;
       trace();ctx.stroke();
-      const metal=ctx.createLinearGradient(-r,-r,r,r);
-      metal.addColorStop(0,x?'#fff0b5':'#ffffff');
-      metal.addColorStop(.35,x?'#a77426':'#8d99ad');
-      metal.addColorStop(.58,x?'#fff1bf':'#fff8ef');
-      metal.addColorStop(1,x?'#c18d35':'#c2cbd9');
+      const makeMetal=()=>{
+        const metal=ctx.createLinearGradient(-r,-r,r,r);
+        metal.addColorStop(0,x?'#fff0b5':'#ffffff');
+        metal.addColorStop(.35,x?'#a77426':'#8d99ad');
+        metal.addColorStop(.58,x?'#fff1bf':'#fff8ef');
+        metal.addColorStop(1,x?'#c18d35':'#c2cbd9');
+        return metal;
+      };
+      const metal=size===this.CELL?this.staticGradient(`symbol:${cx}:${cy}:${owner}`,makeMetal):makeMetal();
       ctx.strokeStyle=metal;
       ctx.lineWidth=width;
       trace();ctx.stroke();
@@ -408,12 +443,15 @@ export class Renderer {
       ctx.fillStyle = color + '22';
       ctx.fillRect(x, y, size, size);
     } else {
-      const g = ctx.createLinearGradient(x, y, x + size, y + size);
       const stops = material === 'metal' ? [[0,'88'],[.22,'48'],[.46,'78'],[.54,'40'],[1,'78']] :
         material === 'crystal' ? [[0,'80'],[.4,'38'],[.68,'69'],[1,'34']] :
         material === 'grain' ? [[0,'50'],[.5,'30'],[1,'64']] :
         [[0,'68'],[.5,'32'],[1,'60']];
-      for (const [at,alpha] of stops) g.addColorStop(at,color + alpha);
+      const g=this.staticGradient(`capture:${x}:${y}:${size}:${material}:${color}`,()=>{
+        const paint=ctx.createLinearGradient(x, y, x + size, y + size);
+        for (const [at,alpha] of stops) paint.addColorStop(at,color + alpha);
+        return paint;
+      });
       ctx.fillStyle = g;
       ctx.fillRect(x,y,size,size);
       ctx.lineWidth = Math.max(.5,size*.012);
@@ -452,9 +490,12 @@ export class Renderer {
       ctx.lineTo(x+size*.46,y+size*.08);
       ctx.lineTo(x+size*.08,y+size*.46);
       ctx.closePath();
-      const light=ctx.createLinearGradient(x+size*.08,y+size*.08,x+size*.3,y+size*.3);
-      light.addColorStop(0,'#ffffff24');
-      light.addColorStop(1,'#ffffff00');
+      const light=this.staticGradient(`facet:${x}:${y}:${size}`,()=>{
+        const paint=ctx.createLinearGradient(x+size*.08,y+size*.08,x+size*.3,y+size*.3);
+        paint.addColorStop(0,'#ffffff24');
+        paint.addColorStop(1,'#ffffff00');
+        return paint;
+      });
       ctx.fillStyle=light;
       ctx.fill();
     }

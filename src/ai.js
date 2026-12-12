@@ -65,15 +65,29 @@ function solveSmallEndgame(board, player, maxNodes = 6000) {
 
 /* When forced to open a chain, limit how many cells we hand over.
    This is a bounded approximation, not an assertion of perfect play. */
+// A legal free edge completes exactly the adjacent unowned three-sided cells.
+// Count without allocating a speculative board for every candidate.
+function immediatePoints(board, move) {
+  const {t,r,c}=move;
+  const cells=t==='h'?[[r,c],[r-1,c]]:[[r,c],[r,c-1]];
+  let points=0;
+  for(const [row,col] of cells) {
+    if(!board.active(row,col) || board.owner[row][col]!==null) continue;
+    const sides=Number(board.h[row][col])+Number(board.h[row+1][col])+
+      Number(board.v[row][col])+Number(board.v[row][col+1]);
+    if(sides===3) points++;
+  }
+  return points;
+}
+
 function immediateCaptureRun(board, player, maxSteps = 20) {
   const copy = board.clone();
   let total = 0;
   for (let step = 0; step < maxSteps; step++) {
     let selected = null, bestPoints = 0;
     for (const move of copy.getFreeMoves()) {
-      const simulation = copy.clone();
-      const result = simulation.makeMove(move.t, move.r, move.c, player);
-      if (result.points > bestPoints) { selected = move; bestPoints = result.points; }
+      const points = immediatePoints(copy, move);
+      if (points > bestPoints) { selected = move; bestPoints = points; }
     }
     if (!selected) break;
     copy.makeMove(selected.t, selected.r, selected.c, player);

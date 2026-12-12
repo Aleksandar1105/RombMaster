@@ -203,3 +203,35 @@ test('G.7.3 Daily pause preserves the last move but new puzzle and close clear i
  assert.equal(main.split('stopDailyEffects(false)').length,3);
  assert.equal(main.split('stopDailyEffects();').length,3);
 });
+
+
+test('G.8D static material gradients are bounded and invalidated for geometry and package changes',async()=>{
+ const {Renderer,Board,skins}=await load();
+ for(const size of [4,6,8,10]){
+  for(const skin of skins.slice(0,6)){
+   const board=new Board(size),canvas=fakeCanvas(),ctx=canvas.getContext();
+   let created=0;
+   const gradient=ctx.createLinearGradient.bind(ctx);
+   ctx.createLinearGradient=(...args)=>{created++;return gradient(...args);};
+   ctx.getTransform=()=>({a:3,b:0,c:0,d:3,e:0,f:0});
+   const renderer=new Renderer(canvas,skin);
+   renderer.CELL=340/board.S;renderer.offX=renderer.offY=7;
+   const reset=()=>{canvas.strokes.length=canvas.fills.length=canvas.pathFills.length=canvas.clears.length=0;created=0;};
+   const snapshot=JSON.stringify(board);
+   renderer.draw(board,null);
+   const cold=created,paint=JSON.stringify([canvas.strokes,canvas.fills,canvas.pathFills]);
+   reset();renderer.draw(board,null);
+   assert.equal(JSON.stringify([canvas.strokes,canvas.fills,canvas.pathFills]),paint,skin.id);
+   if(skin.id!=='white')assert.ok(created<cold,skin.id);
+   assert.ok(renderer.gradientCache.size<=768);
+   assert.equal(JSON.stringify(board),snapshot);
+   const oldKey=renderer.gradientGeometry;
+   renderer.CELL+=1;reset();renderer.draw(board,null);
+   assert.notEqual(renderer.gradientGeometry,oldKey);
+   const next=skins.find(s=>s.id!==skin.id);
+   renderer.skin=next;reset();renderer.draw(board,null);
+   assert.equal(renderer.gradientSkin,next);
+   assert.equal(JSON.stringify(board),snapshot);
+  }
+ }
+});

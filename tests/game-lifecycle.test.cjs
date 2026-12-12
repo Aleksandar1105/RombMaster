@@ -922,3 +922,57 @@ test('P4.7a Core rival labels omit decorative emoji without changing identity or
   assert.equal(legacy.game.start(4,'ai','easy',7),true);
   assert.equal(legacy.getElement('p2-name').textContent,'🤖 Rookie · O');
 });
+
+
+test('G.8D Core worker uses isolated legal moves and rejects stale or duplicate replies',async()=>{
+  for(const action of ['accept','restart','stop','pause','duplicate','error','invalid','timeout','post-fail','unavailable']){
+    const h=await harness({edition:'core',autoStart:false});
+    h.game.start(10,'ai','hard');
+    let terminated=0,request=null;
+    const worker={terminate(){terminated++;},postMessage(value){
+      request=value;
+      if(action==='post-fail')throw Error('post failed');
+    }};
+    h.game.createAIWorker=()=>action==='unavailable'?null:worker;
+    h.game.executeMove(nonScoringMove(h.game.board));
+    const before=h.game.board.getFreeMoves().length;
+    h.fire();
+    if(['post-fail','unavailable'].includes(action)){
+      assert.equal(h.game.board.getFreeMoves().length,before-1,action);
+      assert.equal(h.game.aiThinking,false);
+      assert.equal(h.game.aiWorker,null);
+      assert.equal(terminated,action==='post-fail'?1:0);
+      continue;
+    }
+    assert.equal(h.game.aiThinking,true,action);
+    assert.notEqual(request.board,h.game.board);
+    assert.notEqual(request.board.h,h.game.board.h);
+    assert.equal(JSON.stringify(request.board),JSON.stringify(h.game.board));
+    assert.equal(request.difficulty,'hard');
+    assert.equal(request.career,null);
+    const move=h.game.board.getFreeMoves()[0];
+    const reply=worker.onmessage;
+    if(action==='restart')h.game.start(10,'pvp','hard');
+    else if(action==='stop')h.game.stop();
+    else if(action==='pause')h.game.setActive('native',false);
+    if(['restart','stop','pause'].includes(action)){
+      const snapshot=JSON.stringify(h.game.board);
+      reply({data:{move}});worker.onerror({preventDefault(){}});
+      assert.equal(JSON.stringify(h.game.board),snapshot,action);
+      assert.equal(h.timers.size,0);
+    }else{
+      if(action==='error')worker.onerror({preventDefault(){}});
+      else if(action==='invalid')reply({data:{move:{t:'h',r:-1,c:-1}}});
+      else if(action==='timeout')h.fire();
+      else reply({data:{move}});
+      const snapshot=JSON.stringify(h.game.board);
+      reply({data:{move}});
+      assert.equal(JSON.stringify(h.game.board),snapshot);
+      assert.equal(h.game.board.getFreeMoves().length,before-1,action);
+    }
+    assert.equal(h.game.aiThinking,false,action);
+    assert.equal(h.game.aiWorker,null);
+    assert.equal(h.game.aiWatchdog,null);
+    assert.equal(terminated,1);
+  }
+});

@@ -99,6 +99,8 @@ export const Game = {
     }
   },
   pendingTimer: null,
+  aiWorker: null,
+  aiWatchdog: null,
   timerGeneration: 0,
   animationFrame: null,
   animationGeneration: 0,
@@ -124,6 +126,14 @@ export const Game = {
     this.timerGeneration++;
     if (this.pendingTimer !== null) clearTimeout(this.pendingTimer);
     this.pendingTimer = null;
+    if (this.aiWatchdog !== null) clearTimeout(this.aiWatchdog);
+    this.aiWatchdog = null;
+    if (this.aiWorker) {
+      const worker = this.aiWorker;
+      this.aiWorker = null;
+      worker.terminate();
+      this.aiThinking = false;
+    }
   },
 
   scheduleAction(callback, delay) {
@@ -417,16 +427,56 @@ export const Game = {
     }
   },
 
+  createAIWorker() {
+    if (typeof Worker !== 'function') return null;
+    return new Worker(new URL('./ai-worker.js', import.meta.url), {type:'module'});
+  },
+
   runAI() {
     if (this.gameOver || this.paused || this.settings.mode !== 'ai' ||
         this.player !== CONSTANTS.O || this.aiThinking) return;
+    const board = this.board, generation = this.timerGeneration;
+    const difficulty = this.settings.diff, career = this.settings.careerLevel ?? null;
+    const current = () => generation === this.timerGeneration && this.board === board &&
+      !this.gameOver && !this.paused && this.settings.mode === 'ai' && this.player === CONSTANTS.O;
     this.aiThinking = true;
-    try {
-      const move = AI.getBestMove(this.board, this.settings.diff, this.settings.careerLevel ?? null);
-      if (move) this.executeMove(move);
-    } finally {
+    // Same algorithm, strength and legal-move order as the synchronous fallback.
+    const synchronous = () => {
+      if (!current()) return;
+      try {
+        const move = AI.getBestMove(board, difficulty, career);
+        if (move) this.executeMove(move);
+      } finally {
+        this.aiThinking = false;
+      }
+    };
+    let worker;
+    try { worker = this.createAIWorker(); } catch { worker = null; }
+    if (!worker) { synchronous(); return; }
+    this.aiWorker = worker;
+    const settle = () => {
+      if (this.aiWorker !== worker || !current()) return false;
+      this.aiWorker = null;
+      clearTimeout(this.aiWatchdog);
+      this.aiWatchdog = null;
+      worker.terminate();
       this.aiThinking = false;
-    }
+      return true;
+    };
+    const fallback = () => { if (settle()) synchronous(); };
+    worker.onmessage = event => {
+      if (!settle()) return;
+      const move = event.data?.move;
+      const legal = board.getFreeMoves().find(m => m.t === move?.t && m.r === move?.r && m.c === move?.c);
+      if (legal) this.executeMove(legal);
+      else synchronous();
+    };
+    worker.onerror = event => { event?.preventDefault?.(); fallback(); };
+    worker.onmessageerror = fallback;
+    // A failed or unresponsive worker must never strand a match.
+    this.aiWatchdog = setTimeout(fallback, 5000);
+    try { worker.postMessage({board:board.clone(),difficulty,career}); }
+    catch { fallback(); }
   },
 
   undo() {
